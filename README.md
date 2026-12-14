@@ -3,7 +3,7 @@
 Skin e motore del GDR play by forum **Halcyon** su ForumFree (provemashup.forumfree.it).
 Ambientazione originale: una metropoli sulla costa est degli Stati Uniti, tra New York e Boston, nel nostro mondo, nel 1996 (dal 2027 il 1997).
 Una stella caduta nel 1888, il Cuore, dentro la Guglia; una cometa il 25 marzo 1996; le Schegge che danno i poteri;
-tre Anelli (Oro, Argento, Ferro), le Sette Case (dinastie), ANGEL, le Maschere, i Riflessi e una Barriera di luce.
+tre Anelli (Oro, Argento, Ferro), ANGEL e i suoi agenti, le Maschere, i Riflessi e una Barriera di luce.
 
 ## File
 
