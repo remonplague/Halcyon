@@ -2950,3 +2950,10 @@ html.um-on .hc-bk-sec h3{display:flex;align-items:center;gap:12px;margin:0 0 16p
 .hc-book .um-book-f{margin-top:6px}
 @media (max-width:1000px){ .hc-bk-tabs{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:800px){ .hc-bk-body{grid-template-columns:1fr} .hc-bk-side{position:static} .hc-bk-stamp{display:none} html.um-on .hc-bk-head h2{padding-right:0} }
+
+/* il Codice aperto dalla prima pagina (finestra): si scorre dentro la finestra */
+.um-bookov-b{height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.um-bookov-b .hc-book{height:auto!important;min-height:0;padding:18px!important}
+.um-bookov-b .hc-bk-side{top:16px}
+.um-bookov-b .hc-bk-sec{scroll-margin-top:16px}
+html.um-book-on body{overflow:hidden}

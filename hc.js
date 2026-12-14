@@ -409,7 +409,8 @@
   function ruoloOf(t) {
     var n = norm(t);
     if (!n) return null;
-    for (var i = 0; i < RUOLI.length; i++) if (n.indexOf(RUOLI[i].k) === 0 || RUOLI[i].re.test(n)) return RUOLI[i];
+    for (var i = 0; i < RUOLI.length; i++) if (n.indexOf(RUOLI[i].k) === 0) return RUOLI[i];
+    for (var j = 0; j < RUOLI.length; j++) if (RUOLI[j].re.test(n)) return RUOLI[j];
     return null;
   }
   /* i talenti: sei per Ruolo. Nella scheda basta scrivere il nome: la skin aggiunge effetto e frequenza */
@@ -2481,10 +2482,10 @@
     if (!c) return "";
     var o = PK[c.ok];
     if (!o) return c.patria || "";
-    if (c.ok === "acceso" && ASK[c.ak]) return accW(c) + " di " + ASK[c.ak].n;
+    if (c.ok === "acceso" && ASK[c.ak]) return accW(c) + (c.ak === "sole" ? " del " : c.ak === "luna" ? " della " : " di ") + ASK[c.ak].n;
     if (c.ok === "acceso") return accW(c);
     if (c.ok === "erede" && CK[c.ck]) return "Erede " + (c.ck === "sole" ? "del " : c.ck === "luna" ? "della " : "di ") + CK[c.ck].n;
-    if ((c.ok === "umano" || c.ok === "riflesso") && c.mestiere) return c.mestiere.replace(/\s*\(.*$/, "").trim() || o.n;
+    if ((c.ok === "umano" || c.ok === "riflesso") && c.mestiere) return c.mestiere.replace(/\s*[(,].*$/, "").trim() || o.n;
     return o.n;
   }
   /* Acceso o Accesa: come e' scritto nel campo Origine */
