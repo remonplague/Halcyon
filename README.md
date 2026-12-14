@@ -1,9 +1,9 @@
 # Halcyon — la città accesa
 
 Skin e motore del GDR play by forum **Halcyon** su ForumFree (provemashup.forumfree.it).
-Ambientazione originale: una città-stato sul Mediterraneo, nel nostro mondo, nel 1996 (dal 2027 il 1997).
-Una stella caduta nel 1347, il Cuore; una cometa il 25 marzo 1996; le Schegge che danno i poteri;
-tre Anelli (Oro, Argento, Ferro), le Sette Case, ANGEL, le Maschere, i Riflessi e una Barriera di luce.
+Ambientazione originale: una metropoli sulla costa est degli Stati Uniti, tra New York e Boston, nel nostro mondo, nel 1996 (dal 2027 il 1997).
+Una stella caduta nel 1888, il Cuore, dentro la Guglia; una cometa il 25 marzo 1996; le Schegge che danno i poteri;
+tre Anelli (Oro, Argento, Ferro), le Sette Case (dinastie), ANGEL, le Maschere, i Riflessi e una Barriera di luce.
 
 ## File
 
@@ -35,3 +35,8 @@ I tag nei messaggi: `[tiro Azione posizione effetto]`, `[resistere Attributo]`, 
 - `<i data-png="Nome" data-v="3" data-m="8" data-t="…"></i>`: gli orologi di chi muove la città.
 
 Con `localStorage["hc:um:dev"] = "1"` il motore non parte (per provare una copia nuova).
+
+## Visibilità
+
+Tutte le sezioni sono invisibili e con divieto d'accesso per utenti e visitatori (si vedono solo da admin/staff),
+finché lo staff non decide di aprire. Chi non ha un account vede solo la Barriera (hc-boot.js).
