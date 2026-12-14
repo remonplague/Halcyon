@@ -2957,3 +2957,7 @@ html.um-on .hc-bk-sec h3{display:flex;align-items:center;gap:12px;margin:0 0 16p
 .um-bookov-b .hc-bk-side{top:16px}
 .um-bookov-b .hc-bk-sec{scroll-margin-top:16px}
 html.um-book-on body{overflow:hidden}
+/* il ritratto del fascicolo riempie sempre la cornice, anche con foto orizzontali */
+html.um-on .um-oval img, html.um-on .hc-pa-pic img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 25%}
+.hc-gp .um-gp-t{position:relative;z-index:2}
+.hc-portrait .hc-fxw{inset:-12% -24%!important}
