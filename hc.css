@@ -2821,3 +2821,30 @@ html.um-candele .ua-l-t{color:#26331a!important;text-shadow:none!important}
 .um-oval{border-color:color-mix(in srgb,var(--c,var(--acc)) 55%,var(--ln2))}
 html.um-ossidiana .um-oval-xl{box-shadow:0 0 0 1px var(--c,var(--acc)),0 0 40px color-mix(in srgb,var(--c,var(--acc)) 25%,transparent)}
 .um-cred-big{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-family:var(--f-ti)!important;font-weight:800!important}
+
+/* ---------- ritocchi dopo la prima prova dal vivo ---------- */
+html.um-on .container>h1.header, html.um-on .container>.header{display:none!important}
+.hc-hero .nx-hero-bg{filter:grayscale(1) contrast(1.1) brightness(.62)!important}
+.hc-dash a.nx-nw time{grid-row:span 2}
+.hc-dash a.nx-nw b{grid-column:2;font:700 15px/1.2 var(--f-tx);color:var(--hd)}
+.hc-dash a.nx-nw span{grid-column:2;font:400 13.5px/1.4 var(--f-tx)!important;color:var(--tx2)!important}
+.hc-dash a.nx-nw:hover b{color:var(--acc)}
+.um-via b{font-size:15px!important;letter-spacing:0!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+.um-cg{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.hc-pin.is-l{flex-direction:row-reverse}
+.hc-thr-c p.nx-k{font:700 10px/1.3 var(--f-ui)!important;letter-spacing:.12em;text-transform:uppercase}
+.nx-camp-top b{font-family:var(--f-ti)!important;font-style:normal!important}
+html.um-on .nx-pcs .hc-house h3, html.um-on .nx-pcs .hc-astro h3{font-size:18px!important;line-height:1.05!important}
+.hc-house-g span{font-size:52px}
+html.um-on .um-pros-t h1{font-size:clamp(44px,5.4vw,76px)!important;line-height:.92!important}
+html.um-on .um-book-cov h2{font-size:30px!important}
+html.um-on .um-book-h h2{font-size:clamp(32px,3.6vw,46px)!important}
+html.um-on .um-book-c blockquote{font:italic 400 24px/1.35 var(--f-sc)!important}
+.hc-gp .um-gp-g{display:block!important}
+.hc-gp .um-gp-a{margin-bottom:30px}
+.hc-gp .hc-meters{grid-template-columns:1fr 1fr}
+.hc-gp .um-gp-s{columns:2 300px;column-gap:34px}
+.hc-gp .um-gp-s>*{break-inside:avoid}
+.hc-portrait .hc-fxw{inset:-16% -36%;opacity:1}
+@media (max-width:700px){ .hc-gp .hc-meters{grid-template-columns:1fr} }
+html.um-on .navsub .buttons img, html.um-on .buttons a>span>img{display:none!important}

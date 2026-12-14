@@ -160,7 +160,7 @@
       terra: "Agenzie di moda, la redazione del Faro, Radio Halcyon, gli studi di HTV e i locali dove si va per farsi fotografare. Una voce fa il giro della città in poche ore. E negli specchi, da marzo, qualcuno guarda indietro.",
       oggi: "HTV trasmette in diretta il gala di fine anno. Le prove sono già cominciate.", teme: "Gli specchi.",
       luoghi: "la redazione del Faro, Radio Halcyon, gli studi di HTV, le passerelle" },
-    { k: "sidereo", n: "L'Istituto Sidereo", b: "Istituto", g: "argento", an: "argento", col: "#a9c1f0", fx: "dust", lv: 2, ang: 15, r: 42,
+    { k: "sidereo", n: "L'Istituto Sidereo", b: "Istituto", g: "argento", an: "argento", col: "#a9c1f0", fx: "dust", lv: 2, ang: 40, r: 42,
       giorno: "aule, biblioteca e laboratori.", notte: "la cupola dell'Osservatorio segue la Cometa.",
       mo: ["studenti", "professori", "Accesi alle prime armi"],
       chi: "Il Rettorato, cioè le Case", cap: "Anello d'Argento, nord",
@@ -197,7 +197,7 @@
       oggi: "Da marzo, nelle botteghe vicino alla Porta di Saturno, gli specchi si incrinano da soli. Qualcuno ne è uscito.", teme: "Gli specchi incrinati.",
       luoghi: "la cattedrale, le Sette Porte, le botteghe, i tetti" },
     /* fuori */
-    { k: "mondo", n: "Il Mondo", b: "Missioni", g: "fuori", an: "", col: "#9fd08c", fx: "", lv: 1, ang: 35, r: 84,
+    { k: "mondo", n: "Il Mondo", b: "Missioni", g: "fuori", an: "", col: "#9fd08c", fx: "", lv: 1, ang: 35, r: 96,
       giorno: "Parigi, Tokyo, New York: dove ti manda ANGEL.", notte: "un volo prenotato ieri sera.",
       mo: ["agenti in missione", "contatti", "rivali"], chi: "Nessuno, e tutti", cap: "Fuori dalla Barriera",
       terra: "ANGEL manda i suoi agenti ovunque ci sia una Scheggia da recuperare o qualcuno che ne sa troppo. Fuori dalla Barriera i poteri si affievoliscono, come una radio che perde il segnale; e il resto del mondo guarda Halcyon come un telefilm sugli alieni.",
@@ -918,7 +918,7 @@
     if (r.meteo && c.fx) return c.fx;
     return r.fx || "";
   }
-  var FXN = { rain: "pioggia", snow: "neve", embers: "scintille di fuoco", lights: "lucciole", ash: "cenere", sparks: "polvere di stelle", dust: "pulviscolo d'oro", mist: "nebbia" };
+  var FXN = { rain: "pioggia", snow: "neve", embers: "scintille di fuoco", lights: "luci al neon", ash: "cenere", sparks: "polvere di stelle", dust: "pulviscolo d'oro", mist: "nebbia" };
 
   /* le particelle su una tela: pioggia, neve, braci, lucciole, cenere, polvere (la nebbia e' solo CSS) */
   function zoneFx(cv, host, kind, k) {
@@ -1555,7 +1555,7 @@
     REGNI.forEach(function (r) {
       if (r.nomap) return;
       var s = SEC[r.k], o = s && s.id ? F[s.id] : null, p = polar(r.ang, r.r), A = AK2[r.an];
-      pins += '<a class="hc-pin' + (r.k === "guglia" ? " is-core" : "") + (r.an ? "" : " is-out") + (o && o.fresh ? " is-new" : "") + '" href="' + (s && s.id ? fHref(r.k) : "#") + '" data-k="' + r.k + '" style="left:' + p[0].toFixed(2) + "%;top:" + p[1].toFixed(2) + "%;--c:" + r.col + '">' +
+      pins += '<a class="hc-pin' + (r.k === "guglia" ? " is-core" : p[0] < 49 ? " is-l" : "") + (r.an ? "" : " is-out") + (o && o.fresh ? " is-new" : "") + '" href="' + (s && s.id ? fHref(r.k) : "#") + '" data-k="' + r.k + '" style="left:' + p[0].toFixed(2) + "%;top:" + p[1].toFixed(2) + "%;--c:" + r.col + '">' +
         "<i></i><span>" + esc(r.n) + "</span></a>";
     });
     var bay = "M30 92 Q36 76 50 74 Q64 76 70 92 Q60 100 50 100 Q40 100 30 92Z";
@@ -2449,11 +2449,14 @@
     if (!c) return "";
     var o = PK[c.ok];
     if (!o) return c.patria || "";
-    if (c.ok === "acceso" && ASK[c.ak]) return "Acceso di " + ASK[c.ak].n;
+    if (c.ok === "acceso" && ASK[c.ak]) return accW(c) + " di " + ASK[c.ak].n;
+    if (c.ok === "acceso") return accW(c);
     if (c.ok === "erede" && CK[c.ck]) return "Erede " + (c.ck === "sole" ? "del " : c.ck === "luna" ? "della " : "di ") + CK[c.ck].n;
     if ((c.ok === "umano" || c.ok === "riflesso") && c.mestiere) return c.mestiere.replace(/\s*\(.*$/, "").trim() || o.n;
     return o.n;
   }
+  /* Acceso o Accesa: come e' scritto nel campo Origine */
+  function accW(c) { return /accesa/.test(norm(c && c.patria)) ? "Accesa" : "Acceso"; }
   function profName(c) { var r = RKK[c.rk]; return r ? r.n : c.ruolo || ""; }
   function subLine(c) { return [c.maschera && !/^\(/.test(c.maschera) ? "«" + c.maschera + "»" : "", profName(c), origName(c)].filter(Boolean).join(" · "); }
   function hasStats(c) { return c && c.tot > 0; }
@@ -2529,7 +2532,7 @@
       /* Glitch: righe di scansione e cornici che saltano */
       glitch: function () { var s = ""; for (var i = 0; i < 9; i++) s += '<rect class="fx-scan" style="animation-delay:' + (i * .23).toFixed(2) + 's" x="-96" y="' + (-80 + i * 20) + '" width="' + (40 + (i * 37) % 120) + '" height="2" fill="currentColor"/>'; return s + '<rect x="-80" y="-80" width="160" height="160" ' + S + ' stroke-width=".8" class="fx-jit"/><rect x="-74" y="-86" width="160" height="160" ' + S + ' stroke-width=".5" opacity=".5" class="fx-jit2"/>'; },
       /* Ghost: fumo che gira lento */
-      ghost: function () { return '<g class="fx-smoke">' + ring(6, function (i, a) { var p = pol(72, a), q = pol(96, a + 30); return '<path d="M' + f(p[0]) + " " + f(p[1]) + "Q" + f(q[0]) + " " + f(q[1]) + " " + f(pol(70, a + 60)[0]) + " " + f(pol(70, a + 60)[1]) + '" ' + S + ' stroke-width="6" stroke-linecap="round" opacity=".18" style="animation-delay:' + i + 's"/>'; }) + "</g>"; },
+      ghost: function () { return '<g class="fx-smoke">' + ring(6, function (i, a) { var p = pol(72, a), q = pol(96, a + 30); return '<path d="M' + f(p[0]) + " " + f(p[1]) + "Q" + f(q[0]) + " " + f(q[1]) + " " + f(pol(70, a + 60)[0]) + " " + f(pol(70, a + 60)[1]) + '" ' + S + ' stroke-width="6" stroke-linecap="round" opacity=".32" style="animation-delay:' + i + 's"/>'; }) + "</g>"; },
       /* Striker: un fulmine e i colpi che pulsano */
       striker: function () { return '<g class="fx-pulse">' + [60, 78, 94].map(function (r, i) { return '<circle r="' + r + '" ' + S + ' stroke-width="1.2" class="fx-ripple" style="animation-delay:' + (i * .9) + 's"/>'; }).join("") + '</g><path class="fx-flame" d="M8 -98 -6 -74h10l-4 18 16 -26H4l8 -16Z" fill="currentColor"/>'; },
       /* Driver: scie di velocita' */
@@ -2602,7 +2605,7 @@
       texts.map(function (t, i) { return '<div class="um-gp-tp' + (i ? "" : " on") + '" data-tx="' + t[0] + '">' + (t[0] === "mood" ? '<div class="hc-mood">' + c.mb.slice(0, 9).map(function (u) { return '<span style="background-image:url(\'' + esc(u) + '\')"></span>'; }).join("") + "</div>" : paras(c.text[t[0]])) + "</div>"; }).join("") + "</section>" : "";
     return '<article class="um-gp hc-gp' + (c.rk ? " hc-r-" + c.rk : "") + '" style="--c:' + col + ";--rc:" + (r ? r.c : col) + '">' +
       '<header class="um-gp-h"><span class="hc-portrait">' + fxFor(c) + oval(c, "um-oval-xl") + (r ? '<span class="hc-badge" title="' + esc(r.n + ": " + r.t) + '">' + ruoloIcon(r.k) + "</span>" : "") + "</span>" +
-      '<div class="um-gp-t"><p class="um-k">' + (approved ? "Fascicolo approvato" : "Fascicolo in revisione") + " <i>✦</i> " + esc(o ? o.n : c.patria || "Origine da scegliere") + "</p>" +
+      '<div class="um-gp-t"><p class="um-k">' + (approved ? "Fascicolo approvato" : "Fascicolo in revisione") + " <i>✦</i> " + esc(o ? (c.ok === "acceso" ? accW(c) : o.n) : c.patria || "Origine da scegliere") + "</p>" +
       "<h2>" + esc(c.nome) + "</h2>" + (c.maschera && !/^\(/.test(c.maschera) ? '<p class="um-gp-ti">alias «' + esc(c.maschera) + "»</p>" : "") +
       '<div class="um-chips">' + chips + "</div>" +
       (c.citazione ? '<p class="um-gp-q">« ' + esc(c.citazione.replace(/^[«"“]|[»"”]$/g, "")) + " »</p>" : "") +
