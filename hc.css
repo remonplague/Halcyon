@@ -2881,26 +2881,7 @@ html.um-on .hc-post td.um-narr{font:400 17px/1.8 var(--f-tx)!important}
 .hc-pf>i{background:linear-gradient(90deg,rgba(var(--acc-rgb),.6),transparent)!important}
 @media (max-width:700px){ .hc-rib{height:64px} .hc-rib>span:nth-child(n+4){display:none} }
 
-/* ---------- lo skyline di Halcyon nella testata ---------- */
-.hc-sky{position:absolute;left:0;right:0;bottom:0;z-index:1;width:100%;height:52%;pointer-events:none}
-.hc-sk-b rect{fill:#050505}
-.hc-sk-g{fill:#080808;stroke:rgba(var(--acc-rgb),.35);stroke-width:1}
-.hc-sk-gw{stroke:rgba(255,215,154,.28);stroke-width:2;stroke-dasharray:3 5}
-.hc-sk-gl{stroke:#f4f0e8;stroke-width:2}
-.hc-sk-halo{fill:rgba(242,196,107,.22);animation:hcPulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.hc-sk-core{fill:#ffe7a8;filter:drop-shadow(0 0 8px #f2c46b)}
-.hc-sk-crack{fill:none;stroke:#fff;stroke-width:1.2}
-.hc-sk-rail{stroke:#1d1d1d;stroke-width:3;fill:none}
-.hc-sk-train rect{fill:#141414;stroke:#2a2a2a}
-.hc-sk-train path{stroke:#ffd79a;stroke-width:4;opacity:.8}
-.hc-sk-train{animation:hcTrain 26s linear infinite}
-@keyframes hcTrain{from{transform:translateX(0)}to{transform:translateX(1780px)}}
-.hc-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:18%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
-.hc-hero .nx-hero-in{z-index:3}
-.hc-hero-orb{top:38%!important;right:8%!important;width:min(54vh,520px)!important;opacity:.5!important}
-html.um-candele .hc-sk-b rect, html.um-candele .hc-sk-g{fill:#1b1b1b}
-html.um-candele .hc-hero::after{background:linear-gradient(180deg,transparent,#f6f6f4)}
-@media (prefers-reduced-motion:reduce){ .hc-sk-train, .hc-sk-halo{animation:none} }
+
 
 /* ---------- lo sfondo: la citta' di notte ai lati, come Excelsior (nero neutro, grigio) ---------- */
 html.um-on.hc-skin body{position:relative;z-index:0}
@@ -2961,3 +2942,20 @@ html.um-book-on body{overflow:hidden}
 html.um-on .um-oval img, html.um-on .hc-pa-pic img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 25%}
 .hc-gp .um-gp-t{position:relative;z-index:2}
 .hc-portrait .hc-fxw{inset:-12% -24%!important}
+
+/* ---------- gli agenti di ANGEL: il tesserino nel fascicolo e la targhetta nei post ---------- */
+.hc-angel{position:relative;margin:0 0 14px;border:1px solid var(--ln3);background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 60%),var(--bg2);overflow:hidden}
+.hc-angel::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(127,227,255,.10) 45%,rgba(255,143,177,.10) 55%,transparent 70%);background-size:250% 100%;animation:hcHolo 6s ease-in-out infinite;pointer-events:none}
+@keyframes hcHolo{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hc-angel-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--acc);color:#fff}
+.hc-angel-h b{font:800 18px/1 var(--f-ti);letter-spacing:.12em}
+.hc-angel-h small{flex:1;font:700 8.5px/1.2 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.hc-angel-h .um-i{width:18px;height:18px}
+.hc-angel-b{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding:12px 14px 6px}
+.hc-angel-b span:last-child{grid-column:1/-1}
+.hc-angel-b small{display:block;font:700 8.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.hc-angel-b b{font:400 19px/1.1 var(--f-lcd);color:var(--hd)}
+.hc-angel p{margin:0;padding:4px 14px 12px;font:italic 400 13.5px/1.4 var(--f-tx);color:var(--tx2)}
+.hc-plate.is-angel em{background:#f4f0e8;color:#0a0a0a}
+.hc-plate.is-angel{border-color:rgba(244,240,232,.35);background:linear-gradient(180deg,rgba(244,240,232,.08),rgba(244,240,232,.02))}
+@media (prefers-reduced-motion:reduce){ .hc-angel::after{animation:none} }

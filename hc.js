@@ -1,5 +1,5 @@
 /* HALCYON - la citta' accesa, 1996-1997. Motore del forum (provemashup.forumfree.it).
-   Codice di Skylark. GDR originale: supereroi, agenti, Case e una Barriera intorno a una stella caduta.
+   Codice di Skylark. GDR originale: supereroi, agenti, Maschere e una Barriera intorno a una stella caduta.
    Impaginazione da Oltre la Foschia, motore da Solaria v6; identita', sistema e funzioni nuove.
    Con localStorage "um:dev" = "1" il motore si ferma: serve per provare una copia nuova. */
 (function () {
@@ -74,7 +74,7 @@
   /* ======================================================================
      IL MONDO: Halcyon, la citta' accesa, 1996-1997.
      Il nostro mondo, nel 1996: una citta'-stato sul Mediterraneo cresciuta intorno a una stella caduta.
-     Tre Anelli intorno al Cuore, le Sette Case, gli Accesi, ANGEL, la Barriera e la Grande Cometa (testi originali, in italiano)
+     Tre Anelli intorno al Cuore, gli Accesi, ANGEL, le Maschere, la Barriera e la Grande Cometa (testi originali, in italiano)
      ====================================================================== */
   /* le icone di tumblr non servono piu': ogni luogo ha la sua fotografia (Unsplash) */
   var SET = {};
@@ -104,7 +104,7 @@
 
   /* ---------- i tre Anelli ---------- */
   var ANELLI = [
-    { k: "oro", n: "L'Anello d'Oro", b: "Oro", c: "#f2c46b", t: "Il centro, vicino al Cuore: la luce più forte, gli affitti più alti, le Case e il potere." },
+    { k: "oro", n: "L'Anello d'Oro", b: "Oro", c: "#f2c46b", t: "Il centro, vicino al Cuore: la luce più forte, gli affitti più alti, i soldi e il potere." },
     { k: "argento", n: "L'Anello d'Argento", b: "Argento", c: "#c9d3e6", t: "Il mezzo: negozi, televisioni, università, la spiaggia sulla baia. La vita di tutti i giorni." },
     { k: "ferro", n: "L'Anello di Ferro", b: "Ferro", c: "#ff6a4d", t: "Il bordo, contro la Barriera: luce fioca, porto, officine, vicoli. Qui la città si arrangia." }
   ];
@@ -118,19 +118,19 @@
   var REGNI = [
     /* l'Anello d'Oro */
     { k: "guglia", n: "La Guglia", b: "Guglia", g: "oro", an: "oro", col: "#f6d27a", fx: "sparks", lv: 4, ang: 0, r: 0,
-      giorno: "il Consiglio dei Sette, gli uffici, il belvedere.", notte: "il Cuore incrinato, che pulsa piano sopra lo skyline.",
+      giorno: "il Comune, gli uffici, il belvedere.", notte: "il Cuore incrinato, che pulsa piano sopra lo skyline.",
       mo: ["consiglieri", "guardie della Guglia", "turisti dell'Anello d'Oro"],
-      chi: "Il Consiglio dei Sette", cap: "Il centro esatto della città",
-      terra: "Il grattacielo Art Déco del 1931 costruito intorno al Cuore, la stella caduta nel 1888 da cui è nata la città. Per i turisti è il belvedere più alto della costa; per le Case è la fonte di tutto. Ai piani bassi il Consiglio dei Sette e il museo della Caduta; in cima, dove l'ascensore non arriva, il Cuore. Incrinato.",
+      chi: "Il sindaco e il Consiglio comunale", cap: "Il centro esatto della città",
+      terra: "Il grattacielo Art Déco del 1931 costruito intorno al Cuore, la stella caduta nel 1888 da cui è nata la città. Per i turisti è il belvedere più alto della costa; per ANGEL è la cosa da proteggere a ogni costo. Ai piani bassi il Comune e il museo della Caduta; in cima, dove l'ascensore non arriva, il Cuore. Incrinato.",
       oggi: "Le visite al Cuore sono sospese da marzo. Ufficialmente per lavori.", teme: "Un'altra crepa.",
       luoghi: "la sala del Consiglio, il belvedere, il museo della Caduta, la cima" },
     { k: "case", n: "The Heights", b: "Heights", g: "oro", an: "oro", col: "#e8b04a", fx: "lights", lv: 2, ang: 300, r: 22,
       giorno: "ville con il cancello, attici, club privati.", notte: "il Casinò e i gala all'Hotel Belladonna.",
-      mo: ["Eredi", "autisti", "ricattatori"],
-      chi: "Le Sette Case", cap: "La collina a nord-ovest della Guglia",
-      terra: "La collina dei soldi vecchi: le sette ville delle dinastie, una per astro, ognuna con il suo cancello e i suoi segreti. Poi il Casinò, l'Hotel Belladonna e i gala dove si decide il destino della città tra un brindisi e l'altro.",
-      oggi: "Le Case danno feste per gli Accesi del loro astro. Li chiamano ospiti. Li trattano da satelliti.", teme: "Lo scandalo.",
-      luoghi: "le sette ville, il Casinò, l'Hotel Belladonna, il country club" },
+      mo: ["figli di papà", "autisti", "ricattatori"],
+      chi: "I soldi vecchi", cap: "La collina a nord-ovest della Guglia",
+      terra: "La collina dei soldi vecchi: ville con il cancello, attici sulla baia, club dove non si entra senza un cognome. Poi il Casinò, l'Hotel Belladonna e i gala dove si decide il destino della città tra un brindisi e l'altro.",
+      oggi: "Sulle Heights va di moda invitare un Acceso alle feste. Lo chiamano ospite. Lo trattano da trofeo.", teme: "Lo scandalo.",
+      luoghi: "le ville, il Casinò, l'Hotel Belladonna, il country club" },
     { k: "vespera", n: "Vespera Plaza", b: "Vespera", g: "oro", an: "oro", col: "#5fe0e8", fx: "rain", lv: 2, ang: 60, r: 22,
       giorno: "torri di vetro e uffici sempre accesi.", notte: "VesperaNet non dorme mai.",
       mo: ["impiegati", "hacker", "guardie giurate"],
@@ -156,15 +156,15 @@
     { k: "mirror", n: "Mirror District", b: "Mirror", g: "argento", an: "argento", col: "#b48cf0", fx: "sparks", lv: 3, ang: 255, r: 42,
       giorno: "casting, redazioni e studi televisivi.", notte: "le vetrine riflettono con un attimo di ritardo.",
       mo: ["modelle", "giornalisti", "paparazzi", "Riflessi"],
-      chi: "Il Faro, HTV e la Casa di Venere", cap: "Anello d'Argento, ovest",
+      chi: "Il Faro, HTV e le agenzie di moda", cap: "Anello d'Argento, ovest",
       terra: "Agenzie di moda, la redazione del Faro, Radio Halcyon, gli studi di HTV e i locali dove si va per farsi fotografare. Una voce fa il giro della città in poche ore. E negli specchi, da marzo, qualcuno guarda indietro.",
       oggi: "HTV trasmette in diretta il gala di fine anno. Le prove sono già cominciate.", teme: "Gli specchi.",
       luoghi: "la redazione del Faro, Radio Halcyon, gli studi di HTV, le passerelle" },
     { k: "sidereo", n: "L'Istituto Sidereo", b: "Istituto", g: "argento", an: "argento", col: "#a9c1f0", fx: "dust", lv: 2, ang: 40, r: 42,
       giorno: "aule, biblioteca e laboratori.", notte: "la cupola dell'Osservatorio segue la Cometa.",
       mo: ["studenti", "professori", "Accesi alle prime armi"],
-      chi: "Il Rettorato, cioè le Case", cap: "Anello d'Argento, nord",
-      terra: "L'università della città: astronomia, scienze, lettere e, per chi ha il sangue giusto, l'Arte delle Case. Da settembre accetta anche gli Accesi, in un corso tutto loro. In cima, l'Osservatorio.",
+      chi: "Il Rettorato, e i finanziatori", cap: "Anello d'Argento, nord",
+      terra: "L'università della città: astronomia, scienze, lettere e informatica. Da settembre accetta anche gli Accesi, in un corso tutto loro. In cima, l'Osservatorio.",
       oggi: "L'Osservatorio si prepara al 22 marzo, quando la Grande Cometa sarà più vicina.", teme: "Gli esami. E il cielo.",
       luoghi: "le aule, la biblioteca, l'Osservatorio, il campus" },
     { k: "lungomare", n: "The Boardwalk", b: "Boardwalk", g: "argento", an: "argento", col: "#ffb43a", fx: "lights", lv: 1, ang: 170, r: 42,
@@ -192,7 +192,7 @@
     { k: "vecchia", n: "Old Town", b: "Old Town", g: "ferro", an: "ferro", col: "#d9905a", fx: "mist", lv: 4, ang: 320, r: 62,
       giorno: "mattoni rossi, ciottoli, botteghe e scale antincendio.", notte: "sotto la Porta di Saturno, gli specchi si incrinano da soli.",
       mo: ["streghe", "antiquari", "Riflessi"],
-      chi: "La Casa di Saturno, le congreghe e San Michele", cap: "Anello di Ferro, nord-ovest, contro la Barriera",
+      chi: "Le congreghe e San Michele", cap: "Anello di Ferro, nord-ovest, contro la Barriera",
       terra: "Il borgo coloniale del 1690, prima che arrivasse la stella: case di mattoni rossi, vicoli di ciottoli, la chiesa di San Michele, botteghe di erbe e tarocchi. E le Sette Porte, sette archi di pietra sparsi nel quartiere, ognuno con il simbolo di un pianeta: nessuno sa chi li abbia costruiti. Le streghe della città vivono qui dai tempi di Salem.",
       oggi: "Da marzo, nelle botteghe vicino alla Porta di Saturno, gli specchi si incrinano da soli. Qualcuno ne è uscito.", teme: "Gli specchi incrinati.",
       luoghi: "San Michele, le Sette Porte, le botteghe, i tetti" },
@@ -217,7 +217,6 @@
   /* ---------- le Origini: che cosa e' un personaggio (campo Origine della scheda) ---------- */
   var PATRIE = [
     { k: "acceso", n: "Acceso", c: "#7fe3ff", re: /acces[oa]|scheggia|maschera|eroe|eroina/ },
-    { k: "erede", n: "Erede", c: "#f2c46b", re: /erede|casa del|casa di|casa della|sangue/ },
     { k: "riflesso", n: "Riflesso", c: "#b48cf0", re: /riflesso|specchio/ },
     { k: "umano", n: "Umano", c: "#e6e1d6", re: /uman|comune|nessun potere|senza poter|agente|strega/ }
   ];
@@ -226,7 +225,6 @@
   /* le Origini con la loro immagine (lo Schedario in prima pagina) */
   var VIE = [
     { k: "acceso", n: "Accesi", s: "una Scheggia, un astro, un potere", c: "#7fe3ff", imgs: [foto("o_acceso")] },
-    { k: "erede", n: "Eredi", s: "il sangue di una delle Sette Case", c: "#f2c46b", imgs: [foto("o_erede")] },
     { k: "riflesso", n: "Riflessi", s: "usciti da uno specchio, su approvazione", c: "#b48cf0", imgs: [foto("o_riflesso")] },
     { k: "umano", n: "Umani", s: "agenti, streghe, giornalisti, tu", c: "#e6e1d6", imgs: [foto("o_umano")] }
   ];
@@ -251,8 +249,8 @@
     ["capricorno", "Capricorno", "♑", "Terra", 12, 22], ["acquario", "Acquario", "♒", "Aria", 1, 20], ["pesci", "Pesci", "♓", "Acqua", 2, 19]
   ];
   var DETTI = {
-    Fuoco: "Stagione di fuoco: alla Casa del Sole e a quella di Marte si litiga volentieri.", Terra: "Stagione di terra: si lavora, si promette, si mantiene.",
-    Aria: "Stagione d'aria: le voci girano più veloci di Radio Halcyon.", Acqua: "Stagione d'acqua: alla Casa della Luna dicono che i sogni siano più chiari."
+    Fuoco: "Stagione di fuoco: gli Accesi del Sole e di Marte litigano volentieri.", Terra: "Stagione di terra: si lavora, si promette, si mantiene.",
+    Aria: "Stagione d'aria: le voci girano più veloci di Radio Halcyon.", Acqua: "Stagione d'acqua: gli Accesi della Luna dicono che i sogni siano più chiari."
   };
   function segnoDi(d) {
     var m = d.getMonth() + 1, g = d.getDate(), r = SEGNI[9];
@@ -272,25 +270,10 @@
   function annoDi() { return ANNO; }
   /* la data di gioco: stesso giorno e mese di oggi, trent'anni fa (con il giorno della settimana di allora) */
   function oggiGioco(now) { now = now || new Date(); return new Date(now.getFullYear() - SCARTO, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()); }
-  /* ---------- le Sette Case: una per astro, una per giorno della settimana ---------- */
-  var CASE = [
-    { k: "sole", n: "Sole", g: "☉", day: 0, giorno: "domenica", metal: "oro", c: "#f2c46b", art: "luce, fuoco, guarigione e canto", act: ["imporsi", "incantare"], motto: "Chi illumina, comanda.", sede: "la Ashford Tower", nota: "Gli Ashford: hanno acceso la città nel 1889 con la prima centrale elettrica, e la bolletta la pagate ancora a loro. Dicono di aver toccato la stella per primi. Si comportano di conseguenza." },
-    { k: "luna", n: "Luna", g: "☽", day: 1, giorno: "lunedì", metal: "argento", c: "#c9d3e6", art: "sogni, maree, specchi e illusioni", act: ["intuire", "recitare"], motto: "Ciò che cambia, resta.", sede: "Villa Moreau, sulla baia", nota: "I Moreau: ospedali, cliniche del sonno e il porto degli yacht. Vedono quello che sarà e non lo dicono quasi mai. Da marzo hanno coperto tutti gli specchi di casa." },
-    { k: "marte", n: "Marte", g: "♂", day: 2, giorno: "martedì", metal: "ferro", c: "#ff5a4a", art: "forza, guerra, ferro e sangue", act: ["combattere", "imporsi"], motto: "Il ferro non chiede.", sede: "il Kane Building", nota: "I Kane: sicurezza privata, cantieri navali e mezza polizia cittadina. Ora vogliono arruolare gli Accesi, e ANGEL non gradisce." },
-    { k: "mercurio", n: "Mercurio", g: "☿", day: 3, giorno: "mercoledì", metal: "argento vivo", c: "#8fe3d1", art: "velocità, segnali, serrature e scambi", act: ["acrobazie", "hackerare"], motto: "Arriva prima la voce.", sede: "la Hart Telegraph Tower", nota: "Gli Hart: telegrafo, telefoni, poi la radio. Radio Halcyon è loro, anche se non lo dicono. Vespera Corp li fa impazzire." },
-    { k: "giove", n: "Giove", g: "♃", day: 4, giorno: "giovedì", metal: "stagno", c: "#b48cf0", art: "tuono, aria, comando e fortuna", act: ["imporsi", "intuire"], motto: "Il cielo è nostro.", sede: "lo Sterling Building", nota: "Gli Sterling: la banca della città, lo Sterling Trust. Presiedono il Consiglio dei Sette dal 1889. Aurelio Sterling, il Principe, parla in televisione a Capodanno, e tutti ascoltano." },
-    { k: "venere", n: "Venere", g: "♀", day: 5, giorno: "venerdì", metal: "rame", c: "#ff8fb1", art: "fascino, amore, bellezza e ciò che cresce", act: ["incantare", "recitare"], motto: "Ciò che è bello è un'arma.", sede: "la Maison Laurent", nota: "I Laurent: moda, profumi e la rivista più letta della costa. Vestono la città, la fotografano e la fanno innamorare. La sfilata di primavera è un segreto di Stato." },
-    { k: "saturno", n: "Saturno", g: "♄", day: 6, giorno: "sabato", metal: "piombo", c: "#c2a878", art: "tempo, terra, confini e ombra", act: ["indagare", "osservare"], motto: "Tutto finisce. Noi aspettiamo.", sede: "l'Archivio Blackwood", nota: "I Blackwood: assicurazioni, immobili e l'Archivio di Old Town, la memoria della città. Gli specchi hanno cominciato a incrinarsi sotto la loro Porta, e non si fanno più vedere al Consiglio." }
-  ];
-  var CK = {};
-  CASE.forEach(function (c) { CK[c.k] = c; });
-  function casaDelGiorno(now) { return CASE[oggiGioco(now).getDay()]; }
-  function casaOf(t) {
-    var n = norm(t);
-    if (!n) return null;
-    for (var i = 0; i < CASE.length; i++) if (new RegExp("(^| )" + CASE[i].k + "( |$)").test(n)) return CASE[i];
-    return null;
-  }
+  /* ---------- i giorni della settimana: ognuno ha il suo astro (domenica il Sole, lunedi' la Luna...) ---------- */
+  var GIORNI_ASTRO = [["sole", "domenica", "oro"], ["luna", "lunedì", "argento"], ["marte", "martedì", "ferro"], ["mercurio", "mercoledì", "argento vivo"], ["giove", "giovedì", "stagno"], ["venere", "venerdì", "rame"], ["saturno", "sabato", "piombo"]];
+  function astroDelGiorno(now) { var x = GIORNI_ASTRO[oggiGioco(now).getDay()], a = ASK[x[0]]; return { k: a.k, n: a.n, g: a.g, c: a.c, fam: a.fam, pot: a.pot, giorno: x[1], metal: x[2] }; }
+  function delAstro(k) { return k === "sole" ? "del " : k === "luna" ? "della " : "di "; }
   /* ---------- gli Astri degli Accesi: dieci famiglie di poteri, una per pianeta. Il satellite e' una sfumatura ---------- */
   var ASTRI = [
     { k: "sole", n: "Sole", g: "☉", c: "#f7c75a", fam: "Luce", act: ["imporsi", "combattere"], pot: "luce solida, calore, volo, guarigione abbagliante", es: "chi vola sopra la Guglia, chi brucia, chi guarisce con le mani", sat: ["Corona", "Eclisse"], limite: "il buio, le eclissi, la notte senza luna" },
@@ -387,7 +370,7 @@
   /* i Ranghi: dal totale dei pallini. Si parte con 8, il massimo e' 28 */
   var RANGHI = [
     { n: "Scintilla", da: 0, t: "appena acceso" }, { n: "Bagliore", da: 12, t: "qualcuno ti ha notato" }, { n: "Fiamma", da: 16, t: "la città sa il tuo nome, o la tua Maschera" },
-    { n: "Stella", da: 20, t: "le Case ti invitano a cena" }, { n: "Nova", da: 24, t: "il Faro ti ha dedicato una prima pagina" }, { n: "Supernova", da: 28, t: "una leggenda di Halcyon" }
+    { n: "Stella", da: 20, t: "le Heights ti invitano a cena" }, { n: "Nova", da: 24, t: "il Faro ti ha dedicato una prima pagina" }, { n: "Supernova", da: 28, t: "una leggenda di Halcyon" }
   ];
   var MAXPALL = 28;
   function rangoDi(tot) { var r = RANGHI[0]; RANGHI.forEach(function (x, i) { if (tot >= x.da) r = { n: x.n, t: x.t, i: i }; }); if (!r.i) r.i = 0; return r; }
@@ -404,6 +387,27 @@
     { k: "guardian", n: "Guardian", c: "#f7c75a", act: ["combattere", "intuire"], re: /guardian|guarit|protett|scudo/, t: "Lo scudo: guarire, proteggere, tenere in piedi la squadra." },
     { k: "hunter", n: "Hunter", c: "#c7d0e6", act: ["osservare", "combattere"], re: /hunter|caccia|cacciatr|segug/, t: "La caccia: Riflessi, Accesi fuori controllo e piste notturne." }
   ];
+  /* i gradi di ANGEL: chi ne ha uno nel fascicolo e' un agente (Acceso registrato o umano) */
+  var GRADI = [
+    { k: "recluta", n: "Recluta", t: "appena uscito dall'addestramento: missioni con un tutor e tanta burocrazia" },
+    { k: "agente", n: "Agente", t: "missioni sul campo con la sua cellula, una copertura da difendere" },
+    { k: "agente scelto", n: "Agente scelto", t: "le missioni che non finiscono sul Faro, e qualche segreto in più" },
+    { k: "elite", n: "Élite", t: "la squadra che chiamano quando tutto è perduto" },
+    { k: "handler", n: "Handler", t: "guida una cellula da The Halo: briefing, coperture, e chi torna a casa" }
+  ];
+  function gradoOf(t) {
+    var n = norm(t);
+    if (!n || /^\(/.test(String(t).trim())) return null;
+    for (var i = GRADI.length - 1; i >= 0; i--) if (n.indexOf(norm(GRADI[i].k)) >= 0) return GRADI[i];
+    return null;
+  }
+  /* il tesserino di ANGEL nel fascicolo */
+  function angelCard(c, G) {
+    var mat = "HC-" + ("0000" + (+c.tid % 10000 || 0)).slice(-4) + "-" + (c.nome || "X").replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase();
+    return '<div class="hc-angel"><div class="hc-angel-h"><b>ANGEL</b><small>tesserino di servizio · The Halo</small><i>' + icon("shield") + "</i></div>" +
+      '<div class="hc-angel-b"><span><small>Grado</small><b>' + esc(G.n) + "</b></span><span><small>Matricola</small><b>" + esc(mat) + "</b></span>" +
+      "<span><small>Copertura</small><b>" + esc(c.copertura && !/^\(/.test(c.copertura) ? c.copertura : "riservata") + "</b></span></div><p>" + esc(G.t) + ".</p></div>";
+  }
   var RKK = {};
   RUOLI.forEach(function (r) { RKK[r.k] = r; });
   function ruoloOf(t) {
@@ -433,12 +437,10 @@
     });
     return out;
   }
-  /* le quattro Origini: che cosa sei. Ognuna ha un dono e due azioni di partenza (gli Accesi le prendono dall'Astro, gli Eredi dalla Casa, i Riflessi da Recitare e Infiltrarsi) */
+  /* le tre Origini: che cosa sei. Ognuna ha un dono e due azioni di partenza (gli Accesi le prendono dall'Astro, i Riflessi da Recitare e Infiltrarsi) */
   var ORIGINI = [
     { k: "acceso", n: "Acceso", g: "✦", c: "#7fe3ff", campo: "Astro", t: "Una Scheggia ti ha trovato: un astro ti ha scelto. Hai un potere che non hai chiesto, un talismano, dei Colpi e, se vuoi, una Maschera.",
       dono: ["Il potere dell'Astro", "Il tuo potere non aggiunge dadi: cambia quello che puoi fare. Usato bene ti dà più effetto o una posizione migliore; spinto oltre costa Pressione."] },
-    { k: "erede", n: "Erede", g: "♔", c: "#f2c46b", campo: "Casa", t: "Sei nato in una delle Sette Case: la magia della tua Casa ce l'hai nel sangue, insieme a un cognome che pesa e a una famiglia che decide per te.",
-      dono: ["Sangue di Casa", "L'Arte della tua Casa funziona come un potere. E una volta per giocata il tuo nome ti apre una porta nell'Anello d'Oro, senza tiro."] },
     { k: "riflesso", n: "Riflesso", g: "◐", c: "#b48cf0", campo: "Mestiere (la vita che hai preso)", t: "Sei uscito da uno specchio con la faccia di qualcun altro. L'hai sostituito, o lo stai cercando; di sicuro vuoi restare. Si gioca solo su approvazione dello staff.",
       dono: ["Due facce", "Una volta per giocata copi un volto che hai visto riflesso. Non hai riflesso, il sale ti brucia e il primo specchio rotto ti chiama per nome."] },
     { k: "umano", n: "Umano", g: "◯", c: "#e6e1d6", campo: "Mestiere", t: "Nessun potere, nessun sangue speciale: agenti di ANGEL, giornalisti del Faro, poliziotti, streghe di Old Town, studenti. Il coraggio non si eredita.",
@@ -449,17 +451,17 @@
   /* le squadre (Forged in the Dark): sei tipi */
   var SQUADRE = [
     ["Cellula ANGEL", "agenti con un handler, missioni assegnate e coperture da proteggere"], ["Maschere", "Accesi senza permesso: proteggono la città a modo loro"],
-    ["Corte", "il seguito di un Erede: favori, feste e intrighi nell'Anello d'Oro"], ["Banda", "ladri, lottatori e contrabbandieri di Lowline e del porto"],
+    ["Club", "ragazzi ricchi delle Heights: soldi, feste, favori e guai"], ["Banda", "ladri, lottatori e contrabbandieri di Lowline e del porto"],
     ["Congrega", "streghe con un covo a Old Town e un rito da finire"], ["Redazione", "giornalisti e fotografi del Faro a caccia della prima pagina"]
   ];
   /* chi muove la citta': le persone che non si giocano ma giocano lo stesso */
   var PNG = [
-    { n: "Aurelio Sterling", f: "Casa di Giove", c: "#b48cf0", t: "Lo chiamano il Principe. Presiede il Consiglio dei Sette, sorride in televisione e vuole il Registro degli Accesi sulla sua scrivania." },
+    { n: "Aurelio Sterling", f: "Il sindaco", c: "#b48cf0", t: "Banchiere, sindaco, lo chiamano il Principe. Sorride in televisione e vuole il Registro degli Accesi sulla sua scrivania." },
     { n: "Ilaria Vespera", f: "Vespera Corp", c: "#5fe0e8", t: "Ha comprato più Schegge di chiunque altro. Nessuno sa che cosa ci stia costruendo al trentesimo piano." },
     { n: "Madre Seraphine", f: "ANGEL", c: "#f4f0e8", t: "Dirige ANGEL da The Halo. Protegge la città, dice. Gli Accesi che non si registrano li chiama problemi." },
     { n: "La Corona di Piombo", f: "Lowline", c: "#ff5a4a", t: "Nessuno l'ha mai vista in faccia. Comanda l'Anello di Ferro, il Sindacato del porto e il ring di Headlock." },
     { n: "Specchio", f: "I Riflessi", c: "#b48cf0", t: "Il primo Riflesso che ha parlato. Da settembre conduce il telegiornale della notte su HTV, e nessuno se n'è accorto." },
-    { n: "L'Archivista", f: "Casa di Saturno", c: "#c2a878", t: "Custode dell'Archivio Blackwood, in Old Town. Sa chi ha incrinato il Cuore. Non lo dice." }
+    { n: "L'Archivista", f: "Old Town", c: "#c2a878", t: "Custode dell'Archivio Blackwood, in Old Town. Sa chi ha incrinato il Cuore. Non lo dice." }
   ];
 
   /* ---------- il modello di scheda ---------- */
@@ -467,11 +469,11 @@
     "Nome: ",
     "Maschera: (il nome da eroe o in codice, se ce l'hai)",
     "Età: ",
-    "Origine: Acceso / Erede / Umano / Riflesso (solo su approvazione)",
+    "Origine: Acceso / Umano / Riflesso (solo su approvazione)",
     "Astro: (per gli Accesi: Sole, Luna, Mercurio, Venere, Marte, Giove, Saturno, Urano, Nettuno, Plutone; e il satellite, se vuoi)",
-    "Casa: (per gli Eredi: Sole, Luna, Marte, Mercurio, Giove, Venere, Saturno)",
     "Mestiere: (per Umani e Riflessi: agente di ANGEL, giornalista, strega, poliziotto, studente...)",
     "Ruolo: Face / Glitch / Ghost / Striker / Driver / Gadget / Mastermind / Medium / Guardian / Hunter",
+    "Grado ANGEL: (solo per gli agenti: Recluta / Agente / Agente scelto / Élite / Handler)",
     "Squadra: ",
     "Copertura: (che cosa fai di giorno, chi credono che tu sia)",
     "Anello: Oro / Argento / Ferro",
@@ -498,7 +500,7 @@
     "Esposizione: 0",
     "Cicatrici: nessuna",
     "Talenti: (uno del tuo Ruolo, per esempio Seconda pelle)",
-    "Potere: (per Accesi ed Eredi: che cosa sai fare, in una riga)",
+    "Potere: (per gli Accesi: che cosa sai fare, in una riga)",
     "Colpi: (per gli Accesi: due attacchi o mosse con un nome)",
     "Limite: (la tua debolezza)",
     "Talismano: (l'oggetto che porti sempre)",
@@ -555,8 +557,8 @@
     ["legami", "Legami e richieste", "Partner, rivali, amori e vecchi conti: cerca chi ti manca.", "heart"],
     ["squadre", "Le squadre", "Cellule, Maschere, corti, bande e congreghe: le squadre della città.", "users"],
     ["incarichi", "La bacheca degli incarichi", "Lavori, taglie, casi e favori: prendili, giocali, chiudili.", "pin"],
-    ["guglia", "La Guglia", "La torre intorno al Cuore incrinato: il Consiglio dei Sette, i musei, le terrazze.", "tower"],
-    ["case", "The Heights", "Le ville delle dinastie, il Casinò e l'Hotel Belladonna. Qui si brinda e si decide.", "crown"],
+    ["guglia", "La Guglia", "Il grattacielo intorno al Cuore incrinato: il Comune, il museo, il belvedere.", "tower"],
+    ["case", "The Heights", "Ville, attici, il Casinò e l'Hotel Belladonna. Qui si brinda e si decide.", "crown"],
     ["vespera", "Vespera Plaza", "Torri di vetro, televisione via cavo e VesperaNet. Ti vedono. Sorridi.", "eye"],
     ["seraph", "Seraph Mall", "Boutique, fontane, dischi e sala giochi. E un ascensore che scende più in basso del previsto.", "star"],
     ["halo", "The Halo", "Il quartier generale di ANGEL, sotto il mall. Ufficialmente non esiste.", "shield"],
@@ -579,7 +581,7 @@
   var CATS = [
     { k: "soglia", n: "La Soglia", sub: "per chi arriva, e per chi legge il giornale", ids: ["bacheca", "faro", "presentazioni", "alleanze"] },
     { k: "schedario", n: "L'Archivio", sub: "il codice, i fascicoli, i volti, le squadre", ids: ["tomo", "attesa", "libro", "ritratti", "legami", "squadre", "incarichi"] },
-    { k: "oro", n: "L'Anello d'Oro", sub: "il Cuore, le Case, il potere", ids: ["guglia", "case", "vespera"] },
+    { k: "oro", n: "L'Anello d'Oro", sub: "il Cuore, i soldi, il potere", ids: ["guglia", "case", "vespera"] },
     { k: "argento", n: "L'Anello d'Argento", sub: "negozi, televisioni, università e la spiaggia", ids: ["seraph", "halo", "mirror", "sidereo", "lungomare"] },
     { k: "ferro", n: "L'Anello di Ferro", sub: "il porto, i vicoli, la Barriera", ids: ["porto", "lowline", "vecchia"] },
     { k: "fuori", n: "Oltre", sub: "il mondo fuori dalla Barriera, e prima di adesso", ids: ["mondo", "ricordi"] },
@@ -768,7 +770,7 @@
       '<a class="um-lr-i' + (H.classList.contains("um-p-home") || !location.search ? " on" : "") + '" href="/" title="La prima pagina">' + icon("orbit") + "</a>" +
       '<a class="um-lr-i' + here("tomo") + '" href="' + fHref("tomo") + '" data-um-book="" title="Il Codice di Halcyon">' + icon("libro") + "</a>" +
       '<button type="button" class="um-lr-i" data-um-open="carnet" title="La mappa: tutti i luoghi della città">' + icon("map") + "</button>" +
-      '<a class="um-lr-i' + (/[?&]hc=osservatorio/.test(location.search) ? " on" : "") + '" href="/?hc=osservatorio" title="L\'Osservatorio: la Cometa, le Case, gli Astri">' + icon("cometa") + "</a><span class=\"um-lr-sep\"></span>" +
+      '<a class="um-lr-i' + (/[?&]hc=osservatorio/.test(location.search) ? " on" : "") + '" href="/?hc=osservatorio" title="L\'Osservatorio: la Cometa e gli Astri">' + icon("cometa") + "</a><span class=\"um-lr-sep\"></span>" +
       '<a class="um-lr-i' + here("libro") + '" href="' + fHref("libro") + '" title="Il Registro: i fascicoli approvati">' + icon("scroll") + "</a>" +
       '<a class="um-lr-i' + here("attesa") + '" href="' + fHref("attesa") + '" title="Scrivi il fascicolo">' + icon("penna") + "</a>" +
       '<a class="um-lr-i' + here("ritratti") + '" href="' + fHref("ritratti") + '" title="Prestavolti: prenota un volto">' + icon("specchio") + "</a><span class=\"um-lr-sep\"></span>" +
@@ -998,9 +1000,9 @@
     "Le stelle ti chiedono pazienza: chi corre oggi inciampa domani.",
     "Una parola detta al Seraph Mall arriverà sul Faro. Scegli bene a chi parli.",
     "Giornata da biblioteca: quello che cerchi è scritto, ma non dove pensi.",
-    "Un Erede ti noterà. Non è detto che sia un bene.",
+    "Qualcuno delle Heights ti noterà. Non è detto che sia un bene.",
     "Il tuo potere è inquieto: allenati, prima che decida lui per te.",
-    "Qualcuno di un'altra Casa ti deve un favore. Oggi è il giorno per riscuoterlo.",
+    "Qualcuno delle Heights ti deve un favore. Oggi è il giorno per riscuoterlo.",
     "La luna favorisce i segreti: tienine uno, rivelane un altro.",
     "Gli esami all'Istituto Sidereo sono dalla tua parte. Approfittane.",
     "Attento ai patti stretti a Lowline dopo il tramonto.",
@@ -1076,7 +1078,7 @@
       $(".ua-hi-t b", box).textContent = m.n || "Senza nome";
       $(".ua-hi-av", box).innerHTML = m.pic ? '<img src="' + esc(m.pic) + '" alt="">' : "<i>" + esc((m.n || "?").charAt(0)) + "</i>";
       $(".ua-wid", box).innerHTML =
-        '<button type="button" class="ua-w" data-app="luoghi"><span class="ua-wk">La Cometa</span><b>' + esc(cometaOggi(n).fase) + "</b><small>" + esc(lu.n) + " · regna " + esc(casaDelGiorno(n).g + " " + casaDelGiorno(n).n) + "</small></button>" +
+        '<button type="button" class="ua-w" data-app="luoghi"><span class="ua-wk">La Cometa</span><b>' + esc(cometaOggi(n).fase) + "</b><small>" + esc(lu.n) + " · giorno di " + esc(astroDelGiorno(n).g + " " + astroDelGiorno(n).n) + "</small></button>" +
         '<button type="button" class="ua-w" data-app="oroscopo" style="--c:' + EL_COL[s.el] + '"><span class="ua-wk">' + s.g + "︎ " + esc(s.n) + "</span><b>" + esc(h.good) + "</b><small>la stella favorevole di oggi</small></button>";
       tick();
     }
@@ -1212,15 +1214,15 @@
     }
     var SIGNS = [
       sg("ariete", "Ariete", "♈", "fuoco", [3, 21], [4, 19], "Marte", "inizio, slancio, sfida", "Coraggioso, diretto, impossibile da fermare.", "Impaziente, testardo, attacca prima di ascoltare.", "La notte della Cometa era in Ariete: molti Accesi giurano che non sia un caso."),
-      sg("toro", "Toro", "♉", "terra", [4, 20], [5, 20], "Venere", "radici, piacere, lealtà", "Paziente, sensuale, leale fino all'ostinazione.", "Possessivo, lento a perdonare.", "Alla Casa di Venere dicono che un Toro non dimentichi mai un torto, né un favore."),
+      sg("toro", "Toro", "♉", "terra", [4, 20], [5, 20], "Venere", "radici, piacere, lealtà", "Paziente, sensuale, leale fino all'ostinazione.", "Possessivo, lento a perdonare.", "Sulle Heights dicono che un Toro non dimentichi mai un torto, né un favore."),
       sg("gemelli", "Gemelli", "♊", "aria", [5, 21], [6, 20], "Mercurio", "parola, curiosità, doppiezza", "Brillante, curioso, parla con chiunque.", "Incostante, con due verità sempre pronte.", "Nessuno fa arrivare una voce al Faro più in fretta di un Gemelli."),
       sg("cancro", "Cancro", "♋", "acqua", [6, 21], [7, 22], "Luna", "casa, memoria, protezione", "Protettivo, intuitivo, fedele.", "Lunatico, rancoroso, si chiude nel guscio.", "Figli della Luna: alla Villa delle Maree li vogliono tutti."),
-      sg("leone", "Leone", "♌", "fuoco", [7, 23], [8, 22], "Sole", "regalità, cuore, gloria", "Generoso, magnetico, nato per stare al centro.", "Orgoglioso, ferito da ogni indifferenza.", "Il Sole governa il Leone e la Casa del Sole governa mezza città. Lo ricordano a tutti."),
+      sg("leone", "Leone", "♌", "fuoco", [7, 23], [8, 22], "Sole", "regalità, cuore, gloria", "Generoso, magnetico, nato per stare al centro.", "Orgoglioso, ferito da ogni indifferenza.", "Il Sole governa il Leone, e i Leoni governano ogni festa sulle Heights. Lo ricordano a tutti."),
       sg("vergine", "Vergine", "♍", "terra", [8, 23], [9, 22], "Mercurio", "cura, metodo, precisione", "Precisa, attenta, instancabile.", "Critica, ansiosa, implacabile con sé.", "I migliori gadget di The Halo portano la firma di una Vergine."),
-      sg("bilancia", "Bilancia", "♎", "aria", [9, 23], [10, 22], "Venere", "armonia, giustizia, bellezza", "Elegante, diplomatica, vede tutte le parti.", "Indecisa, teme il conflitto più della menzogna.", "Al Consiglio dei Sette una Bilancia firma una pace e una condanna con lo stesso sorriso."),
+      sg("bilancia", "Bilancia", "♎", "aria", [9, 23], [10, 22], "Venere", "armonia, giustizia, bellezza", "Elegante, diplomatica, vede tutte le parti.", "Indecisa, teme il conflitto più della menzogna.", "In Comune una Bilancia firma una pace e una condanna con lo stesso sorriso."),
       sg("scorpione", "Scorpione", "♏", "acqua", [10, 23], [11, 21], "Marte e Plutone", "segreto, passione, rinascita", "Intenso, magnetico, fedele fino alla fine.", "Geloso, vendicativo.", "Gli Accesi di Plutone nati in novembre tornano sempre. Anche quando non dovrebbero."),
       sg("sagittario", "Sagittario", "♐", "fuoco", [11, 22], [12, 21], "Giove", "viaggio, verità, libertà", "Ottimista, avventuroso, sincero fino alla brutalità.", "Imprudente, promette più di quanto mantenga.", "I Sagittari partono: un volo per Tokyo, un treno per New York. Tornano con una storia."),
-      sg("capricorno", "Capricorno", "♑", "terra", [12, 22], [1, 19], "Saturno", "ambizione, disciplina, vetta", "Ambizioso, costruisce per durare.", "Freddo, calcolatore.", "Un Capricorno al Consiglio dei Sette è una certezza: la domanda è quando."),
+      sg("capricorno", "Capricorno", "♑", "terra", [12, 22], [1, 19], "Saturno", "ambizione, disciplina, vetta", "Ambizioso, costruisce per durare.", "Freddo, calcolatore.", "Un Capricorno in Comune è una certezza: la domanda è quando."),
       sg("acquario", "Acquario", "♒", "aria", [1, 20], [2, 18], "Saturno e Urano", "visione, ribellione, futuro", "Visionario, indipendente.", "Distaccato, ribelle per principio.", "Metà dei Glitch della città sono Acquario. L'altra metà mente."),
       sg("pesci", "Pesci", "♓", "acqua", [2, 19], [3, 20], "Giove e Nettuno", "sogno, empatia, mistero", "Empatico, sognatore, sente quello che gli altri nascondono.", "Sfuggente, si perde nelle illusioni altrui.", "I Medium dicono che i Pesci sentano i Riflessi prima che escano dallo specchio.")
     ];
@@ -1248,7 +1250,7 @@
     function moonPhase(t) { var a = moonAge(t), i = Math.floor(((a / SYN) * 8 + 0.5)) % 8, illum = (1 - Math.cos((2 * Math.PI * a) / SYN)) / 2; return { age: a, i: i, n: PHASES[i][0], k: PHASES[i][1], illum: illum, waxing: a < SYN / 2 }; }
     function nextFull(t) { var a = moonAge(t), dd = SYN / 2 - a; if (dd < 0.5) dd += SYN; return new Date(t + dd * 864e5); }
     function nextNew(t) { var a = moonAge(t), dd = SYN - a; if (dd < 0.5) dd += SYN; return new Date(t + dd * 864e5); }
-    var TURNS = [[3, 20, "Equinozio di primavera", "Luce e buio pari: alla Casa di Saturno si firmano i patti."], [6, 21, "Solstizio d'estate", "Il giorno più lungo: la Casa del Sole accende la Ashford Tower."], [9, 22, "Equinozio d'autunno", "Si riapre l'Istituto Sidereo, e le Case cercano nuovi satelliti."], [12, 21, "Solstizio d'inverno", "La notte più lunga: la Barriera brilla come non mai."]];
+    var TURNS = [[3, 20, "Equinozio di primavera", "Luce e buio pari: a Old Town si firmano i patti."], [6, 21, "Solstizio d'estate", "Il giorno più lungo: la Guglia resta accesa fino all'alba."], [9, 22, "Equinozio d'autunno", "Si riapre l'Istituto Sidereo, e ANGEL cerca nuove reclute."], [12, 21, "Solstizio d'inverno", "La notte più lunga: la Barriera brilla come non mai."]];
     function nextTurn(now) {
       var y = now.getFullYear(), best = null;
       for (var k = 0; k < 2; k++) TURNS.forEach(function (x) { var t = new Date(y + k, x[0] - 1, x[1], 12); if (t > now && (!best || t < best.t)) best = { t: t, n: x[2], note: x[3] }; });
@@ -1256,17 +1258,17 @@
     }
     function rng(seed) { var s0 = seed >>> 0; return function () { s0 = (s0 + 0x6d2b79f5) >>> 0; var t = s0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
     var HA = ["Le stelle si allineano a tuo favore, ma non per molto:", "Venere ti guarda con un sopracciglio alzato:", "Marte attraversa la tua casa delle rivalità:", "La Luna è dalla tua parte, il che non vuol dire che lo sia chiunque altro:", "Mercurio ti porta notizie che non hai chiesto:", "Il Sole illumina un angolo che avresti preferito lasciare in ombra:", "Saturno ti ricorda che ogni scorciatoia ha un pedaggio:", "Giove allarga le possibilità, e i guai:", "La Cometa ti passa sopra la testa:", "Il cielo è limpido, la tua testa meno:"];
-    var HB = ["un {S} incrocerà la tua strada al Seraph Mall", "qualcuno della Casa di {H} ti offrirà un favore che non puoi rifiutare", "una parola detta in fretta finirà sul Faro", "un vecchio rivale ha bisogno di te, e lo odia", "il tuo potere sarà più forte del solito, e più difficile da tenere", "un segreto cerca una via d'uscita", "il tuo cercapersone suonerà nel momento peggiore", "uno specchio ti guarderà un attimo più del dovuto", "una telefonata da una cabina cambierà la tua settimana", "un Angelo ti sta seguendo, o almeno ci prova"];
+    var HB = ["un {S} incrocerà la tua strada al Seraph Mall", "un Acceso {H} ti offrirà un favore che non puoi rifiutare", "una parola detta in fretta finirà sul Faro", "un vecchio rivale ha bisogno di te, e lo odia", "il tuo potere sarà più forte del solito, e più difficile da tenere", "un segreto cerca una via d'uscita", "il tuo cercapersone suonerà nel momento peggiore", "uno specchio ti guarderà un attimo più del dovuto", "una telefonata da una cabina cambierà la tua settimana", "un Angelo ti sta seguendo, o almeno ci prova"];
     var HC = ["Non fidarti di chi sorride troppo.", "Evita Lowline dopo mezzanotte.", "Indossa qualcosa d'argento.", "Registra la tua canzone preferita dalla radio: ti servirà.", "Copri gli specchi di casa, per sicurezza.", "Rispondi a quel messaggio in segreteria. Sì, quello.", "Paga il conto al diner del Boardwalk, per una volta.", "La risposta è nella biblioteca dell'Istituto, terzo scaffale.", "Di' la verità, una volta. Vedrai le facce.", "Qualcuno sta per innamorarsi: forse non di te."];
     var COLORI2 = ["oro", "argento", "rosso Marte", "blu notte", "verde salvia", "lilla", "nero inchiostro", "rame", "azzurro neon", "rosa shocking"];
     function horoscope(sign, date) {
       var dt = date || new Date(), key = dt.getFullYear() * 10000 + (dt.getMonth() + 1) * 100 + dt.getDate(), idx = SIGNS.indexOf(sign);
       var r = rng(key * 31 + (idx + 1) * 7919);
       function pick(a) { return a[Math.floor(r() * a.length)]; }
-      var other = SIGNS[(idx + 1 + Math.floor(r() * 11)) % 12], house = CASE[Math.floor(r() * 7)];
+      var other = SIGNS[(idx + 1 + Math.floor(r() * 11)) % 12], house = ASTRI[Math.floor(r() * ASTRI.length)];
       var good = AZIONI[Math.floor(r() * AZIONI.length)], bad = AZIONI[Math.floor(r() * AZIONI.length)];
       if (bad === good) bad = AZIONI[(AZIONI.indexOf(good) + 5) % AZIONI.length];
-      return { text: pick(HA) + " " + pick(HB).replace("{S}", other.n).replace("{H}", house.n) + ". " + pick(HC), good: good, bad: bad, luck: 1 + Math.floor(r() * 5), love: 1 + Math.floor(r() * 5), power: 1 + Math.floor(r() * 5), color: pick(COLORI2), num: 1 + Math.floor(r() * 22), match: other };
+      return { text: pick(HA) + " " + pick(HB).replace("{S}", other.n).replace("{H}", delAstro(house.k) + house.n) + ". " + pick(HC), good: good, bad: bad, luck: 1 + Math.floor(r() * 5), love: 1 + Math.floor(r() * 5), power: 1 + Math.floor(r() * 5), color: pick(COLORI2), num: 1 + Math.floor(r() * 22), match: other };
     }
     function sunSvg() {
       var rr = "";
@@ -1283,7 +1285,7 @@
   })();
   /* ======================================================================
      L'OSSERVATORIO (/?hc=osservatorio): la pagina dell'Istituto Sidereo, impaginata come Oltre la Foschia.
-     Il cielo di oggi (nel tempo di gioco), la Grande Cometa e i suoi conti alla rovescia, le Sette Case
+     Il cielo di oggi (nel tempo di gioco), la Grande Cometa e i suoi conti alla rovescia
      e il giorno che reggono, i dieci Astri degli Accesi, "in che giorno sei nato?" e la luna dei prossimi trenta giorni.
      ====================================================================== */
   var FIRM_BG = "https://images.unsplash.com/photo-1619551847939-bc263f0ab0aa?w=1900&q=60&auto=format&fit=crop";
@@ -1297,7 +1299,7 @@
     var orb = [["mercurio", 16, "☿"], ["venere", 22, "♀"], ["luna", 28, "☽"], ["marte", 34, "♂"], ["giove", 40, "♃"], ["saturno", 46, "♄"], ["urano", 52, "♅"], ["nettuno", 57, "♆"], ["plutone", 62, "♇"]];
     var g = "", p = "";
     orb.forEach(function (o, i) {
-      var c = (ASK[o[0]] || CK[o[0]] || {}).c || "#f4f0e8";
+      var c = (ASK[o[0]] || {}).c || "#f4f0e8";
       g += '<circle class="hc-orb-o" cx="0" cy="0" r="' + o[1] + '"/>';
       p += '<g class="hc-orb-p" style="--d:' + (28 + i * 19) + "s;--a:" + (i * 47) + 'deg"><circle cx="' + o[1] + '" cy="0" r="' + (o[0] === "giove" || o[0] === "saturno" ? 2.6 : 1.8) + '" fill="' + c + '"/>' +
         (o[0] === "saturno" ? '<ellipse cx="' + o[1] + '" cy="0" rx="4.6" ry="1.4" fill="none" stroke="' + c + '" stroke-width=".5"/>' : "") +
@@ -1316,7 +1318,7 @@
     var cont = $(".container");
     if (!cont) return false;
     H.classList.add("um-p-firm");
-    var L = LORE, now = new Date(), T = now.getTime(), CO = cometaOggi(now), G = CO.g, cd = casaDelGiorno(now);
+    var L = LORE, now = new Date(), T = now.getTime(), CO = cometaOggi(now), G = CO.g, cd = astroDelGiorno(now);
     var sun = L.sunSign(T), msn = L.moonSign(T), ph = L.moonPhase(T), full = L.nextFull(T), turn = L.nextTurn(now), hs = L.horoscope(sun, now);
     function stars5(v) { var o = ""; for (var i = 1; i <= 5; i++) o += '<i class="' + (i <= v ? "on" : "") + '"></i>'; return '<span class="nx-st5">' + o + "</span>"; }
     var page = el("div", "nx-home nx-firm", "");
@@ -1324,25 +1326,17 @@
     var hero = '<section class="nx-hero nx-hero-firm" data-dot="L\'Osservatorio"><span class="nx-hero-bg" style="background-image:url(\'' + FIRM_BG + '\')"></span>' +
       '<span class="hc-firm-orb">' + orrery() + "</span>" +
       '<div class="nx-hero-in"><p class="nx-hero-k">L\'Osservatorio · Istituto Sidereo · Anello d\'Argento</p><h1>Il cielo di Halcyon</h1>' +
-      '<p class="nx-hero-tag"><b>' + esc(GSET[G.getDay()] + " " + dataGioco(G)) + ".</b> Oggi regna " + esc(cd.g + " " + cd.n) + ". La Grande Cometa: " + esc(CO.fase.toLowerCase()) + ".</p>" +
-      '<div class="nx-hero-cta"><a class="nx-btn is-main" href="#nx-cometa" data-um-go>La Cometa</a><a class="nx-btn" href="#nx-case" data-um-go>Le Sette Case</a><a class="nx-btn" href="#nx-astri" data-um-go>Gli Astri</a></div></div></section>';
+      '<p class="nx-hero-tag"><b>' + esc(GSET[G.getDay()] + " " + dataGioco(G)) + ".</b> Oggi è il giorno " + esc(delAstro(cd.k) + cd.g + " " + cd.n) + ". La Grande Cometa: " + esc(CO.fase.toLowerCase()) + ".</p>" +
+      '<div class="nx-hero-cta"><a class="nx-btn is-main" href="#nx-cometa" data-um-go>La Cometa</a><a class="nx-btn" href="#nx-astri" data-um-go>Gli Astri</a></div></div></section>';
 
     var dash = '<section class="nx-dash" id="nx-cometa" data-dot="Il cielo di oggi"><div class="nx-dash-in">' +
-      '<div><p class="nx-k">Oggi, a Halcyon</p><b class="nx-big">' + esc(GSET[G.getDay()]) + '</b><p class="nx-yr"><b>' + G.getDate() + "</b> <i>" + esc(MESI[G.getMonth()]) + " " + G.getFullYear() + '</i></p><p class="nx-p">Il giorno di <b style="color:' + cd.c + '">' + esc(cd.g + " " + cd.n) + "</b>, metallo: " + esc(cd.metal) + ". " + esc(cd.motto) + "</p></div>" +
+      '<div><p class="nx-k">Oggi, a Halcyon</p><b class="nx-big">' + esc(GSET[G.getDay()]) + '</b><p class="nx-yr"><b>' + G.getDate() + "</b> <i>" + esc(MESI[G.getMonth()]) + " " + G.getFullYear() + '</i></p><p class="nx-p">Il giorno <b style="color:' + cd.c + '">' + esc(delAstro(cd.k) + cd.g + " " + cd.n) + "</b>, metallo: " + esc(cd.metal) + ". Gli Accesi " + esc(delAstro(cd.k) + cd.n) + " dicono di sentirsi più forti.</p></div>" +
       '<div><p class="nx-k">La Grande Cometa</p><b class="nx-big">' + esc(CO.fase) + '</b><p class="nx-p">' + esc(CO.nota) + '</p><p class="hc-lcd"><span>minima distanza</span><b>' + (CO.vicina > 0 ? CO.vicina : 0) + '</b><small>giorni</small></p><p class="hc-lcd"><span>perielio</span><b>' + (CO.perielio > 0 ? CO.perielio : 0) + "</b><small>giorni</small></p></div>" +
       '<div><p class="nx-k">Il Sole e la Luna</p><div class="nx-fire-row">' + moonSvg(ph.age, "is-big") + '<div><b class="nx-big">' + esc(ph.n) + '</b><p class="nx-p">Sole in ' + esc(sun.n) + ", Luna in " + esc(msn.n) + ". Luna piena il " + full.getDate() + " " + esc(MESI[full.getMonth()]) + ".</p></div></div></div>" +
       '<div><p class="nx-k">Dalla notte della Cometa</p><b class="nx-big">' + CO.dalla + '</b><p class="nx-p">giorni dal 25 marzo 1996, quando il Cuore si è incrinato e sono cadute le prime Schegge.</p></div>' +
       '<div><p class="nx-k">Al Millennio</p><b class="nx-big">' + CO.millennio + '</b><p class="nx-p">giorni al 1 gennaio 2000. ' + esc(turn ? turn.n + " " + giorniTesto(Math.ceil((turn.t - now) / 864e5)) + "." : "") + "</p></div>" +
       '<div class="nx-orc"><p class="nx-k">L\'oroscopo di Radio Halcyon</p><blockquote>' + esc(hs.text) + "</blockquote><small>" + esc(sun.n) + " · Fortuna " + stars5(hs.luck) + " · azione favorevole: " + esc(hs.good.n) + "</small></div>" +
       "</div></section>";
-
-    var caseHtml = '<section class="nx-cat" id="nx-case" data-dot="Le Sette Case">' + chapterOLF("case", "Le Sette Case", "sette astri, sette giorni, sette metalli") + '<div class="nx-pcs hc-houses">' +
-      CASE.map(function (c) {
-        var on = c.k === cd.k;
-        return '<article class="nx-pc hc-house' + (on ? " is-today" : "") + '" style="--c:' + c.c + '"><div class="hc-house-g"><span>' + c.g + "</span><small>" + esc(c.giorno) + " · " + esc(c.metal) + "</small>" + (on ? "<em>regna oggi</em>" : "") + "</div>" +
-          '<div class="nx-pc-b"><h3>La Casa ' + (c.k === "sole" ? "del " : c.k === "luna" ? "della " : "di ") + esc(c.n) + "</h3><p><b>" + esc(c.art) + ".</b> " + esc(c.nota) + '</p><p class="hc-motto">«' + esc(c.motto) + "»</p></div>" +
-          '<div class="nx-pc-f"><span class="nx-pc-c">Sede: <b>' + esc(c.sede) + "</b></span></div></article>";
-      }).join("") + "</div></section>";
 
     var astri = '<section class="nx-cat" id="nx-astri" data-dot="Gli Astri">' + chapterOLF("astri", "Gli Astri degli Accesi", "dieci pianeti, dieci famiglie di poteri") + '<div class="nx-pcs hc-astri">' +
       ASTRI.map(function (a) {
@@ -1351,11 +1345,11 @@
       }).join("") + "</div></section>";
 
     var tools = '<section class="nx-cat" id="nx-trova" data-dot="Gli strumenti">' + chapterOLF("strumenti", "Gli strumenti dell'Osservatorio", "per chi vuole sapere sotto quale astro è nato") + '<div class="nx-tools">' +
-      '<article class="nx-tool"><p class="nx-k">In che giorno sei nato?</p><h3>Il tuo astro di nascita</h3><p class="nx-p">Ogni giorno della settimana ha il suo astro e la sua Casa. Scrivi una data di nascita: l\'Osservatorio ti dice chi regnava quel giorno.</p>' +
+      '<article class="nx-tool"><p class="nx-k">In che giorno sei nato?</p><h3>Il tuo astro di nascita</h3><p class="nx-p">Ogni giorno della settimana ha il suo astro. Scrivi una data di nascita: l\'Osservatorio ti dice chi regnava quel giorno.</p>' +
       '<div class="nx-form"><label><span>Giorno</span><input type="number" min="1" max="31" value="14" data-fi="d"></label><label><span>Mese</span><select data-fi="m">' +
       MESI.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (i === 1 ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + '</select></label><label><span>Anno</span><input type="number" min="1900" max="1999" value="1976" data-fi="y"></label></div><div class="nx-tool-r" data-fi="out"></div></article>' +
       '<article class="nx-tool"><p class="nx-k">La Cometa, giorno per giorno</p><h3>Le date da segnare</h3><ul class="hc-dates">' +
-      [["9 marzo 1997", "L'eclissi totale di Sole: dall'altra parte del mondo la Cometa si vede in pieno giorno", COMETA.eclissi], ["22 marzo 1997", "La Grande Cometa alla minima distanza dalla Terra", COMETA.vicina], ["25 marzo 1997", "Un anno dalla notte della Cometa", [1997, 3, 25]], ["1 aprile 1997", "La Cometa al perielio: il punto più vicino al Sole", COMETA.perielio], ["1 gennaio 2000", "Il Millennio. Qualcuno dice che i computer si fermeranno", COMETA.millennio], ["5 maggio 2000", "I pianeti allineati. Alla Casa di Saturno non ne parlano", COMETA.allineamento]].map(function (x) {
+      [["9 marzo 1997", "L'eclissi totale di Sole: dall'altra parte del mondo la Cometa si vede in pieno giorno", COMETA.eclissi], ["22 marzo 1997", "La Grande Cometa alla minima distanza dalla Terra", COMETA.vicina], ["25 marzo 1997", "Un anno dalla notte della Cometa", [1997, 3, 25]], ["1 aprile 1997", "La Cometa al perielio: il punto più vicino al Sole", COMETA.perielio], ["1 gennaio 2000", "Il Millennio. Qualcuno dice che i computer si fermeranno", COMETA.millennio], ["5 maggio 2000", "I pianeti allineati. A Old Town non ne parlano", COMETA.allineamento]].map(function (x) {
         var n = giorniA(G, x[2]);
         return "<li" + (n < 0 ? ' class="is-past"' : "") + "><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span><em>" + esc(giorniTesto(n)) + "</em></li>";
       }).join("") + "</ul></article></div></section>";
@@ -1367,7 +1361,7 @@
     }
     var luna2 = '<section class="nx-cat" data-dot="La luna">' + chapterOLF("luna", "La luna dei prossimi trenta giorni", "per i Medium, gli Hunter e gli Accesi della Luna") + '<ol class="nx-moons">' + moons + "</ol></section>";
 
-    page.innerHTML = hero + dash + '<div class="nx-col">' + caseHtml + astri + tools + luna2 + "</div>";
+    page.innerHTML = hero + dash + '<div class="nx-col">' + astri + tools + luna2 + "</div>";
     cont.insertBefore(page, cont.firstChild);
     page.addEventListener("click", function (e) {
       var a = e.target.closest("[data-um-go]");
@@ -1376,11 +1370,11 @@
     var dI = $('[data-fi="d"]', page), mI = $('[data-fi="m"]', page), yI = $('[data-fi="y"]', page), out = $('[data-fi="out"]', page);
     function find() {
       var y = Math.max(1900, Math.min(2000, +yI.value || 1976)), m = +mI.value, dd = Math.max(1, Math.min(31, +dI.value || 1));
-      var dt = new Date(y, m - 1, dd, 12), c = CASE[dt.getDay()], s = L.signOfDate(m, dd), a = ASK[c.k] || null;
-      out.style.setProperty("--c", c.c);
-      out.innerHTML = '<span class="nx-tool-g">' + c.g + "</span><div><b>" + esc(GSET[dt.getDay()]) + "</b><small>il giorno di " + esc(c.n) + " · " + esc(c.metal) + " · " + esc(s.n) + "</small>" +
-        "<p>Sei nato sotto la Casa " + (c.k === "sole" ? "del " : c.k === "luna" ? "della " : "di ") + esc(c.n) + ": " + esc(c.art) + "." + (a ? " Se una Scheggia ti trovasse, forse ti darebbe la " + esc(a.fam.toLowerCase()) + "." : "") + "</p>" +
-        '<a href="' + fHref("case") + '">The Heights ' + icon("arrow") + "</a></div>";
+      var dt = new Date(y, m - 1, dd, 12), x = GIORNI_ASTRO[dt.getDay()], a = ASK[x[0]], s = L.signOfDate(m, dd);
+      out.style.setProperty("--c", a.c);
+      out.innerHTML = '<span class="nx-tool-g">' + a.g + "</span><div><b>" + esc(GSET[dt.getDay()]) + "</b><small>il giorno " + esc(delAstro(a.k) + a.n) + " · " + esc(x[2]) + " · " + esc(s.n) + "</small>" +
+        "<p>Sei nato nel giorno " + esc(delAstro(a.k) + a.n) + ". Se una Scheggia ti trovasse, forse ti darebbe il potere della famiglia " + esc(a.fam) + ": " + esc(a.pot) + ".</p>" +
+        '<a href="#nx-astri" data-um-go>Gli Astri ' + icon("arrow") + "</a></div>";
     }
     [dI, mI, yI].forEach(function (x) { x.addEventListener("input", find); x.addEventListener("change", find); });
     find();
@@ -1389,8 +1383,8 @@
     return true;
   }
   /* ======================================================================
-     LA PRIMA PAGINA: la testata con l'orrery, la striscia di oggi (Casa che regna, Cometa, Faro, giocate),
-     la mappa della citta', i tre Anelli a mosaico, chi muove la citta', l'Archivio e le Sette Case
+     LA PRIMA PAGINA: la testata con l'orrery, la striscia di oggi (astro del giorno, Cometa, Faro, giocate),
+     la mappa della citta', i tre Anelli a mosaico, chi muove la citta', l'Archivio e gli Astri
      ====================================================================== */
   function boardData() {
     var F = {};
@@ -1483,31 +1477,9 @@
 
   /* ---------- come in Oltre la Foschia: testata, striscia, capitoli, mosaici, conti in fondo ---------- */
   var HERO_BG = "https://images.unsplash.com/photo-1649267883103-f6ad38563bea?w=2000&q=60&auto=format&fit=crop";
-  /* lo skyline di Halcyon, disegnato: palazzi con le finestre accese, la Guglia Art Deco con il Cuore in cima,
-     la sopraelevata con il treno della notte. Un solo SVG, finestre a motivo (leggero) */
-  function skyline() {
-    var r = seeded("halcyon-1996"), b = "", w = "", x = -10, W = 1600, Hh = 360;
-    while (x < W) {
-      var bw = 30 + Math.floor(r() * 72), bh = 60 + Math.floor(r() * 150), mid = x + bw / 2;
-      if (Math.abs(mid - 1080) < 260) bh += 50;
-      if (Math.abs(mid - 1080) < 70) { x += bw; continue; }
-      var y = Hh - bh;
-      b += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '"/>';
-      if (r() < 0.32) b += '<rect x="' + (x + Math.round(bw * 0.25)) + '" y="' + (y - 12) + '" width="' + Math.round(bw * 0.5) + '" height="12"/>';
-      if (r() < 0.16) b += '<rect x="' + (x + Math.round(bw / 2) - 1) + '" y="' + (y - 34) + '" width="2" height="34"/>';
-      w += '<rect x="' + (x + 4) + '" y="' + (y + 8) + '" width="' + (bw - 8) + '" height="' + (bh - 8) + '" fill="url(#hc-win' + "abc".charAt(Math.floor(r() * 3)) + ')"/>';
-      x += bw + (r() < 0.3 ? 3 : 0);
-    }
-    var g = '<path class="hc-sk-g" d="M1040 360V120h80v240ZM1048 120V88h64v32ZM1058 88V62h44v26ZM1066 62V40h28v22ZM1074 40V22h12v18Z"/>' +
-      '<path class="hc-sk-gw" d="M1050 130h60M1050 150h60M1050 170h60M1050 190h60M1050 210h60M1050 230h60M1050 250h60M1050 270h60M1050 290h60M1050 310h60"/>' +
-      '<path class="hc-sk-gl" d="M1080 22V-6"/><circle class="hc-sk-halo" cx="1080" cy="30" r="22"/><circle class="hc-sk-core" cx="1080" cy="30" r="6"/><path class="hc-sk-crack" d="M1078 25l3 4-2 2 3 4"/>';
-    var rail = '<path class="hc-sk-rail" d="M0 318H1600"/><path class="hc-sk-rail" d="M0 322H1600" stroke-dasharray="2 14"/><g class="hc-sk-train"><rect x="-140" y="306" width="120" height="11" rx="2"/><path d="M-134 310h12M-118 310h12M-102 310h12M-86 310h12M-70 310h12M-54 310h12"/></g>';
-    return '<svg class="hc-sky" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>' +
-      '<pattern id="hc-wina" width="30" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="6" fill="#ffd79a" opacity=".55"/><rect x="18" y="13" width="4" height="6" fill="#ffd79a" opacity=".35"/></pattern>' +
-      '<pattern id="hc-winb" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="12" y="4" width="4" height="6" fill="#9fe6ff" opacity=".4"/><rect x="3" y="19" width="4" height="6" fill="#ffe2b0" opacity=".5"/></pattern>' +
-      '<pattern id="hc-winc" width="40" height="26" patternUnits="userSpaceOnUse"><rect x="6" y="5" width="4" height="6" fill="#ff8f9c" opacity=".45"/><rect x="26" y="15" width="4" height="6" fill="#ffd79a" opacity=".3"/></pattern>' +
-      '</defs><g class="hc-sk-b">' + b + "</g><g>" + w + "</g>" + g + rail + "</svg>";
-  }
+  /* l'Angelo della Guglia: San Michele, patrono della citta', guarda il Cuore dall'alto */
+  var HERO_STATUE = "https://images.unsplash.com/photo-1574359587026-daf1bfd26baa?w=1400&q=70&auto=format&fit=crop";
+
   /* il segno di ogni capitolo: un astro */
   var CH_SIGN = { soglia: "☉", schedario: "☽", mappa: "⊙", oro: "♃", argento: "☿", ferro: "♂", fuori: "♆", offgame: "♀", minacce: "♄", case: "♄", astri: "✦", strumenti: "♅", luna: "☽", faro: "☿" };
   /* la forma del mosaico, capitolo per capitolo (griglia di 12 colonne, righe da 212px) */
@@ -1515,7 +1487,7 @@
   var ORACOLI = [
     "Chi vola sopra la Guglia di notte non ha paura di cadere. Ha paura di essere visto.",
     "Quando lo specchio del bagno si appanna da solo, non scriverci il tuo nome.",
-    "Le Case danno feste agli Accesi. Chi entra come ospite esce come satellite.",
+    "Le Heights danno feste agli Accesi. Chi entra come ospite esce come trofeo.",
     "La Cometa torna a marzo. Il Cuore la sta aspettando.",
     "Al Seraph Mall c'è un piano che l'ascensore non segna. Non premere due volte.",
     "Il Faro sa sempre tutto un giorno prima. Chi glielo dice?",
@@ -1667,7 +1639,7 @@
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
     if (location.search && !/^\?(?:$|act=idx|anteprima=[01]$)/.test(location.search)) return;
-    var F = boardData(), ST = statsData(), C = homeCfg(), now = new Date(), CO = cometaOggi(now), G = CO.g, cd = casaDelGiorno(now);
+    var F = boardData(), ST = statsData(), C = homeCfg(), now = new Date(), CO = cometaOggi(now), G = CO.g, cd = astroDelGiorno(now);
     H.classList.add("um-p-home");
     function has(k) { return SEC[k] && SEC[k].id && F[SEC[k].id]; }
     function fOf(k) { var s = SEC[k]; return (s && s.id && F[s.id]) || { id: "", href: fHref("tomo"), topics: 0, replies: 0, last: null, fresh: false, desc: "" }; }
@@ -1676,7 +1648,7 @@
 
     /* ---------- la testata: la citta' di notte, l'orrery dietro, l'Angelo della Guglia a destra ---------- */
     var hero = '<section class="nx-hero hc-hero" id="um-s0" data-dot="Halcyon"><span class="nx-hero-bg" style="background-image:url(\'' + HERO_BG + '\')"></span>' +
-      '<span class="hc-hero-orb">' + orrery("is-hero") + '</span><span class="hc-hero-bar" aria-hidden="true"></span>' + skyline() +
+      '<span class="hc-hero-orb">' + orrery("is-hero") + '</span><span class="nx-hero-statue" style="background-image:url(\'' + HERO_STATUE + '\')"></span><span class="hc-hero-bar" aria-hidden="true"></span>' +
       '<div class="nx-hero-in"><p class="nx-hero-k">' + esc(GSET[G.getDay()] + " " + dataGioco(G)) + " · costa est · la città accesa · GDR play by forum</p><h1>Halcyon</h1>" +
       '<p class="nx-hero-tag"><b>' + G.getFullYear() + ".</b> Una metropoli sull'Atlantico, due ore a nord di New York, costruita intorno a una stella caduta. Da marzo la stella è incrinata, la città è chiusa in una Barriera di luce e la gente ha cominciato a volare.</p>" +
       '<div class="nx-hero-cta"><a class="nx-btn is-main" href="' + fHref("attesa") + '">Scrivi il fascicolo</a><a class="nx-btn" href="' + fHref("tomo") + '" data-um-book="">Il Codice</a><a class="nx-btn is-ghost" href="/?hc=osservatorio">L\'Osservatorio &rarr;</a></div></div>' +
@@ -1686,11 +1658,11 @@
     var online = ST.online.length, doy = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5), oi = doy % ORACOLI.length;
     var news = C.news.slice(0, 2);
     var dash = '<section class="nx-dash hc-dash" data-dot="Halcyon oggi"><div class="nx-dash-in">' +
-      '<div class="hc-day" style="--c:' + cd.c + '"><p class="nx-k">Halcyon, oggi</p><b class="nx-big">' + esc(GSET[G.getDay()]) + '</b><p class="nx-yr"><b>' + G.getDate() + "</b> <i>" + esc(MESI[G.getMonth()]) + " " + G.getFullYear() + '</i></p><p class="nx-p">Regna <b>' + esc(cd.g + " " + cd.n) + "</b>: " + esc(cd.art) + ".</p></div>" +
+      '<div class="hc-day" style="--c:' + cd.c + '"><p class="nx-k">Halcyon, oggi</p><b class="nx-big">' + esc(GSET[G.getDay()]) + '</b><p class="nx-yr"><b>' + G.getDate() + "</b> <i>" + esc(MESI[G.getMonth()]) + " " + G.getFullYear() + '</i></p><p class="nx-p">Il giorno <b>' + esc(delAstro(cd.k) + cd.g + " " + cd.n) + "</b>: " + esc(cd.fam.toLowerCase()) + ".</p></div>" +
       '<div class="hc-com"><p class="nx-k">La Grande Cometa</p><b class="nx-big">' + esc(CO.fase) + '</b><p class="hc-lcd"><span>alla minima distanza</span><b>' + ("00" + Math.max(0, CO.vicina)).slice(-3) + '</b><small>giorni</small></p><p class="nx-p">' + esc(CO.nota) + "</p></div>" +
       '<div class="nx-news"><p class="nx-k">Il Faro</p><div data-hc="faro">' + (news.length ? news.map(function (n) { return '<a class="nx-nw" href="' + esc(n.href || fHref("faro")) + '"><time>' + esc(shortDate(n.date)) + "</time><b>" + esc(n.title) + "</b><span>" + esc(n.text) + "</span></a>"; }).join("") : '<p class="nx-empty">La rotativa è ferma. Per ora.</p>') + "</div></div>" +
       '<div class="nx-latest"><p class="nx-k">Ultime giocate</p><div class="nx-lts" data-nx="latest"><p class="nx-empty">Un attimo…</p></div></div>' +
-      '<div class="nx-now"><p class="nx-k">In città adesso</p><p class="nx-nb"><b data-nx="fae">…</b><span>fascicoli<br>approvati</span></p><p class="nx-nb"><b data-nx="case">…</b><span>Accesi<br>registrati</span></p>' +
+      '<div class="nx-now"><p class="nx-k">In città adesso</p><p class="nx-nb"><b data-nx="fae">…</b><span>fascicoli<br>approvati</span></p><p class="nx-nb"><b data-nx="case">…</b><span>Accesi<br>in città</span></p><p class="nx-nb"><b data-nx="angel">…</b><span>agenti<br>ANGEL</span></p>' +
         '<p class="nx-on"><i class="um-live"></i>' + (online ? ST.online.slice(0, 5).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join(", ") : "nessuno, per ora") + "</p></div>" +
       '<div class="nx-orc"><p class="nx-k">Radio Halcyon, 96.6 FM</p><blockquote>' + esc(ORACOLI[oi]) + "</blockquote><small>La voce della notte n. " + (oi + 1) + " · " + now.getDate() + " " + MESI[now.getMonth()] + "</small></div>" +
       "</div></section>";
@@ -1752,7 +1724,7 @@
         var off = Object.keys(F).map(function (id) { return F[id]; }).filter(function (o) { return o.last && !isGame(o.id); }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); }).slice(0, 5);
         return off.length ? off.map(function (o, i) { var s = secOf(o.id); return '<a class="nx-ld-r" href="' + esc(o.last.href) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(o.last.t) + "</b><small>" + esc(s ? s.n : o.n) + " · " + esc(o.last.who || "") + "</small></span></a>"; }).join("") : '<p class="nx-empty">Silenzio radio.</p>';
       })() + "</div></div></div></div>" +
-      '<div class="nx-gods">' + CASE.map(function (x) { return '<a href="/?hc=osservatorio#nx-case" title="' + esc("La Casa " + (x.k === "sole" ? "del " : x.k === "luna" ? "della " : "di ") + x.n + " · " + x.giorno) + '" style="--c:' + x.c + '"' + (x.k === cd.k ? ' class="on"' : "") + ">" + x.g + "︎</a>"; }).join("") + "</div></section>";
+      '<div class="nx-gods">' + ASTRI.map(function (x) { return '<a href="/?hc=osservatorio#nx-astri" title="' + esc(x.n + " · " + x.fam) + '" style="--c:' + x.c + '"' + (x.k === cd.k ? ' class="on"' : "") + ">" + x.g + "︎</a>"; }).join("") + "</div></section>";
 
     home.innerHTML = hero + dash + '<div class="nx-col">' + out + camp + "</div>";
     var cont = $(".container");
@@ -1794,7 +1766,7 @@
         cs = cs.filter(Boolean);
         var acc = cs.filter(function (c) { return c.ok === "acceso"; }).length, orig = {}, ru = {};
         cs.forEach(function (c) { if (c.ok) orig[c.ok] = 1; if (c.rk) ru[c.rk] = (ru[c.rk] || 0) + 1; });
-        [["fae", cs.length], ["fae2", cs.length], ["case", acc], ["case2", acc]].forEach(function (x) { var e = $('[data-nx="' + x[0] + '"]', home); if (e) e.textContent = x[1]; });
+        [["fae", cs.length], ["fae2", cs.length], ["case", acc], ["case2", acc], ["angel", cs.filter(function (c) { return c.gr; }).length]].forEach(function (x) { var e = $('[data-nx="' + x[0] + '"]', home); if (e) e.textContent = x[1]; });
         var stt = $("[data-um-reg]", home);
         if (stt) stt.innerHTML = "<b>" + cs.length + "</b> " + (cs.length === 1 ? "fascicolo approvato" : "fascicoli approvati") + " / <b>" + Object.keys(orig).length + "</b> Origini / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
         $$(".um-cgi", home).forEach(function (a) { var v = ru[a.getAttribute("data-pk")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
@@ -2383,7 +2355,7 @@
   var KEYS = {
     "nome": "nome", "nome completo": "nome", "maschera": "maschera", "nome in codice": "maschera", "nome da eroe": "maschera", "alias": "maschera", "nome di battaglia": "maschera",
     "eta": "eta", "origine": "patria", "natura": "patria", "astro": "astro", "pianeta": "astro", "satellite": "astro", "casa": "casa", "mestiere": "mestiere", "lavoro": "mestiere", "volto riflesso": "mestiere",
-    "ruolo": "ruolo", "archetipo": "ruolo", "classe": "ruolo", "squadra": "squadra", "copertura": "copertura", "anello": "anello", "quartiere": "anello",
+    "ruolo": "ruolo", "archetipo": "ruolo", "classe": "ruolo", "grado": "grado", "grado angel": "grado", "squadra": "squadra", "copertura": "copertura", "anello": "anello", "quartiere": "anello",
     "prestavolto": "volto", "volto": "volto", "ritratto": "ritratto", "immagine": "ritratto", "avatar": "ritratto",
     "giocatore": "giocatore", "interpretato da": "giocatore", "citazione": "citazione", "motto": "citazione",
     "luce": "luce", "pressione": "pressione", "stress": "pressione", "esposizione": "esposizione", "cicatrici": "cicatrici", "traumi": "cicatrici",
@@ -2442,15 +2414,14 @@
     var t = norm(c.patria || "");
     var o = PATRIE.filter(function (p) { return p.re.test(t); })[0];
     if (!o && c.astro) o = PK.acceso;
-    if (!o && c.casa) o = PK.erede;
     c.ok = o ? o.k : "";
     c.pa = c.ok;
     var r = ruoloOf(c.ruolo);
     c.rk = r ? r.k : "";
     var a = astroOf(c.astro);
     c.ak = a ? a.k : "";
-    var ca = casaOf(c.casa);
-    c.ck = ca ? ca.k : "";
+    c.ck = "";
+    c.gr = gradoOf(c.grado);
     var tot = 0;
     STATS.forEach(function (s) { tot += c.st[s[0]] || 0; });
     c.tot = tot;
@@ -2477,14 +2448,13 @@
     guardian: '<path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6Z"/><path d="M12 9v6M9 12h6"/>',
     hunter: '<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 16a7 7 0 0 1-5-12.5Z"/><path d="M8 16 18.5 5.5M15 5h3.5v3.5"/>'
   };
-  function astroCol(c) { var a = ASK[c.ak], h = CK[c.ck], r = RKK[c.rk], o = PK[c.ok]; return (a && a.c) || (h && h.c) || (r && r.c) || (o && o.c) || "var(--or)"; }
+  function astroCol(c) { var a = ASK[c.ak], r = RKK[c.rk], o = PK[c.ok]; return (a && a.c) || (r && r.c) || (o && o.c) || "var(--or)"; }
   function origName(c) {
     if (!c) return "";
     var o = PK[c.ok];
     if (!o) return c.patria || "";
     if (c.ok === "acceso" && ASK[c.ak]) return accW(c) + (c.ak === "sole" ? " del " : c.ak === "luna" ? " della " : " di ") + ASK[c.ak].n;
     if (c.ok === "acceso") return accW(c);
-    if (c.ok === "erede" && CK[c.ck]) return "Erede " + (c.ck === "sole" ? "del " : c.ck === "luna" ? "della " : "di ") + CK[c.ck].n;
     if ((c.ok === "umano" || c.ok === "riflesso") && c.mestiere) return c.mestiere.replace(/\s*[(,].*$/, "").trim() || o.n;
     return o.n;
   }
@@ -2619,13 +2589,12 @@
   }
   /* il fascicolo diventa una pagina dello Schedario */
   function goldPage(c, approved, author) {
-    var col = charCol(c), o = PK[c.ok], O = OKK[c.ok], r = RKK[c.rk], a = ASK[c.ak], h = CK[c.ck];
-    var chips = [["Origine", origName(c)], ["Ruolo", profName(c)], ["Squadra", c.squadra], ["Anello", c.anello], ["Età", c.eta], ["Copertura", c.copertura]]
+    var col = charCol(c), o = PK[c.ok], O = OKK[c.ok], r = RKK[c.rk], a = ASK[c.ak], G = c.gr;
+    var chips = [["Origine", origName(c)], ["Ruolo", profName(c)], ["ANGEL", G ? G.n : ""], ["Squadra", c.squadra], ["Anello", c.anello], ["Età", c.eta], ["Copertura", c.copertura]]
       .filter(function (x) { return x[1] && !/\/|^\(/.test(x[1]); }).map(function (x) { return "<span><small>" + x[0] + "</small>" + esc(x[1]) + "</span>"; }).join("");
-    var pow = "";
+    var pow = G ? angelCard(c, G) : "";
     if (O) pow += '<div class="hc-dono" style="--c:' + O.c + '"><p class="um-k">' + esc(O.n) + " · " + esc(O.dono[0]) + "</p><p>" + esc(O.dono[1]) + "</p></div>";
     if (a) pow += '<div class="hc-dono" style="--c:' + a.c + '"><p class="um-k">' + a.g + " " + esc(a.n) + " · " + esc(a.fam) + "</p><p>" + esc(a.pot) + ".</p></div>";
-    if (h) pow += '<div class="hc-dono" style="--c:' + h.c + '"><p class="um-k">' + h.g + " Casa " + (h.k === "sole" ? "del " : h.k === "luna" ? "della " : "di ") + esc(h.n) + "</p><p>" + esc(h.art) + ". «" + esc(h.motto) + "»</p></div>";
     var kv = [["Potere", c.potere], ["Limite", c.limite], ["Talismano", c.talismano]].filter(function (x) { return x[1] && !/^\(/.test(x[1]); });
     if (kv.length) pow += '<dl class="hc-kv">' + kv.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>";
     if (c.cp.length) pow += '<p class="um-k">I Colpi</p><div class="hc-colpi">' + c.cp.map(function (x) { return "<span>" + icon("bolt") + esc(x) + "</span>"; }).join("") + "</div>";
@@ -2820,11 +2789,11 @@
     var aside;
     if (c) {
       var r = RKK[c.rk], A = AK2[["oro", "argento", "ferro"].filter(function (k) { return norm(c.anello).indexOf(k) >= 0; })[0]], sq = c.squadra && !/^\(/.test(c.squadra) ? c.squadra : "";
-      var tags = [sq, A ? "Anello " + (A.k === "oro" ? "d'Oro" : A.k === "argento" ? "d'Argento" : "di Ferro") : "", (c.rg || rangoDi(c.tot)).n].filter(Boolean);
+      var tags = [c.gr ? origName(c) : sq, A ? "Anello " + (A.k === "oro" ? "d'Oro" : A.k === "argento" ? "d'Argento" : "di Ferro") : "", (c.rg || rangoDi(c.tot)).n].filter(Boolean);
       aside =
         '<a class="um-pa-pic hc-pa-pic" href="/?t=' + c.tid + '"><i class="hc-clip" aria-hidden="true"></i>' + fxFor(c) + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<b>" + esc(c.nome.charAt(0)) + "</b>") +
           (c.rk ? '<span class="um-pa-crest hc-badge" title="' + esc(profName(c)) + '">' + ruoloIcon(c.rk) + "</span>" : "") + "</a>" +
-        '<div class="hc-plate"><em>' + esc(origName(c) || "Halcyon") + '</em><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a>" +
+        '<div class="hc-plate' + (c.gr ? " is-angel" : "") + '"><em>' + esc(c.gr ? "ANGEL · " + c.gr.n : origName(c) || "Halcyon") + '</em><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a>" +
           "<small>" + esc([c.maschera && !/^\(/.test(c.maschera) ? "«" + c.maschera + "»" : "", r ? r.n : "", c.copertura && !/^\(/.test(c.copertura) ? c.copertura : ""].filter(Boolean).join(" · ")) + "</small></div>" +
         (tags.length ? '<p class="hc-pa-tags">' + tags.map(function (x, i) { return '<span' + (i === 0 ? ' class="on"' : "") + ">" + esc(x) + "</span>"; }).join("") + "</p>" : "") +
         (hasStats(c) ? statGrid(c, true) : "") + (st ? meters(st.pr, st.ex, true) : "") +
@@ -3054,10 +3023,11 @@
     { id: "invito", num: "I", t: "Benvenuti a Halcyon", sub: "Che cos'è questo gioco, e come si entra",
       html: "<blockquote>La città accesa. Una stella caduta, tre Anelli, una Barriera di luce, e da marzo la gente che vola.</blockquote>" +
         "<p><b>Halcyon</b> è una metropoli sulla costa est degli Stati Uniti, sull'Atlantico, a metà strada tra New York e Boston: grattacieli, metropolitana sopraelevata, il porto, il Boardwalk, e due ore di treno per Manhattan. È il nostro mondo, nel <b>1996</b>: cabine telefoniche, cercapersone, videocassette, MTV, il primo internet che fischia nel modem. Il gioco segue il calendario vero con trent'anni di differenza: nel 2026 si gioca il 1996, dal 1 gennaio 2027 il 1997.</p>" +
-        "<p>Fino al 1888 era un borgo di pescatori con le case di mattoni rossi. Nel marzo di quell'anno, durante la grande bufera, una stella cadde nella baia: <b>il Cuore</b>. Le sette famiglie che comprarono la terra intorno al cratere fecero fortuna in pochi anni (la prima città degli Stati Uniti illuminata a giorno, la prima con il telefono in ogni casa) e si svegliarono con la magia nel sangue. Sono le <b>Sette Case</b>: oggi dinastie con banche, giornali, grattacieli e un posto fisso nel Consiglio della città. Il Cuore sta in cima alla <b>Guglia</b>, il grattacielo Art Déco costruito nel 1931 apposta per contenerlo.</p>" +
+        "<p>Fino al 1888 era un borgo di pescatori con le case di mattoni rossi. Nel marzo di quell'anno, durante la grande bufera, una stella cadde nella baia: <b>il Cuore</b>. Intorno al cratere la città crebbe in pochi anni: la prima d'America illuminata a giorno, la prima con il telefono in ogni casa, la prima con la sopraelevata. Il Cuore sta in cima alla <b>Guglia</b>, il grattacielo Art Déco costruito nel 1931 apposta per contenerlo.</p>" +
         "<p>Il <b>25 marzo 1996</b> una cometa è passata vicinissima alla Terra. Quella notte il Cuore si è incrinato. Sulla città è caduta una pioggia di <b>Schegge</b>, frammenti di luce che hanno scelto persone qualunque: una cameriera del Boardwalk, uno studente dell'Istituto, un ladro del porto. Chi è stato toccato si è svegliato con un potere legato a un astro: sono gli <b>Accesi</b>. Dalla crepa è nata anche la <b>Barriera</b>, una cupola di luce che di notte copre la città. Si attraversa, ma fuori i poteri si affievoliscono.</p>" +
-        "<p>Sono passati nove mesi. Gli Accesi sono centinaia. <b>ANGEL</b> li registra, le <b>Case</b> li corteggiano, <b>Vespera Corp</b> compra le Schegge a peso d'oro, la <b>Corona di Piombo</b> li fa combattere a Lowline. Alcuni si sono messi una maschera e proteggono la città di notte: li chiamano <b>le Maschere</b>. E negli specchi, da marzo, qualcuno guarda indietro.</p>" +
+        "<p>Sono passati nove mesi. Gli Accesi sono centinaia. <b>ANGEL</b> li registra e li manda in missione, le <b>Heights</b> li invitano alle feste, <b>Vespera Corp</b> compra le Schegge a peso d'oro, la <b>Corona di Piombo</b> li fa combattere a Lowline. Alcuni si sono messi una maschera e proteggono la città di notte: li chiamano <b>le Maschere</b>. E negli specchi, da marzo, qualcuno guarda indietro.</p>" +
         "<p>A marzo 1997 tornerà la <b>Grande Cometa</b>, più luminosa della prima. Nessuno sa che cosa farà al Cuore.</p>" +
+        "<h3>Da che parte stai</h3><p>Ogni Acceso, prima o poi, sceglie. <b>Agente</b>: ti registri ad ANGEL, hai un grado, una cellula, un handler e una copertura da difendere. <b>Maschera</b>: niente registro, un nome inventato e i tetti di notte; il Faro ti ama, ANGEL ti caccia. <b>Civile</b>: provi a fare la vita di prima, e la città non te lo lascia fare. <b>Fuorilegge</b>: la Corona di Piombo, il Sindacato, Vespera pagano bene. Anche gli umani scelgono: un agente di ANGEL senza Scheggia vale quanto un Acceso.</p>" +
         "<h3>Di giorno e di notte</h3><p>Ogni luogo di Halcyon ha due facce. <b>Di giorno</b> si vive: lezioni all'Istituto, turni al Seraph Mall, prove in redazione, appuntamenti sul Boardwalk, gala sulle Heights. <b>Di notte</b> si rischia: missioni, inseguimenti sui tetti, combattimenti a Lowline, Riflessi da cacciare. Puoi giocare entrambe, o solo una: una giocata tranquilla in un caffè vale quanto un colpo al trentesimo piano di Vespera.</p>" +
         "<h3>Come si entra</h3><ol><li>Leggi questo Codice, almeno i capitoli su città, Origini, Ruoli e Orbite.</li><li>Prenota un volto in <b>Prestavolti</b>.</li><li>Scrivi il <b>fascicolo</b> in Fascicoli in revisione, dal modello dell'ultimo capitolo.</li><li>Lo staff lo legge entro una settimana. Con il timbro, sei in città.</li></ol>" },
     { id: "citta", num: "II", t: "La città", sub: "Tre Anelli intorno al Cuore, e una Barriera",
@@ -3066,24 +3036,27 @@
         "<h3>I luoghi</h3><p>Ogni luogo è una sezione di gioco, con la sua faccia di giorno e di notte.</p>[[luoghi]]" },
     { id: "fazioni", num: "III", t: "Chi muove la città", sub: "Le fazioni, e le persone che non si giocano ma giocano lo stesso",
       html: "<p>Halcyon non aspetta i personaggi: le fazioni hanno i loro piani, e i loro <b>orologi</b> avanzano in prima pagina. Quando un orologio si riempie, succede qualcosa. Lo staff li muove con gli eventi; voi li fermate, li aiutate o li usate.</p>" +
-        "<ul><li><b>Il Consiglio dei Sette</b>: le Sette Case, che governano la città dalla Guglia con il sindaco come bella faccia. Vogliono il Registro degli Accesi, e chiamano gli Accesi del loro astro «satelliti».</li>" +
-        "<li><b>ANGEL</b>: l'agenzia nata per proteggere il Cuore, con il quartier generale sotto il Seraph Mall. Registra gli Accesi, recupera le Schegge, manda gli agenti nel mondo. Protegge la città. A modo suo.</li>" +
+        "<ul><li><b>Il Comune</b>: il sindaco Aurelio Sterling e il Consiglio comunale, dalla Guglia. Vogliono il Registro degli Accesi sulla scrivania del sindaco, non nei sotterranei di ANGEL.</li>" +
+        "<li><b>ANGEL</b>: l'agenzia nata nel 1931 per proteggere il Cuore, con il quartier generale sotto il Seraph Mall. Registra gli Accesi, recupera le Schegge, manda gli agenti in missione. Ha un capitolo tutto suo, più avanti.</li>" +
         "<li><b>Le Maschere</b>: Accesi che non si registrano e proteggono la città di notte, con un nome inventato e una faccia coperta. Il Faro li ama, ANGEL li caccia.</li>" +
         "<li><b>Vespera Corp</b>: telefoni, televisione via cavo, VesperaNet. Compra Schegge e dati. Al trentesimo piano costruisce qualcosa.</li>" +
         "<li><b>La Corona di Piombo</b>: comanda l'Anello di Ferro, il Sindacato della Baia che traffica Schegge e il ring di Headlock dove gli Accesi combattono per soldi.</li>" +
         "<li><b>I Riflessi</b>: creature uscite dagli specchi incrinati. Copiano una persona e ne prendono il posto. Qualcuno è già in televisione.</li>" +
         "<li><b>Il Faro e Radio Halcyon</b>: il quotidiano della città e la radio della notte. Quello che scrivono diventa vero, o almeno famoso.</li></ul>" +
         "<h3>I volti</h3>[[png]]" },
-    { id: "case", num: "IV", t: "Le Sette Case", sub: "Sette dinastie, sette astri, sette giorni",
-      html: "<p>Le Sette Case sono le dinastie che nel 1888 comprarono la terra intorno al cratere: soldi vecchi, cognomi sui grattacieli, foto in prima pagina a ogni gala. Ognuna è legata a uno dei sette astri antichi, a un giorno della settimana e a un metallo, e ognuna ha nel sangue un'<b>Arte</b>: la magia che il Cuore ha dato alla famiglia, che non si impara e non si compra. Pensate a Succession, con i poteri. Il giorno della settimana nel tempo di gioco decide quale Casa <b>regna oggi</b>: in prima pagina e all'Osservatorio lo trovate sempre.</p>" +
-        "<p>Gli Eredi sono nati in una Casa. Gli Accesi del loro astro, per le Case, sono «satelliti»: ospiti da corteggiare, protetti da comprare, rivali da tenere d'occhio. Urano, Nettuno e Plutone non hanno una Casa: sono pianeti scoperti dopo, e i loro Accesi non devono niente a nessuno.</p>[[case]]" },
+    { id: "angel", num: "IV", t: "ANGEL", sub: "L'agenzia, i gradi, le missioni",
+      html: "<p><b>ANGEL</b> è nata nel 1931, quando hanno chiuso il Cuore nella Guglia: una piccola agenzia federale con un solo compito, proteggerlo. Per sessant'anni si è annoiata. Il 25 marzo 1996 è diventata la cosa più importante della città. Oggi registra gli Accesi, recupera le Schegge, indaga sui Riflessi e manda i suoi agenti dove serve, anche fuori dalla Barriera. La dirige <b>Madre Seraphine</b> da <b>The Halo</b>, il quartier generale che non esiste, sotto il Seraph Mall.</p>" +
+        "<h3>Come è fatta</h3><ul><li><b>Le cellule</b>: da tre a cinque agenti con un handler, ognuna con il suo nome in codice. Sono le squadre di tipo Cellula ANGEL.</li><li><b>Il laboratorio</b>: gadget, armi, coperture e studi sulle Schegge. Non tutti tornano dai test.</li><li><b>Il Registro</b>: nome, astro e potere di ogni Acceso che si è presentato. È il documento più desiderato della città.</li><li><b>Le coperture</b>: ogni agente ha una vita di giorno, e una vita di notte che nessuno deve conoscere.</li></ul>" +
+        "<h3>I gradi</h3><p>Chi ha un <b>Grado ANGEL</b> nel fascicolo è un agente: può essere un Acceso registrato o un umano addestrato. Il grado non dà dadi, ma dice che cosa ti affidano, e sul fascicolo compare il tesserino.</p>[[gradi]]" +
+        "<h3>Le missioni</h3><ol><li>Il briefing a The Halo, o una telefonata alle tre di notte.</li><li>La copertura: chi sei stanotte, e chi non devi essere.</li><li>La missione, giocata nel luogo giusto, con i dadi di Orbite.</li><li>Il rapporto: cosa scrivi all'handler, e cosa tieni per te.</li></ol><p>Le missioni le pubblica lo staff nella bacheca degli incarichi, ma un handler giocato può assegnarne alla sua cellula.</p>" +
+        "<h3>Le regole di ANGEL</h3><ul><li>Niente poteri in pubblico, se si può evitare.</li><li>Le Schegge trovate si consegnano. Tutte.</li><li>La copertura viene prima di tutto: un agente con <b>Esposizione 4</b> è bruciato, e viene tolto dal campo.</li><li>Le Maschere si segnalano. Molti agenti fanno finta di non vederle.</li></ul>" },
     { id: "astri", num: "V", t: "Gli Accesi", sub: "Le Schegge, gli Astri e i poteri",
       html: "<p>Una Scheggia non si sceglie: ti trova. Di solito di notte, quasi sempre quando meno te lo aspetti. Si posa sulla pelle, brucia un attimo, sparisce. Il giorno dopo hai un potere, e un astro che ti chiama.</p>" +
         "<h3>Come funziona un potere</h3><p>In Orbite il potere <b>non aggiunge dadi</b>: cambia quello che puoi fare e come. Un'Accesa di Mercurio non tira Guidare per correre più veloce di un'auto: lo fa e basta, e tira Acrobazie per non schiantarsi. Un buon uso del potere ti dà <b>più effetto</b> o una <b>posizione migliore</b>; spingerlo oltre costa <b>Pressione</b>. Ogni Acceso ha due o tre <b>Colpi</b> con un nome, un <b>Limite</b> e di solito un <b>talismano</b>: l'oggetto che porta sempre e che, si dice, tiene insieme la Scheggia.</p>" +
         "<h3>Il Registro e le Maschere</h3><p>ANGEL chiede a ogni Acceso di registrarsi a The Halo: nome, astro, potere. In cambio offre protezione, un lavoro, a volte un addestramento. Chi non si registra rischia. Chi si mette una maschera e va sui tetti rischia di più, ma il Faro gli dedica le prime pagine. Puoi essere registrato, Maschera, o tutte e due le cose.</p>" +
         "<h3>I dieci Astri</h3><p>Ogni pianeta è una famiglia di poteri. Il satellite è una sfumatura: un Acceso di Giove legato a Io avrà un fulmine più caldo di uno legato a Europa. Le combinazioni coprono tutti gli eroi che vi vengono in mente, e quelli che dovete ancora inventare.</p>[[astri]]" },
-    { id: "origini", num: "VI", t: "Chi puoi essere", sub: "Le quattro Origini",
-      html: "<p>Ogni personaggio ha un'<b>Origine</b>, che dice che cosa è, e un <b>Ruolo</b>, che dice che cosa fa in squadra. L'Origine dà un dono e due pallini di partenza: gli Accesi li prendono dal loro Astro, gli Eredi dalla Casa, i Riflessi da Recitare e Infiltrarsi; gli Umani li mettono dove vogliono.</p>[[origini]]" +
+    { id: "origini", num: "VI", t: "Chi puoi essere", sub: "Le tre Origini",
+      html: "<p>Ogni personaggio ha un'<b>Origine</b>, che dice che cosa è, e un <b>Ruolo</b>, che dice che cosa fa in squadra. L'Origine dà un dono e due pallini di partenza: gli Accesi li prendono dal loro Astro, i Riflessi da Recitare e Infiltrarsi, gli Umani li mettono dove vogliono. Poi c'è da che parte stai: agente di ANGEL (con un grado), Maschera, civile o fuorilegge.</p>[[origini]]" +
         "<p>Non tutti devono avere un potere. Una giornalista del Faro, un agente di ANGEL senza Scheggia, una strega di Old Town che legge i tarocchi: sono personaggi completi, e spesso sono quelli che salvano gli altri.</p>" },
     { id: "ruoli", num: "VII", t: "I Ruoli", sub: "Che cosa fai quando la squadra si muove",
       html: "<p>Il Ruolo è il tuo posto in squadra: chi parla, chi entra, chi guida, chi colpisce, chi capisce. Ogni Ruolo dà due pallini di partenza e sei <b>talenti</b>: se ne sceglie uno all'inizio e uno nuovo ai Ranghi Fiamma e Nova. Nel fascicolo basta scrivere il nome del talento: la skin aggiunge da sola effetto e frequenza.</p>[[ruoli]]" },
@@ -3097,7 +3070,7 @@
         "<h3>Flashback e orologi</h3><p>Con un <b>flashback</b> puoi dire che avevi già preparato qualcosa: costa da 0 a 2 Pressione, secondo quanto è improbabile. Gli <b>orologi</b> (<code>[orologio Allarme 2/6]</code>) misurano i pericoli e i progetti lunghi: si riempiono a spicchi.</p>" +
         "<h3>I tag</h3><p><code>[tiro Azione posizione effetto]</code> · <code>[resistere Stile]</code> · <code>[pressione +2 motivo]</code> · <code>[esposizione +1]</code> · <code>[cicatrice Nome]</code> · <code>[orologio Nome 1/4]</code> · <code>[luce +1]</code> · <code>[pg Nome]</code> per scegliere chi scrive. I dadi escono uguali per tutti e non si possono ritirare cambiando il messaggio.</p>" },
     { id: "crescita", num: "IX", t: "Crescere", sub: "Otto pallini all'inizio, ventotto alla fine",
-      html: "<h3>Il fascicolo nuovo</h3><p>Si parte con <b>8 pallini</b>: 2 nelle azioni del Ruolo, 2 in quelle dell'Origine (o dell'Astro, o della Casa), 4 liberi. All'inizio nessuna azione può avere più di 2 pallini. Si parte con Pressione 0, Esposizione 0, un talento del Ruolo e, per gli Accesi, due Colpi.</p>" +
+      html: "<h3>Il fascicolo nuovo</h3><p>Si parte con <b>8 pallini</b>: 2 nelle azioni del Ruolo, 2 in quelle dell'Origine (per gli Accesi quelle dell'Astro), 4 liberi. All'inizio nessuna azione può avere più di 2 pallini. Si parte con Pressione 0, Esposizione 0, un talento del Ruolo e, per gli Accesi, due Colpi.</p>" +
         "<h3>La Luce</h3><p>La <b>Luce</b> è l'esperienza. A fine giocata ogni personaggio ne segna da 1 a 3: una per aver giocato, una se ha affrontato qualcosa di difficile o una posizione disperata, una se ha messo in gioco la sua Origine, i suoi Legami o i suoi Segreti. Gli eventi dello staff possono darne di più. Si scrive nel fascicolo, nel campo Luce.</p><p>Con <b>4 Luce</b> si compra un pallino. Nessuna azione va oltre 4. Il massimo in carriera è <b>28 pallini</b> su 48: nessuno sa fare tutto.</p>" +
         "<h3>I Ranghi</h3><p>Il totale dei pallini decide il <b>Rango</b>. Il Rango non dà dadi: dice quanto la città ti conosce, e sblocca talenti e Colpi.</p>[[ranghi]]" },
     { id: "squadre", num: "X", t: "Squadre e incarichi", sub: "Giocare insieme, anche senza master",
@@ -3111,7 +3084,7 @@
         "<h3>Consenso e rispetto</h3><ul><li>Nessuno decide per il personaggio di un altro: ferite gravi, morti, relazioni e tradimenti si concordano.</li><li>Temi forti (violenza, lutto, dipendenze) si giocano con un avviso in cima alla discussione. Niente contenuti sessuali espliciti.</li><li>Fuori gioco si resta gentili. Il forum è per tutti: chiunque ami, qualunque cosa sia.</li></ul>" },
     { id: "scheda", num: "XII", t: "Il fascicolo", sub: "Il modello da copiare",
       html: "<p>Il fascicolo si apre in <b>Fascicoli in revisione</b>, con il titolo uguale al nome del personaggio. Il primo messaggio è il fascicolo: righe <code>Campo: valore</code>, poi le parti del racconto. La skin legge i campi da sola e li impagina; i campi che non ti servono si cancellano.</p>[[modello]]" +
-        "<p>Per l'Origine scrivi solo il campo che ti riguarda (Astro, Casa o Mestiere). Le azioni si scrivono con il numero dei pallini; il totale deve fare 8. Per i talenti basta il nome.</p>" }
+        "<p>Per l'Origine scrivi solo il campo che ti riguarda (Astro o Mestiere). Il Grado ANGEL solo se sei un agente. Le azioni si scrivono con il numero dei pallini; il totale deve fare 8. Per i talenti basta il nome.</p>" }
   ];
   function wTab(cls, items) { return '<div class="hc-bk ' + cls + '">' + items.join("") + "</div>"; }
   function wAnelli() {
@@ -3130,11 +3103,10 @@
         "<div><dt>Si incontrano</dt><dd>" + esc(r.mo.join(", ")) + "</dd></div></dl></div></article>";
     }).join("") + "</div>";
   }
-  function wCase() {
-    return wTab("hc-bk-case", CASE.map(function (c) {
-      return '<article style="--c:' + c.c + '"><span class="hc-bk-g">' + c.g + "</span><h4>La Casa " + (c.k === "sole" ? "del " : c.k === "luna" ? "della " : "di ") + esc(c.n) + "</h4><p class=\"um-k\">" + esc(c.giorno) + " · " + esc(c.metal) + " · " + esc(c.sede) + "</p><p><b>L'Arte:</b> " + esc(c.art) + ".</p><p>" + esc(c.nota) + "</p><p class=\"hc-bk-m\">«" + esc(c.motto) + "» · pallini di partenza: " + c.act.map(function (k) { return SK[k][2]; }).join(", ") + "</p></article>";
-    }));
+  function wGradi() {
+    return wTab("hc-bk-rg", GRADI.map(function (g, i) { return "<article><span class=\"hc-bk-g\">" + ROMAN[i + 1] + "</span><h4>" + esc(g.n) + "</h4><p>" + esc(g.t) + ".</p></article>"; }));
   }
+
   function wAstri() {
     return wTab("hc-bk-astri", ASTRI.map(function (a) {
       return '<article style="--c:' + a.c + '"><span class="hc-bk-g">' + a.g + "</span><h4>" + esc(a.n) + " · " + esc(a.fam) + "</h4><p><b>Poteri:</b> " + esc(a.pot) + ".</p><p><b>Per esempio:</b> " + esc(a.es) + ".</p><p><b>Satelliti:</b> " + a.sat.map(esc).join(", ") + ". <b>Limite tipico:</b> " + esc(a.limite) + ".</p><p class=\"hc-bk-m\">pallini di partenza: " + a.act.map(function (k) { return SK[k][2]; }).join(", ") + "</p></article>";
@@ -3175,12 +3147,12 @@
   }
   function wModello() { return '<pre class="um-pre">' + esc(MODELLO) + "</pre>"; }
   function chapterHTML(ch) {
-    var W = { anelli: wAnelli, luoghi: wRegni, case: wCase, astri: wAstri, origini: wOrigini, ruoli: wRuoli, azioni: wAzioni, dadi: wDadi, ranghi: wRanghi, png: wPng, squadre: wSquadre, modello: wModello };
+    var W = { anelli: wAnelli, luoghi: wRegni, gradi: wGradi, astri: wAstri, origini: wOrigini, ruoli: wRuoli, azioni: wAzioni, dadi: wDadi, ranghi: wRanghi, png: wPng, squadre: wSquadre, modello: wModello };
     return ch.html.replace(/<p>\s*\[\[(\w+)\]\]\s*<\/p>|\[\[(\w+)\]\]/g, function (m, a, b) { var k = a || b; return W[k] ? W[k]() : ""; });
   }
   /* il Codice come un dossier di ANGEL (come il Manuale di Spyiconic): intestazione con i timbri,
      i capitoli in schede numerate, a sinistra "in questo capitolo", a destra le sezioni numerate */
-  var INTRO_T = { invito: "La città accesa", citta: "Gli Anelli", fazioni: "Le fazioni", case: "Le dinastie", astri: "Le Schegge", origini: "Le quattro Origini", ruoli: "I dieci Ruoli", orbite: "Che cos'è Orbite", squadre: "Le squadre", scheda: "Il modello" };
+  var INTRO_T = { invito: "La città accesa", citta: "Gli Anelli", fazioni: "Le fazioni", angel: "L'agenzia", astri: "Le Schegge", origini: "Le tre Origini", ruoli: "I dieci Ruoli", orbite: "Che cos'è Orbite", squadre: "Le squadre", scheda: "Il modello" };
   function bookSections(ch) {
     var html = chapterHTML(ch), parts = html.split(/<h3>/), out = [];
     var intro = parts.shift();
