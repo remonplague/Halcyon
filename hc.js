@@ -118,19 +118,19 @@
   var REGNI = [
     /* l'Anello d'Oro */
     { k: "guglia", n: "La Guglia", b: "Guglia", g: "oro", an: "oro", col: "#f6d27a", fx: "sparks", lv: 4, ang: 0, r: 0,
-      giorno: "il Consiglio dei Sette, i musei, le terrazze.", notte: "il Cuore incrinato, che pulsa piano.",
+      giorno: "il Consiglio dei Sette, gli uffici, il belvedere.", notte: "il Cuore incrinato, che pulsa piano sopra lo skyline.",
       mo: ["consiglieri", "guardie della Guglia", "turisti dell'Anello d'Oro"],
       chi: "Il Consiglio dei Sette", cap: "Il centro esatto della città",
-      terra: "La torre di vetro e pietra costruita intorno al Cuore, la stella caduta nel 1347 da cui è nata la città. Per i turisti è una reliquia dietro un vetro; per le Case è la fonte di tutto. Ai piani bassi il Consiglio dei Sette, i musei e le terrazze; in cima, dove non sale nessuno, il Cuore. Incrinato.",
+      terra: "Il grattacielo Art Déco del 1931 costruito intorno al Cuore, la stella caduta nel 1888 da cui è nata la città. Per i turisti è il belvedere più alto della costa; per le Case è la fonte di tutto. Ai piani bassi il Consiglio dei Sette e il museo della Caduta; in cima, dove l'ascensore non arriva, il Cuore. Incrinato.",
       oggi: "Le visite al Cuore sono sospese da marzo. Ufficialmente per lavori.", teme: "Un'altra crepa.",
-      luoghi: "la sala del Consiglio, le terrazze, il museo della Caduta, la cima" },
-    { k: "case", n: "Il Quartiere delle Case", b: "Case", g: "oro", an: "oro", col: "#e8b04a", fx: "lights", lv: 2, ang: 300, r: 22,
-      giorno: "ville, giardini a terrazze, cancelli dorati.", notte: "il Casinò e le feste all'Hotel Belladonna.",
-      mo: ["Eredi", "maggiordomi", "ricattatori"],
+      luoghi: "la sala del Consiglio, il belvedere, il museo della Caduta, la cima" },
+    { k: "case", n: "The Heights", b: "Heights", g: "oro", an: "oro", col: "#e8b04a", fx: "lights", lv: 2, ang: 300, r: 22,
+      giorno: "ville con il cancello, attici, club privati.", notte: "il Casinò e i gala all'Hotel Belladonna.",
+      mo: ["Eredi", "autisti", "ricattatori"],
       chi: "Le Sette Case", cap: "La collina a nord-ovest della Guglia",
-      terra: "I sette palazzi delle Case, uno per astro, ognuno con il suo giardino e i suoi segreti. Poi il Casinò, l'Hotel Belladonna e le feste dove si decide il destino della città tra un ballo e l'altro.",
+      terra: "La collina dei soldi vecchi: le sette ville delle dinastie, una per astro, ognuna con il suo cancello e i suoi segreti. Poi il Casinò, l'Hotel Belladonna e i gala dove si decide il destino della città tra un brindisi e l'altro.",
       oggi: "Le Case danno feste per gli Accesi del loro astro. Li chiamano ospiti. Li trattano da satelliti.", teme: "Lo scandalo.",
-      luoghi: "i sette palazzi, il Casinò, l'Hotel Belladonna, i giardini" },
+      luoghi: "le sette ville, il Casinò, l'Hotel Belladonna, il country club" },
     { k: "vespera", n: "Vespera Plaza", b: "Vespera", g: "oro", an: "oro", col: "#5fe0e8", fx: "rain", lv: 2, ang: 60, r: 22,
       giorno: "torri di vetro e uffici sempre accesi.", notte: "VesperaNet non dorme mai.",
       mo: ["impiegati", "hacker", "guardie giurate"],
@@ -166,22 +166,22 @@
       chi: "Il Rettorato, cioè le Case", cap: "Anello d'Argento, nord",
       terra: "L'università della città: astronomia, scienze, lettere e, per chi ha il sangue giusto, l'Arte delle Case. Da settembre accetta anche gli Accesi, in un corso tutto loro. In cima, l'Osservatorio.",
       oggi: "L'Osservatorio si prepara al 22 marzo, quando la Grande Cometa sarà più vicina.", teme: "Gli esami. E il cielo.",
-      luoghi: "le aule, la biblioteca, l'Osservatorio, il chiostro" },
-    { k: "lungomare", n: "Il Lungomare", b: "Lungomare", g: "argento", an: "argento", col: "#ffb43a", fx: "lights", lv: 1, ang: 170, r: 42,
-      giorno: "spiaggia, chioschi, sala giochi e gelati.", notte: "falò, motorini e radio accese.",
+      luoghi: "le aule, la biblioteca, l'Osservatorio, il campus" },
+    { k: "lungomare", n: "The Boardwalk", b: "Boardwalk", g: "argento", an: "argento", col: "#ffb43a", fx: "lights", lv: 1, ang: 170, r: 42,
+      giorno: "spiaggia, chioschi, sala giochi e hot dog.", notte: "la ruota panoramica accesa, skateboard e radio a tutto volume.",
       mo: ["studenti", "famiglie", "tu, di giorno"],
       chi: "Nessuno, ed è il bello", cap: "Sulla baia, a sud",
-      terra: "La spiaggia sulla baia, gli stabilimenti, la sala giochi con i cabinati, i caffè aperti fino all'alba e le case di chi fa una vita normale. Quella che devi proteggere.",
-      oggi: "È inverno: gli stabilimenti sono chiusi, la sala giochi no.", teme: "Di essere scoperti.",
-      luoghi: "la spiaggia, la sala giochi, i caffè, casa tua" },
+      terra: "Il lungomare di legno sulla baia: la ruota panoramica, le montagne russe, la sala giochi con i cabinati, i diner aperti tutta la notte e le case di chi fa una vita normale. Quella che devi proteggere.",
+      oggi: "È inverno: le giostre sono chiuse, la sala giochi no.", teme: "Di essere scoperti.",
+      luoghi: "la spiaggia, la ruota panoramica, la sala giochi, il diner, casa tua" },
     /* l'Anello di Ferro */
-    { k: "porto", n: "Il Porto", b: "Porto", g: "ferro", an: "ferro", col: "#7fb8d6", fx: "rain", lv: 2, ang: 205, r: 62,
-      giorno: "gru, traghetti e pescherecci.", notte: "container che si aprono solo dopo mezzanotte.",
+    { k: "porto", n: "The Docks", b: "Docks", g: "ferro", an: "ferro", col: "#7fb8d6", fx: "rain", lv: 2, ang: 205, r: 62,
+      giorno: "gru, container e pescherecci.", notte: "container che si aprono solo dopo mezzanotte.",
       mo: ["portuali", "contrabbandieri", "il Sindacato"],
       chi: "La Capitaneria, e il Sindacato della Baia", cap: "Anello di Ferro, sud-ovest",
-      terra: "Traghetti per Genova, Marsiglia e Tangeri, container, pescherecci e il mercato notturno: da qui passa tutto quello che entra ed esce dalla città, Schegge comprese. Il Sindacato della Baia le vende a chi non fa domande, anche all'estero.",
+      terra: "Il porto sull'Atlantico: navi da tutto il mondo, traghetti per New York e Boston, pescherecci e il mercato notturno sul molo 9. Da qui passa tutto quello che entra ed esce dalla città, Schegge comprese. Il Sindacato della Baia le vende a chi non fa domande, anche fuori dalla Barriera.",
       oggi: "La Capitaneria ha raddoppiato i controlli: si dice che stanotte arrivi dall'estero un carico che non è merce.", teme: "Le navi senza bandiera.",
-      luoghi: "il molo dei traghetti, i magazzini, il mercato notturno, il faro vecchio" },
+      luoghi: "il molo 9, i magazzini, il mercato notturno, il faro vecchio" },
     { k: "lowline", n: "Lowline", b: "Lowline", g: "ferro", an: "ferro", col: "#ff5a4a", fx: "embers", lv: 3, ang: 125, r: 62,
       giorno: "sottopassi, officine e serrande abbassate.", notte: "club senza insegna e il ring di Headlock.",
       mo: ["lottatori", "spacciatori di Schegge", "ravers"],
@@ -189,16 +189,16 @@
       terra: "Sottopassi, officine, rave nei capannoni e club senza insegna. Il circuito di Headlock fa combattere gli Accesi per soldi; la Corona di Piombo comanda tutto il resto.",
       oggi: "Stasera si combatte. Il favorito ha un Astro di Marte e nessuna paura.", teme: "La polizia. E gli Angeli.",
       luoghi: "il ring, i club, le officine, i sottopassi" },
-    { k: "vecchia", n: "La Città Vecchia", b: "Città Vecchia", g: "ferro", an: "ferro", col: "#d9905a", fx: "mist", lv: 4, ang: 320, r: 62,
-      giorno: "vicoli a gradini, panni stesi, botteghe.", notte: "sotto la Porta di Saturno, gli specchi si incrinano da soli.",
-      mo: ["streghe", "pellegrini", "Riflessi"],
-      chi: "La Casa di Saturno, le congreghe e la cattedrale", cap: "Anello di Ferro, nord-ovest, contro la Barriera",
-      terra: "Il quartiere più antico: vicoli a gradini, la cattedrale di San Michele, botteghe di erbe e tarocchi e le mura medievali con le Sette Porte, ognuna dedicata a un astro. Le streghe della città vivono qui da sempre.",
+    { k: "vecchia", n: "Old Town", b: "Old Town", g: "ferro", an: "ferro", col: "#d9905a", fx: "mist", lv: 4, ang: 320, r: 62,
+      giorno: "mattoni rossi, ciottoli, botteghe e scale antincendio.", notte: "sotto la Porta di Saturno, gli specchi si incrinano da soli.",
+      mo: ["streghe", "antiquari", "Riflessi"],
+      chi: "La Casa di Saturno, le congreghe e San Michele", cap: "Anello di Ferro, nord-ovest, contro la Barriera",
+      terra: "Il borgo coloniale del 1690, prima che arrivasse la stella: case di mattoni rossi, vicoli di ciottoli, la chiesa di San Michele, botteghe di erbe e tarocchi. E le Sette Porte, sette archi di pietra sparsi nel quartiere, ognuno con il simbolo di un pianeta: nessuno sa chi li abbia costruiti. Le streghe della città vivono qui dai tempi di Salem.",
       oggi: "Da marzo, nelle botteghe vicino alla Porta di Saturno, gli specchi si incrinano da soli. Qualcuno ne è uscito.", teme: "Gli specchi incrinati.",
-      luoghi: "la cattedrale, le Sette Porte, le botteghe, i tetti" },
+      luoghi: "San Michele, le Sette Porte, le botteghe, i tetti" },
     /* fuori */
     { k: "mondo", n: "Il Mondo", b: "Missioni", g: "fuori", an: "", col: "#9fd08c", fx: "", lv: 1, ang: 35, r: 96,
-      giorno: "Parigi, Tokyo, New York: dove ti manda ANGEL.", notte: "un volo prenotato ieri sera.",
+      giorno: "New York, Boston, Tokyo, Parigi: dove ti manda ANGEL.", notte: "un treno della notte, un volo prenotato ieri sera.",
       mo: ["agenti in missione", "contatti", "rivali"], chi: "Nessuno, e tutti", cap: "Fuori dalla Barriera",
       terra: "ANGEL manda i suoi agenti ovunque ci sia una Scheggia da recuperare o qualcuno che ne sa troppo. Fuori dalla Barriera i poteri si affievoliscono, come una radio che perde il segnale; e il resto del mondo guarda Halcyon come un telefilm sugli alieni.",
       oggi: "Una Scheggia è stata venduta all'asta a Ginevra. Nessuno sa chi l'abbia comprata.", teme: "Le domande.",
@@ -206,7 +206,7 @@
     { k: "ricordi", n: "Flashback", b: "Flashback", g: "fuori", an: "", col: "#c9b8e8", fx: "dust", lv: 1, ang: 0, r: 0, nomap: 1,
       giorno: "la notte della Cometa, e prima.", notte: "ricordi che non sono tuoi.",
       mo: ["te, com'eri", "chi non c'è più"], chi: "Il tempo", cap: "Prima di adesso",
-      terra: "Ricordi, sogni e notti passate: la notte della Cometa, l'infanzia sulle Alture, la vita prima della Scheggia.",
+      terra: "Ricordi, sogni e notti passate: la notte della Cometa, l'infanzia sulle Heights, la vita prima della Scheggia.",
       oggi: "Ognuno ricorda il 25 marzo a modo suo.", teme: "Di dimenticare.", luoghi: "quello che ricordi" }
   ];
   var RK = {};
@@ -274,13 +274,13 @@
   function oggiGioco(now) { now = now || new Date(); return new Date(now.getFullYear() - SCARTO, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()); }
   /* ---------- le Sette Case: una per astro, una per giorno della settimana ---------- */
   var CASE = [
-    { k: "sole", n: "Sole", g: "☉", day: 0, giorno: "domenica", metal: "oro", c: "#f2c46b", art: "luce, fuoco, guarigione e canto", act: ["imporsi", "incantare"], motto: "Chi illumina, comanda.", sede: "il Palazzo del Faro", nota: "La Casa più antica: dicono di discendere da chi vide cadere la stella. Si comportano di conseguenza." },
-    { k: "luna", n: "Luna", g: "☽", day: 1, giorno: "lunedì", metal: "argento", c: "#c9d3e6", art: "sogni, maree, specchi e illusioni", act: ["intuire", "recitare"], motto: "Ciò che cambia, resta.", sede: "la Villa delle Maree", nota: "Vedono quello che sarà e non lo dicono quasi mai. Da marzo hanno coperto tutti gli specchi di casa." },
-    { k: "marte", n: "Marte", g: "♂", day: 2, giorno: "martedì", metal: "ferro", c: "#ff5a4a", art: "forza, guerra, ferro e sangue", act: ["combattere", "imporsi"], motto: "Il ferro non chiede.", sede: "la Rocca", nota: "Comandano la Guardia della città da sempre. Ora vogliono arruolare gli Accesi, e ANGEL non gradisce." },
-    { k: "mercurio", n: "Mercurio", g: "☿", day: 3, giorno: "mercoledì", metal: "argento vivo", c: "#8fe3d1", art: "velocità, segnali, serrature e scambi", act: ["acrobazie", "hackerare"], motto: "Arriva prima la voce.", sede: "la Torre del Telegrafo", nota: "Hanno costruito il telegrafo, poi la radio. Radio Halcyon è loro, anche se non lo dicono. VesperaNet li fa impazzire." },
-    { k: "giove", n: "Giove", g: "♃", day: 4, giorno: "giovedì", metal: "stagno", c: "#b48cf0", art: "tuono, aria, comando e fortuna", act: ["imporsi", "intuire"], motto: "Il cielo è nostro.", sede: "il Palazzo del Principato", nota: "Presiedono il Consiglio dei Sette da tre secoli. Il Principe parla in televisione a Capodanno, e tutti ascoltano." },
-    { k: "venere", n: "Venere", g: "♀", day: 5, giorno: "venerdì", metal: "rame", c: "#ff8fb1", art: "fascino, amore, bellezza e ciò che cresce", act: ["incantare", "recitare"], motto: "Ciò che è bello è un'arma.", sede: "la Maison", nota: "Vestono la città, la fotografano e la fanno innamorare. La sfilata di primavera è un segreto di Stato." },
-    { k: "saturno", n: "Saturno", g: "♄", day: 6, giorno: "sabato", metal: "piombo", c: "#c2a878", art: "tempo, terra, confini e ombra", act: ["indagare", "osservare"], motto: "Tutto finisce. Noi aspettiamo.", sede: "l'Archivio", nota: "Custodi della Città Vecchia e dell'Archivio. Gli specchi hanno cominciato a incrinarsi sotto la loro Porta, e non si fanno più vedere al Consiglio." }
+    { k: "sole", n: "Sole", g: "☉", day: 0, giorno: "domenica", metal: "oro", c: "#f2c46b", art: "luce, fuoco, guarigione e canto", act: ["imporsi", "incantare"], motto: "Chi illumina, comanda.", sede: "la Ashford Tower", nota: "Gli Ashford: hanno acceso la città nel 1889 con la prima centrale elettrica, e la bolletta la pagate ancora a loro. Dicono di aver toccato la stella per primi. Si comportano di conseguenza." },
+    { k: "luna", n: "Luna", g: "☽", day: 1, giorno: "lunedì", metal: "argento", c: "#c9d3e6", art: "sogni, maree, specchi e illusioni", act: ["intuire", "recitare"], motto: "Ciò che cambia, resta.", sede: "Villa Moreau, sulla baia", nota: "I Moreau: ospedali, cliniche del sonno e il porto degli yacht. Vedono quello che sarà e non lo dicono quasi mai. Da marzo hanno coperto tutti gli specchi di casa." },
+    { k: "marte", n: "Marte", g: "♂", day: 2, giorno: "martedì", metal: "ferro", c: "#ff5a4a", art: "forza, guerra, ferro e sangue", act: ["combattere", "imporsi"], motto: "Il ferro non chiede.", sede: "il Kane Building", nota: "I Kane: sicurezza privata, cantieri navali e mezza polizia cittadina. Ora vogliono arruolare gli Accesi, e ANGEL non gradisce." },
+    { k: "mercurio", n: "Mercurio", g: "☿", day: 3, giorno: "mercoledì", metal: "argento vivo", c: "#8fe3d1", art: "velocità, segnali, serrature e scambi", act: ["acrobazie", "hackerare"], motto: "Arriva prima la voce.", sede: "la Hart Telegraph Tower", nota: "Gli Hart: telegrafo, telefoni, poi la radio. Radio Halcyon è loro, anche se non lo dicono. Vespera Corp li fa impazzire." },
+    { k: "giove", n: "Giove", g: "♃", day: 4, giorno: "giovedì", metal: "stagno", c: "#b48cf0", art: "tuono, aria, comando e fortuna", act: ["imporsi", "intuire"], motto: "Il cielo è nostro.", sede: "lo Sterling Building", nota: "Gli Sterling: la banca della città, lo Sterling Trust. Presiedono il Consiglio dei Sette dal 1889. Aurelio Sterling, il Principe, parla in televisione a Capodanno, e tutti ascoltano." },
+    { k: "venere", n: "Venere", g: "♀", day: 5, giorno: "venerdì", metal: "rame", c: "#ff8fb1", art: "fascino, amore, bellezza e ciò che cresce", act: ["incantare", "recitare"], motto: "Ciò che è bello è un'arma.", sede: "la Maison Laurent", nota: "I Laurent: moda, profumi e la rivista più letta della costa. Vestono la città, la fotografano e la fanno innamorare. La sfilata di primavera è un segreto di Stato." },
+    { k: "saturno", n: "Saturno", g: "♄", day: 6, giorno: "sabato", metal: "piombo", c: "#c2a878", art: "tempo, terra, confini e ombra", act: ["indagare", "osservare"], motto: "Tutto finisce. Noi aspettiamo.", sede: "l'Archivio Blackwood", nota: "I Blackwood: assicurazioni, immobili e l'Archivio di Old Town, la memoria della città. Gli specchi hanno cominciato a incrinarsi sotto la loro Porta, e non si fanno più vedere al Consiglio." }
   ];
   var CK = {};
   CASE.forEach(function (c) { CK[c.k] = c; });
@@ -321,7 +321,7 @@
     [1, 1, "Capodanno: il discorso del Principe in diretta su HTV"], [3, 9, "L'eclissi totale di Sole, con la Cometa in pieno giorno"],
     [3, 22, "La Grande Cometa alla minima distanza"], [3, 25, "L'anniversario della notte della Cometa"], [4, 1, "La Grande Cometa al perielio"],
     [6, 24, "San Giovanni: fuochi sul porto"], [8, 12, "Le Perseidi, la pioggia di stelle"], [9, 29, "San Michele, patrono della città"],
-    [10, 31, "La notte delle streghe nella Città Vecchia"], [12, 21, "Il solstizio d'inverno, la notte più lunga"]
+    [10, 31, "La notte delle streghe a Old Town"], [12, 21, "Il solstizio d'inverno, la notte più lunga"]
   ];
   function prossimaFesta(d) {
     var best = null;
@@ -366,7 +366,7 @@
       ["combattere", "COM", "Combattere", "colpire, disarmare, proteggere", "Per lo scontro corpo a corpo o con un potere: colpire, bloccare, disarmare, tenere qualcuno lontano da chi proteggi."],
       ["acrobazie", "ACR", "Acrobazie", "saltare, arrampicarsi, schivare, volare", "Per muovere il corpo nello spazio: tetti, cornicioni, fughe a piedi e, per chi ce l'ha, il volo."],
       ["guidare", "GUI", "Guidare", "auto, moto, motoscafi, inseguimenti", "Per qualsiasi cosa con un motore: inseguire, seminare, arrivare in tempo, parcheggiare dove non si può."],
-      ["infiltrarsi", "INF", "Infiltrarsi", "muoversi senza farsi notare", "Per entrare e uscire senza essere visti: una festa sulle Alture, un magazzino al porto, The Halo."]]]
+      ["infiltrarsi", "INF", "Infiltrarsi", "muoversi senza farsi notare", "Per entrare e uscire senza essere visti: un gala sulle Heights, un magazzino al porto, The Halo."]]]
   ];
   var STATS = [];
   ATTR.forEach(function (A) { A[3].forEach(function (k) { STATS.push([k[0], k[1], k[2], k[3], A[0], k[4]]); }); });
@@ -440,7 +440,7 @@
       dono: ["Sangue di Casa", "L'Arte della tua Casa funziona come un potere. E una volta per giocata il tuo nome ti apre una porta nell'Anello d'Oro, senza tiro."] },
     { k: "riflesso", n: "Riflesso", g: "◐", c: "#b48cf0", campo: "Mestiere (la vita che hai preso)", t: "Sei uscito da uno specchio con la faccia di qualcun altro. L'hai sostituito, o lo stai cercando; di sicuro vuoi restare. Si gioca solo su approvazione dello staff.",
       dono: ["Due facce", "Una volta per giocata copi un volto che hai visto riflesso. Non hai riflesso, il sale ti brucia e il primo specchio rotto ti chiama per nome."] },
-    { k: "umano", n: "Umano", g: "◯", c: "#e6e1d6", campo: "Mestiere", t: "Nessun potere, nessun sangue speciale: agenti di ANGEL, giornalisti del Faro, poliziotti, streghe della Città Vecchia, studenti. Il coraggio non si eredita.",
+    { k: "umano", n: "Umano", g: "◯", c: "#e6e1d6", campo: "Mestiere", t: "Nessun potere, nessun sangue speciale: agenti di ANGEL, giornalisti del Faro, poliziotti, streghe di Old Town, studenti. Il coraggio non si eredita.",
       dono: ["Nessuno ci fa caso", "Un dado in più per sparire tra la folla, e nessun potere ti sente arrivare. Parti con due pallini liberi in più al posto di quelli dell'Origine, e con un attrezzo migliore."] }
   ];
   var OKK = {};
@@ -449,16 +449,16 @@
   var SQUADRE = [
     ["Cellula ANGEL", "agenti con un handler, missioni assegnate e coperture da proteggere"], ["Maschere", "Accesi senza permesso: proteggono la città a modo loro"],
     ["Corte", "il seguito di un Erede: favori, feste e intrighi nell'Anello d'Oro"], ["Banda", "ladri, lottatori e contrabbandieri di Lowline e del porto"],
-    ["Congrega", "streghe con un covo nella Città Vecchia e un rito da finire"], ["Redazione", "giornalisti e fotografi del Faro a caccia della prima pagina"]
+    ["Congrega", "streghe con un covo a Old Town e un rito da finire"], ["Redazione", "giornalisti e fotografi del Faro a caccia della prima pagina"]
   ];
   /* chi muove la citta': le persone che non si giocano ma giocano lo stesso */
   var PNG = [
-    { n: "Il Principe Aurelio", f: "Casa di Giove", c: "#b48cf0", t: "Presiede il Consiglio dei Sette. Sorride in televisione e vuole il Registro degli Accesi sulla sua scrivania." },
+    { n: "Aurelio Sterling", f: "Casa di Giove", c: "#b48cf0", t: "Lo chiamano il Principe. Presiede il Consiglio dei Sette, sorride in televisione e vuole il Registro degli Accesi sulla sua scrivania." },
     { n: "Ilaria Vespera", f: "Vespera Corp", c: "#5fe0e8", t: "Ha comprato più Schegge di chiunque altro. Nessuno sa che cosa ci stia costruendo al trentesimo piano." },
     { n: "Madre Seraphine", f: "ANGEL", c: "#f4f0e8", t: "Dirige ANGEL da The Halo. Protegge la città, dice. Gli Accesi che non si registrano li chiama problemi." },
     { n: "La Corona di Piombo", f: "Lowline", c: "#ff5a4a", t: "Nessuno l'ha mai vista in faccia. Comanda l'Anello di Ferro, il Sindacato del porto e il ring di Headlock." },
     { n: "Specchio", f: "I Riflessi", c: "#b48cf0", t: "Il primo Riflesso che ha parlato. Da settembre conduce il telegiornale della notte su HTV, e nessuno se n'è accorto." },
-    { n: "L'Archivista", f: "Casa di Saturno", c: "#c2a878", t: "Custode dell'Archivio della Città Vecchia. Sa chi ha incrinato il Cuore. Non lo dice." }
+    { n: "L'Archivista", f: "Casa di Saturno", c: "#c2a878", t: "Custode dell'Archivio Blackwood, in Old Town. Sa chi ha incrinato il Cuore. Non lo dice." }
   ];
 
   /* ---------- il modello di scheda ---------- */
@@ -555,17 +555,17 @@
     ["squadre", "Le squadre", "Cellule, Maschere, corti, bande e congreghe: le squadre della città.", "users"],
     ["incarichi", "La bacheca degli incarichi", "Lavori, taglie, casi e favori: prendili, giocali, chiudili.", "pin"],
     ["guglia", "La Guglia", "La torre intorno al Cuore incrinato: il Consiglio dei Sette, i musei, le terrazze.", "tower"],
-    ["case", "Il Quartiere delle Case", "Sette palazzi, il Casinò e l'Hotel Belladonna. Qui si brinda e si decide.", "crown"],
+    ["case", "The Heights", "Le ville delle dinastie, il Casinò e l'Hotel Belladonna. Qui si brinda e si decide.", "crown"],
     ["vespera", "Vespera Plaza", "Torri di vetro, televisione via cavo e VesperaNet. Ti vedono. Sorridi.", "eye"],
     ["seraph", "Seraph Mall", "Boutique, fontane, dischi e sala giochi. E un ascensore che scende più in basso del previsto.", "star"],
     ["halo", "The Halo", "Il quartier generale di ANGEL, sotto il mall. Ufficialmente non esiste.", "shield"],
     ["mirror", "Mirror District", "Moda, il Faro, Radio Halcyon, HTV. E vetrine che riflettono con un attimo di ritardo.", "mask"],
     ["sidereo", "L'Istituto Sidereo", "L'università, il corso per Accesi e l'Osservatorio che segue la Cometa.", "book"],
-    ["lungomare", "Il Lungomare", "Spiaggia, sala giochi, caffè aperti fino all'alba: la vita che devi proteggere.", "sun"],
-    ["porto", "Il Porto", "Gru, pescherecci, la Porta del Mare e il mercato notturno delle Schegge.", "ship"],
+    ["lungomare", "The Boardwalk", "Spiaggia, ruota panoramica, sala giochi e diner aperti fino all'alba: la vita che devi proteggere.", "sun"],
+    ["porto", "The Docks", "Gru, container, pescherecci e il mercato notturno delle Schegge sul molo 9.", "ship"],
     ["lowline", "Lowline", "Sottopassi, club senza insegna e il ring di Headlock.", "swords"],
-    ["vecchia", "La Città Vecchia", "Vicoli, la cattedrale, le streghe, le Sette Porte e gli specchi che si incrinano da soli.", "castle"],
-    ["mondo", "Il Mondo", "Missioni fuori dalla Barriera: Parigi, Tokyo, New York. Qui i poteri si affievoliscono.", "compass"],
+    ["vecchia", "Old Town", "Mattoni rossi, San Michele, le streghe, le Sette Porte e gli specchi che si incrinano da soli.", "castle"],
+    ["mondo", "Il Mondo", "Missioni fuori dalla Barriera: New York, Boston, Tokyo, Parigi. Qui i poteri si affievoliscono.", "compass"],
     ["ricordi", "Flashback", "La notte della Cometa, e prima. Ricordi, sogni e vite passate.", "clock"],
     ["chiacchiere", "Fuori onda", "Fuori gioco: serie, musica, teorie e il gossip vero.", "chat"],
     ["giochi", "Giochi e contest", "Sondaggi, sfide e premi tra una giocata e l'altra.", "dice"]
@@ -1218,7 +1218,7 @@
       sg("vergine", "Vergine", "♍", "terra", [8, 23], [9, 22], "Mercurio", "cura, metodo, precisione", "Precisa, attenta, instancabile.", "Critica, ansiosa, implacabile con sé.", "I migliori gadget di The Halo portano la firma di una Vergine."),
       sg("bilancia", "Bilancia", "♎", "aria", [9, 23], [10, 22], "Venere", "armonia, giustizia, bellezza", "Elegante, diplomatica, vede tutte le parti.", "Indecisa, teme il conflitto più della menzogna.", "Al Consiglio dei Sette una Bilancia firma una pace e una condanna con lo stesso sorriso."),
       sg("scorpione", "Scorpione", "♏", "acqua", [10, 23], [11, 21], "Marte e Plutone", "segreto, passione, rinascita", "Intenso, magnetico, fedele fino alla fine.", "Geloso, vendicativo.", "Gli Accesi di Plutone nati in novembre tornano sempre. Anche quando non dovrebbero."),
-      sg("sagittario", "Sagittario", "♐", "fuoco", [11, 22], [12, 21], "Giove", "viaggio, verità, libertà", "Ottimista, avventuroso, sincero fino alla brutalità.", "Imprudente, promette più di quanto mantenga.", "I Sagittari partono: un volo per Tokyo, un traghetto per Tangeri. Tornano con una storia."),
+      sg("sagittario", "Sagittario", "♐", "fuoco", [11, 22], [12, 21], "Giove", "viaggio, verità, libertà", "Ottimista, avventuroso, sincero fino alla brutalità.", "Imprudente, promette più di quanto mantenga.", "I Sagittari partono: un volo per Tokyo, un treno per New York. Tornano con una storia."),
       sg("capricorno", "Capricorno", "♑", "terra", [12, 22], [1, 19], "Saturno", "ambizione, disciplina, vetta", "Ambizioso, costruisce per durare.", "Freddo, calcolatore.", "Un Capricorno al Consiglio dei Sette è una certezza: la domanda è quando."),
       sg("acquario", "Acquario", "♒", "aria", [1, 20], [2, 18], "Saturno e Urano", "visione, ribellione, futuro", "Visionario, indipendente.", "Distaccato, ribelle per principio.", "Metà dei Glitch della città sono Acquario. L'altra metà mente."),
       sg("pesci", "Pesci", "♓", "acqua", [2, 19], [3, 20], "Giove e Nettuno", "sogno, empatia, mistero", "Empatico, sognatore, sente quello che gli altri nascondono.", "Sfuggente, si perde nelle illusioni altrui.", "I Medium dicono che i Pesci sentano i Riflessi prima che escano dallo specchio.")
@@ -1247,7 +1247,7 @@
     function moonPhase(t) { var a = moonAge(t), i = Math.floor(((a / SYN) * 8 + 0.5)) % 8, illum = (1 - Math.cos((2 * Math.PI * a) / SYN)) / 2; return { age: a, i: i, n: PHASES[i][0], k: PHASES[i][1], illum: illum, waxing: a < SYN / 2 }; }
     function nextFull(t) { var a = moonAge(t), dd = SYN / 2 - a; if (dd < 0.5) dd += SYN; return new Date(t + dd * 864e5); }
     function nextNew(t) { var a = moonAge(t), dd = SYN - a; if (dd < 0.5) dd += SYN; return new Date(t + dd * 864e5); }
-    var TURNS = [[3, 20, "Equinozio di primavera", "Luce e buio pari: alla Casa di Saturno si firmano i patti."], [6, 21, "Solstizio d'estate", "Il giorno più lungo: la Casa del Sole apre il Palazzo del Faro."], [9, 22, "Equinozio d'autunno", "Si riapre l'Istituto Sidereo, e le Case cercano nuovi satelliti."], [12, 21, "Solstizio d'inverno", "La notte più lunga: la Barriera brilla come non mai."]];
+    var TURNS = [[3, 20, "Equinozio di primavera", "Luce e buio pari: alla Casa di Saturno si firmano i patti."], [6, 21, "Solstizio d'estate", "Il giorno più lungo: la Casa del Sole accende la Ashford Tower."], [9, 22, "Equinozio d'autunno", "Si riapre l'Istituto Sidereo, e le Case cercano nuovi satelliti."], [12, 21, "Solstizio d'inverno", "La notte più lunga: la Barriera brilla come non mai."]];
     function nextTurn(now) {
       var y = now.getFullYear(), best = null;
       for (var k = 0; k < 2; k++) TURNS.forEach(function (x) { var t = new Date(y + k, x[0] - 1, x[1], 12); if (t > now && (!best || t < best.t)) best = { t: t, n: x[2], note: x[3] }; });
@@ -1256,7 +1256,7 @@
     function rng(seed) { var s0 = seed >>> 0; return function () { s0 = (s0 + 0x6d2b79f5) >>> 0; var t = s0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
     var HA = ["Le stelle si allineano a tuo favore, ma non per molto:", "Venere ti guarda con un sopracciglio alzato:", "Marte attraversa la tua casa delle rivalità:", "La Luna è dalla tua parte, il che non vuol dire che lo sia chiunque altro:", "Mercurio ti porta notizie che non hai chiesto:", "Il Sole illumina un angolo che avresti preferito lasciare in ombra:", "Saturno ti ricorda che ogni scorciatoia ha un pedaggio:", "Giove allarga le possibilità, e i guai:", "La Cometa ti passa sopra la testa:", "Il cielo è limpido, la tua testa meno:"];
     var HB = ["un {S} incrocerà la tua strada al Seraph Mall", "qualcuno della Casa di {H} ti offrirà un favore che non puoi rifiutare", "una parola detta in fretta finirà sul Faro", "un vecchio rivale ha bisogno di te, e lo odia", "il tuo potere sarà più forte del solito, e più difficile da tenere", "un segreto cerca una via d'uscita", "il tuo cercapersone suonerà nel momento peggiore", "uno specchio ti guarderà un attimo più del dovuto", "una telefonata da una cabina cambierà la tua settimana", "un Angelo ti sta seguendo, o almeno ci prova"];
-    var HC = ["Non fidarti di chi sorride troppo.", "Evita Lowline dopo mezzanotte.", "Indossa qualcosa d'argento.", "Registra la tua canzone preferita dalla radio: ti servirà.", "Copri gli specchi di casa, per sicurezza.", "Rispondi a quel messaggio in segreteria. Sì, quello.", "Paga il conto del Lungomare, per una volta.", "La risposta è nella biblioteca dell'Istituto, terzo scaffale.", "Di' la verità, una volta. Vedrai le facce.", "Qualcuno sta per innamorarsi: forse non di te."];
+    var HC = ["Non fidarti di chi sorride troppo.", "Evita Lowline dopo mezzanotte.", "Indossa qualcosa d'argento.", "Registra la tua canzone preferita dalla radio: ti servirà.", "Copri gli specchi di casa, per sicurezza.", "Rispondi a quel messaggio in segreteria. Sì, quello.", "Paga il conto al diner del Boardwalk, per una volta.", "La risposta è nella biblioteca dell'Istituto, terzo scaffale.", "Di' la verità, una volta. Vedrai le facce.", "Qualcuno sta per innamorarsi: forse non di te."];
     var COLORI2 = ["oro", "argento", "rosso Marte", "blu notte", "verde salvia", "lilla", "nero inchiostro", "rame", "azzurro neon", "rosa shocking"];
     function horoscope(sign, date) {
       var dt = date || new Date(), key = dt.getFullYear() * 10000 + (dt.getMonth() + 1) * 100 + dt.getDate(), idx = SIGNS.indexOf(sign);
@@ -1379,7 +1379,7 @@
       out.style.setProperty("--c", c.c);
       out.innerHTML = '<span class="nx-tool-g">' + c.g + "</span><div><b>" + esc(GSET[dt.getDay()]) + "</b><small>il giorno di " + esc(c.n) + " · " + esc(c.metal) + " · " + esc(s.n) + "</small>" +
         "<p>Sei nato sotto la Casa " + (c.k === "sole" ? "del " : c.k === "luna" ? "della " : "di ") + esc(c.n) + ": " + esc(c.art) + "." + (a ? " Se una Scheggia ti trovasse, forse ti darebbe la " + esc(a.fam.toLowerCase()) + "." : "") + "</p>" +
-        '<a href="' + fHref("case") + '">Il Quartiere delle Case ' + icon("arrow") + "</a></div>";
+        '<a href="' + fHref("case") + '">The Heights ' + icon("arrow") + "</a></div>";
     }
     [dI, mI, yI].forEach(function (x) { x.addEventListener("input", find); x.addEventListener("change", find); });
     find();
@@ -1481,9 +1481,32 @@
   }
 
   /* ---------- come in Oltre la Foschia: testata, striscia, capitoli, mosaici, conti in fondo ---------- */
-  var HERO_BG = "https://images.unsplash.com/photo-1617870435601-4a5d43be4bd7?w=1900&q=60&auto=format&fit=crop";
-  /* l'Angelo della Guglia: San Michele, patrono della citta', guarda il Cuore dall'alto */
-  var HERO_STATUE = "https://images.unsplash.com/photo-1574359587026-daf1bfd26baa?w=1400&q=70&auto=format&fit=crop";
+  var HERO_BG = "https://images.unsplash.com/photo-1649267883103-f6ad38563bea?w=2000&q=60&auto=format&fit=crop";
+  /* lo skyline di Halcyon, disegnato: palazzi con le finestre accese, la Guglia Art Deco con il Cuore in cima,
+     la sopraelevata con il treno della notte. Un solo SVG, finestre a motivo (leggero) */
+  function skyline() {
+    var r = seeded("halcyon-1996"), b = "", w = "", x = -10, W = 1600, Hh = 360;
+    while (x < W) {
+      var bw = 30 + Math.floor(r() * 72), bh = 60 + Math.floor(r() * 150), mid = x + bw / 2;
+      if (Math.abs(mid - 1080) < 260) bh += 50;
+      if (Math.abs(mid - 1080) < 70) { x += bw; continue; }
+      var y = Hh - bh;
+      b += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '"/>';
+      if (r() < 0.32) b += '<rect x="' + (x + Math.round(bw * 0.25)) + '" y="' + (y - 12) + '" width="' + Math.round(bw * 0.5) + '" height="12"/>';
+      if (r() < 0.16) b += '<rect x="' + (x + Math.round(bw / 2) - 1) + '" y="' + (y - 34) + '" width="2" height="34"/>';
+      w += '<rect x="' + (x + 4) + '" y="' + (y + 8) + '" width="' + (bw - 8) + '" height="' + (bh - 8) + '" fill="url(#hc-win' + "abc".charAt(Math.floor(r() * 3)) + ')"/>';
+      x += bw + (r() < 0.3 ? 3 : 0);
+    }
+    var g = '<path class="hc-sk-g" d="M1040 360V120h80v240ZM1048 120V88h64v32ZM1058 88V62h44v26ZM1066 62V40h28v22ZM1074 40V22h12v18Z"/>' +
+      '<path class="hc-sk-gw" d="M1050 130h60M1050 150h60M1050 170h60M1050 190h60M1050 210h60M1050 230h60M1050 250h60M1050 270h60M1050 290h60M1050 310h60"/>' +
+      '<path class="hc-sk-gl" d="M1080 22V-6"/><circle class="hc-sk-halo" cx="1080" cy="30" r="22"/><circle class="hc-sk-core" cx="1080" cy="30" r="6"/><path class="hc-sk-crack" d="M1078 25l3 4-2 2 3 4"/>';
+    var rail = '<path class="hc-sk-rail" d="M0 318H1600"/><path class="hc-sk-rail" d="M0 322H1600" stroke-dasharray="2 14"/><g class="hc-sk-train"><rect x="-140" y="306" width="120" height="11" rx="2"/><path d="M-134 310h12M-118 310h12M-102 310h12M-86 310h12M-70 310h12M-54 310h12"/></g>';
+    return '<svg class="hc-sky" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>' +
+      '<pattern id="hc-wina" width="30" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="6" fill="#ffd79a" opacity=".55"/><rect x="18" y="13" width="4" height="6" fill="#ffd79a" opacity=".35"/></pattern>' +
+      '<pattern id="hc-winb" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="12" y="4" width="4" height="6" fill="#9fe6ff" opacity=".4"/><rect x="3" y="19" width="4" height="6" fill="#ffe2b0" opacity=".5"/></pattern>' +
+      '<pattern id="hc-winc" width="40" height="26" patternUnits="userSpaceOnUse"><rect x="6" y="5" width="4" height="6" fill="#ff8f9c" opacity=".45"/><rect x="26" y="15" width="4" height="6" fill="#ffd79a" opacity=".3"/></pattern>' +
+      '</defs><g class="hc-sk-b">' + b + "</g><g>" + w + "</g>" + g + rail + "</svg>";
+  }
   /* il segno di ogni capitolo: un astro */
   var CH_SIGN = { soglia: "☉", schedario: "☽", mappa: "⊙", oro: "♃", argento: "☿", ferro: "♂", fuori: "♆", offgame: "♀", minacce: "♄", case: "♄", astri: "✦", strumenti: "♅", luna: "☽", faro: "☿" };
   /* la forma del mosaico, capitolo per capitolo (griglia di 12 colonne, righe da 212px) */
@@ -1501,7 +1524,7 @@
     "Un Acceso registrato dorme tranquillo. Una Maschera dorme sui tetti.",
     "Vespera Corp regala modem. Nessuno regala niente.",
     "Il telegiornale della notte ha un conduttore che non sbatte mai le palpebre.",
-    "Chi è nato di sabato sente le Porte della Città Vecchia respirare.",
+    "Chi è nato di sabato sente le Porte di Old Town respirare.",
     "Nel 2000 i computer si fermeranno, dicono. Qualcuno spera che si fermi anche altro."
   ];
   function chapterOLF(k, t, sub) {
@@ -1617,7 +1640,7 @@
   function ticker() {
     var home = $("#um-home");
     if (!home || $(".hc-tick", home)) return;
-    var C = homeCfg(), base = C.flash.length ? C.flash : ["La Grande Cometa torna a marzo: l'Osservatorio apre la terrazza", "Il Registro di ANGEL supera i trecento Accesi. Le Maschere non ci sono", "Vespera Corp regala un modem a chi si abbona entro Natale", "Specchi incrinati nella Città Vecchia: le streghe consigliano di coprirli", "Lowline: stanotte si combatte"];
+    var C = homeCfg(), base = C.flash.length ? C.flash : ["La Grande Cometa torna a marzo: l'Osservatorio apre la terrazza", "Il Registro di ANGEL supera i trecento Accesi. Le Maschere non ci sono", "Vespera Corp regala un modem a chi si abbona entro Natale", "Specchi incrinati a Old Town: le streghe consigliano di coprirli", "Lowline: stanotte si combatte"];
     var bar = el("div", "hc-tick", '<a class="hc-tick-k" href="' + (S.faro ? fHref("faro") : "/") + '">' + icon("news") + "<b>Il Faro</b><small>ultim&rsquo;ora</small></a>" +
       '<div class="hc-tick-w"><div class="hc-tick-in" aria-live="polite"></div></div>' +
       '<span class="hc-tick-n"><button type="button" data-d="-1" title="Notizia precedente">&lsaquo;</button><em></em><button type="button" data-d="1" title="Notizia successiva">&rsaquo;</button></span>' +
@@ -1652,9 +1675,9 @@
 
     /* ---------- la testata: la citta' di notte, l'orrery dietro, l'Angelo della Guglia a destra ---------- */
     var hero = '<section class="nx-hero hc-hero" id="um-s0" data-dot="Halcyon"><span class="nx-hero-bg" style="background-image:url(\'' + HERO_BG + '\')"></span>' +
-      '<span class="hc-hero-orb">' + orrery("is-hero") + '</span><span class="nx-hero-statue" style="background-image:url(\'' + HERO_STATUE + '\')"></span><span class="hc-hero-bar" aria-hidden="true"></span>' +
-      '<div class="nx-hero-in"><p class="nx-hero-k">' + esc(GSET[G.getDay()] + " " + dataGioco(G)) + " · la città accesa · GDR play by forum</p><h1>Halcyon</h1>" +
-      '<p class="nx-hero-tag"><b>' + G.getFullYear() + ".</b> Una città sul Mediterraneo costruita intorno a una stella caduta. Da marzo la stella è incrinata, la città è chiusa in una Barriera di luce e la gente ha cominciato a volare.</p>" +
+      '<span class="hc-hero-orb">' + orrery("is-hero") + '</span><span class="hc-hero-bar" aria-hidden="true"></span>' + skyline() +
+      '<div class="nx-hero-in"><p class="nx-hero-k">' + esc(GSET[G.getDay()] + " " + dataGioco(G)) + " · costa est · la città accesa · GDR play by forum</p><h1>Halcyon</h1>" +
+      '<p class="nx-hero-tag"><b>' + G.getFullYear() + ".</b> Una metropoli sull'Atlantico, due ore a nord di New York, costruita intorno a una stella caduta. Da marzo la stella è incrinata, la città è chiusa in una Barriera di luce e la gente ha cominciato a volare.</p>" +
       '<div class="nx-hero-cta"><a class="nx-btn is-main" href="' + fHref("attesa") + '">Scrivi il fascicolo</a><a class="nx-btn" href="' + fHref("tomo") + '" data-um-book="">Il Codice</a><a class="nx-btn is-ghost" href="/?hc=osservatorio">L\'Osservatorio &rarr;</a></div></div>' +
       '<a class="nx-scroll" href="#um-s1" data-um-go>Scorri<i></i></a></section>';
 
@@ -1753,7 +1776,7 @@
     latestGames(F).then(function (res) {
       var l = res.l || [], lt = $('[data-nx="latest"]', home), ld = $('[data-nx="ldgame"]', home), lw = $('[data-nx="lastwho"]', home), fo = res.k === "f";
       if (lt && fo) { var lk = lt.parentNode && $(".nx-k", lt.parentNode); if (lk) lk.textContent = "Ultime dal forum"; }
-      if (fo) { if (ld) ld.innerHTML = '<p class="nx-empty">Ancora nessuna giocata: <a href="' + fHref("lungomare") + '">apri la prima sul Lungomare</a>.</p>'; if (lw) lw.textContent = "nessuna"; l = l.slice(0, 4); }
+      if (fo) { if (ld) ld.innerHTML = '<p class="nx-empty">Ancora nessuna giocata: <a href="' + fHref("lungomare") + '">apri la prima sul Boardwalk</a>.</p>'; if (lw) lw.textContent = "nessuna"; l = l.slice(0, 4); }
       if (lt) lt.innerHTML = l.length ? l.slice(0, 4).map(function (x) { return '<a class="nx-lt" href="' + esc(x.href) + '"><b>' + esc(x.t) + "</b><small><i>" + esc(x.who) + "</i> · " + esc(ago(x.d)) + "</small></a>"; }).join("") : '<p class="nx-empty">Silenzio radio, per ora.</p>';
       if (ld && !fo) ld.innerHTML = l.length ? l.slice(0, 5).map(function (x, i) { var s = secOf(x.f); return '<a class="nx-ld-r" href="' + esc(x.href) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(x.t) + "</b><small>" + esc(s ? s.n : "") + " · " + esc(x.who || "") + "</small></span></a>"; }).join("") : '<p class="nx-empty">Nessuna giocata.</p>';
       if (lw && !fo) lw.textContent = l[0] ? l[0].who : "nessuna";
@@ -3029,20 +3052,20 @@
   var LIBRO = [
     { id: "invito", num: "I", t: "Benvenuti a Halcyon", sub: "Che cos'è questo gioco, e come si entra",
       html: "<blockquote>La città accesa. Una stella caduta, tre Anelli, una Barriera di luce, e da marzo la gente che vola.</blockquote>" +
-        "<p><b>Halcyon</b> è una città-stato sul Mediterraneo, porto franco dal 1907, tre ore di traghetto da Genova e da Marsiglia. È il nostro mondo, nel <b>1996</b>: cabine telefoniche, cercapersone, videocassette, il primo internet che fischia nel modem. Il gioco segue il calendario vero con trent'anni di differenza: nel 2026 si gioca il 1996, dal 1 gennaio 2027 il 1997.</p>" +
-        "<p>La città è nata nel 1347 intorno a una stella caduta, <b>il Cuore</b>. Per i turisti è una reliquia dietro un vetro, in cima alla Guglia. Per le <b>Sette Case</b>, le famiglie che governano la città da sei secoli, è la fonte di tutto: della luce, della ricchezza e della magia che hanno nel sangue.</p>" +
-        "<p>Il <b>25 marzo 1996</b> una cometa è passata vicinissima alla Terra. Quella notte il Cuore si è incrinato. Sulla città è caduta una pioggia di <b>Schegge</b>, frammenti di luce che hanno scelto persone qualunque: una cameriera del Lungomare, uno studente dell'Istituto, un ladro del porto. Chi è stato toccato si è svegliato con un potere legato a un astro: sono gli <b>Accesi</b>. Dalla crepa è nata anche la <b>Barriera</b>, una cupola di luce che di notte copre la città. Si attraversa, ma fuori i poteri si affievoliscono.</p>" +
+        "<p><b>Halcyon</b> è una metropoli sulla costa est degli Stati Uniti, sull'Atlantico, a metà strada tra New York e Boston: grattacieli, metropolitana sopraelevata, il porto, il Boardwalk, e due ore di treno per Manhattan. È il nostro mondo, nel <b>1996</b>: cabine telefoniche, cercapersone, videocassette, MTV, il primo internet che fischia nel modem. Il gioco segue il calendario vero con trent'anni di differenza: nel 2026 si gioca il 1996, dal 1 gennaio 2027 il 1997.</p>" +
+        "<p>Fino al 1888 era un borgo di pescatori con le case di mattoni rossi. Nel marzo di quell'anno, durante la grande bufera, una stella cadde nella baia: <b>il Cuore</b>. Le sette famiglie che comprarono la terra intorno al cratere fecero fortuna in pochi anni (la prima città degli Stati Uniti illuminata a giorno, la prima con il telefono in ogni casa) e si svegliarono con la magia nel sangue. Sono le <b>Sette Case</b>: oggi dinastie con banche, giornali, grattacieli e un posto fisso nel Consiglio della città. Il Cuore sta in cima alla <b>Guglia</b>, il grattacielo Art Déco costruito nel 1931 apposta per contenerlo.</p>" +
+        "<p>Il <b>25 marzo 1996</b> una cometa è passata vicinissima alla Terra. Quella notte il Cuore si è incrinato. Sulla città è caduta una pioggia di <b>Schegge</b>, frammenti di luce che hanno scelto persone qualunque: una cameriera del Boardwalk, uno studente dell'Istituto, un ladro del porto. Chi è stato toccato si è svegliato con un potere legato a un astro: sono gli <b>Accesi</b>. Dalla crepa è nata anche la <b>Barriera</b>, una cupola di luce che di notte copre la città. Si attraversa, ma fuori i poteri si affievoliscono.</p>" +
         "<p>Sono passati nove mesi. Gli Accesi sono centinaia. <b>ANGEL</b> li registra, le <b>Case</b> li corteggiano, <b>Vespera Corp</b> compra le Schegge a peso d'oro, la <b>Corona di Piombo</b> li fa combattere a Lowline. Alcuni si sono messi una maschera e proteggono la città di notte: li chiamano <b>le Maschere</b>. E negli specchi, da marzo, qualcuno guarda indietro.</p>" +
         "<p>A marzo 1997 tornerà la <b>Grande Cometa</b>, più luminosa della prima. Nessuno sa che cosa farà al Cuore.</p>" +
-        "<h3>Di giorno e di notte</h3><p>Ogni luogo di Halcyon ha due facce. <b>Di giorno</b> si vive: lezioni all'Istituto, turni al Seraph Mall, prove in redazione, appuntamenti sul Lungomare, feste sulle Alture. <b>Di notte</b> si rischia: missioni, inseguimenti sui tetti, combattimenti a Lowline, Riflessi da cacciare. Puoi giocare entrambe, o solo una: una giocata tranquilla in un caffè vale quanto un colpo al trentesimo piano di Vespera.</p>" +
+        "<h3>Di giorno e di notte</h3><p>Ogni luogo di Halcyon ha due facce. <b>Di giorno</b> si vive: lezioni all'Istituto, turni al Seraph Mall, prove in redazione, appuntamenti sul Boardwalk, gala sulle Heights. <b>Di notte</b> si rischia: missioni, inseguimenti sui tetti, combattimenti a Lowline, Riflessi da cacciare. Puoi giocare entrambe, o solo una: una giocata tranquilla in un caffè vale quanto un colpo al trentesimo piano di Vespera.</p>" +
         "<h3>Come si entra</h3><ol><li>Leggi questo Codice, almeno i capitoli su città, Origini, Ruoli e Orbite.</li><li>Prenota un volto in <b>Prestavolti</b>.</li><li>Scrivi il <b>fascicolo</b> in Fascicoli in revisione, dal modello dell'ultimo capitolo.</li><li>Lo staff lo legge entro una settimana. Con il timbro, sei in città.</li></ol>" },
     { id: "citta", num: "II", t: "La città", sub: "Tre Anelli intorno al Cuore, e una Barriera",
       html: "<p>Halcyon è costruita a cerchi intorno alla Guglia, la torre che custodisce il Cuore. Più ti allontani dal centro, più la luce è fioca, gli affitti bassi e le domande poche. La città si divide in tre <b>Anelli</b>.</p>[[anelli]]" +
-        "<h3>La Barriera</h3><p>Dalla notte della Cometa una cupola di luce copre la città. Di giorno quasi non si vede; al tramonto trema e per un istante si spegne; di notte è un velo di luce rossa che arriva fino al mare. Auto, navi e aerei la attraversano senza problemi. Ma <b>fuori dalla Barriera i poteri si affievoliscono</b>, come una radio che perde il segnale: un Acceso in missione a Parigi ha sempre effetto scarso, finché non torna. I Riflessi, invece, non riescono a uscire.</p>" +
+        "<h3>La Barriera</h3><p>Dalla notte della Cometa una cupola di luce copre la città. Di giorno quasi non si vede; al tramonto trema e per un istante si spegne; di notte è un velo di luce rossa che arriva fino al mare. Treni, auto, navi e aerei la attraversano senza problemi, e il resto d'America guarda Halcyon in televisione come un episodio di X-Files. Ma <b>fuori dalla Barriera i poteri si affievoliscono</b>, come una radio che perde il segnale: un Acceso in missione a New York ha sempre effetto scarso, finché non torna. I Riflessi, invece, non riescono a uscire.</p>" +
         "<h3>I luoghi</h3><p>Ogni luogo è una sezione di gioco, con la sua faccia di giorno e di notte.</p>[[luoghi]]" },
     { id: "fazioni", num: "III", t: "Chi muove la città", sub: "Le fazioni, e le persone che non si giocano ma giocano lo stesso",
       html: "<p>Halcyon non aspetta i personaggi: le fazioni hanno i loro piani, e i loro <b>orologi</b> avanzano in prima pagina. Quando un orologio si riempie, succede qualcosa. Lo staff li muove con gli eventi; voi li fermate, li aiutate o li usate.</p>" +
-        "<ul><li><b>Il Consiglio dei Sette</b>: le Sette Case, che governano la città dalla Guglia. Vogliono il Registro degli Accesi, e chiamano gli Accesi del loro astro «satelliti».</li>" +
+        "<ul><li><b>Il Consiglio dei Sette</b>: le Sette Case, che governano la città dalla Guglia con il sindaco come bella faccia. Vogliono il Registro degli Accesi, e chiamano gli Accesi del loro astro «satelliti».</li>" +
         "<li><b>ANGEL</b>: l'agenzia nata per proteggere il Cuore, con il quartier generale sotto il Seraph Mall. Registra gli Accesi, recupera le Schegge, manda gli agenti nel mondo. Protegge la città. A modo suo.</li>" +
         "<li><b>Le Maschere</b>: Accesi che non si registrano e proteggono la città di notte, con un nome inventato e una faccia coperta. Il Faro li ama, ANGEL li caccia.</li>" +
         "<li><b>Vespera Corp</b>: telefoni, televisione via cavo, VesperaNet. Compra Schegge e dati. Al trentesimo piano costruisce qualcosa.</li>" +
@@ -3050,8 +3073,8 @@
         "<li><b>I Riflessi</b>: creature uscite dagli specchi incrinati. Copiano una persona e ne prendono il posto. Qualcuno è già in televisione.</li>" +
         "<li><b>Il Faro e Radio Halcyon</b>: il quotidiano della città e la radio della notte. Quello che scrivono diventa vero, o almeno famoso.</li></ul>" +
         "<h3>I volti</h3>[[png]]" },
-    { id: "case", num: "IV", t: "Le Sette Case", sub: "Sette astri, sette giorni, sette metalli",
-      html: "<p>Le Sette Case discendono, dicono, da chi vide cadere la stella. Ognuna è legata a uno dei sette astri antichi, a un giorno della settimana e a un metallo, e ognuna ha nel sangue un'<b>Arte</b>: una magia vecchia di secoli, che non si impara e non si compra. Il giorno della settimana nel tempo di gioco decide quale Casa <b>regna oggi</b>: in prima pagina e all'Osservatorio lo trovate sempre.</p>" +
+    { id: "case", num: "IV", t: "Le Sette Case", sub: "Sette dinastie, sette astri, sette giorni",
+      html: "<p>Le Sette Case sono le dinastie che nel 1888 comprarono la terra intorno al cratere: soldi vecchi, cognomi sui grattacieli, foto in prima pagina a ogni gala. Ognuna è legata a uno dei sette astri antichi, a un giorno della settimana e a un metallo, e ognuna ha nel sangue un'<b>Arte</b>: la magia che il Cuore ha dato alla famiglia, che non si impara e non si compra. Pensate a Succession, con i poteri. Il giorno della settimana nel tempo di gioco decide quale Casa <b>regna oggi</b>: in prima pagina e all'Osservatorio lo trovate sempre.</p>" +
         "<p>Gli Eredi sono nati in una Casa. Gli Accesi del loro astro, per le Case, sono «satelliti»: ospiti da corteggiare, protetti da comprare, rivali da tenere d'occhio. Urano, Nettuno e Plutone non hanno una Casa: sono pianeti scoperti dopo, e i loro Accesi non devono niente a nessuno.</p>[[case]]" },
     { id: "astri", num: "V", t: "Gli Accesi", sub: "Le Schegge, gli Astri e i poteri",
       html: "<p>Una Scheggia non si sceglie: ti trova. Di solito di notte, quasi sempre quando meno te lo aspetti. Si posa sulla pelle, brucia un attimo, sparisce. Il giorno dopo hai un potere, e un astro che ti chiama.</p>" +
@@ -3060,7 +3083,7 @@
         "<h3>I dieci Astri</h3><p>Ogni pianeta è una famiglia di poteri. Il satellite è una sfumatura: un Acceso di Giove legato a Io avrà un fulmine più caldo di uno legato a Europa. Le combinazioni coprono tutti gli eroi che vi vengono in mente, e quelli che dovete ancora inventare.</p>[[astri]]" },
     { id: "origini", num: "VI", t: "Chi puoi essere", sub: "Le quattro Origini",
       html: "<p>Ogni personaggio ha un'<b>Origine</b>, che dice che cosa è, e un <b>Ruolo</b>, che dice che cosa fa in squadra. L'Origine dà un dono e due pallini di partenza: gli Accesi li prendono dal loro Astro, gli Eredi dalla Casa, i Riflessi da Recitare e Infiltrarsi; gli Umani li mettono dove vogliono.</p>[[origini]]" +
-        "<p>Non tutti devono avere un potere. Una giornalista del Faro, un agente di ANGEL senza Scheggia, una strega della Città Vecchia che legge i tarocchi: sono personaggi completi, e spesso sono quelli che salvano gli altri.</p>" },
+        "<p>Non tutti devono avere un potere. Una giornalista del Faro, un agente di ANGEL senza Scheggia, una strega di Old Town che legge i tarocchi: sono personaggi completi, e spesso sono quelli che salvano gli altri.</p>" },
     { id: "ruoli", num: "VII", t: "I Ruoli", sub: "Che cosa fai quando la squadra si muove",
       html: "<p>Il Ruolo è il tuo posto in squadra: chi parla, chi entra, chi guida, chi colpisce, chi capisce. Ogni Ruolo dà due pallini di partenza e sei <b>talenti</b>: se ne sceglie uno all'inizio e uno nuovo ai Ranghi Fiamma e Nova. Nel fascicolo basta scrivere il nome del talento: la skin aggiunge da sola effetto e frequenza.</p>[[ruoli]]" },
     { id: "orbite", num: "VIII", t: "Orbite: il sistema", sub: "Dadi, azioni, posizione, effetto, Pressione",
@@ -3154,27 +3177,43 @@
     var W = { anelli: wAnelli, luoghi: wRegni, case: wCase, astri: wAstri, origini: wOrigini, ruoli: wRuoli, azioni: wAzioni, dadi: wDadi, ranghi: wRanghi, png: wPng, squadre: wSquadre, modello: wModello };
     return ch.html.replace(/<p>\s*\[\[(\w+)\]\]\s*<\/p>|\[\[(\w+)\]\]/g, function (m, a, b) { var k = a || b; return W[k] ? W[k]() : ""; });
   }
+  /* il Codice come un dossier di ANGEL (come il Manuale di Spyiconic): intestazione con i timbri,
+     i capitoli in schede numerate, a sinistra "in questo capitolo", a destra le sezioni numerate */
+  var INTRO_T = { invito: "La città accesa", citta: "Gli Anelli", fazioni: "Le fazioni", case: "Le dinastie", astri: "Le Schegge", origini: "Le quattro Origini", ruoli: "I dieci Ruoli", orbite: "Che cos'è Orbite", squadre: "Le squadre", scheda: "Il modello" };
+  function bookSections(ch) {
+    var html = chapterHTML(ch), parts = html.split(/<h3>/), out = [];
+    var intro = parts.shift();
+    if (intro.replace(/<[^>]+>/g, "").trim() || /<div|<pre|<article|<details/.test(intro)) out.push({ t: INTRO_T[ch.id] || "In breve", h: intro });
+    parts.forEach(function (p) { var i = p.indexOf("</h3>"); out.push({ t: p.slice(0, i).replace(/<[^>]+>/g, ""), h: p.slice(i + 5) }); });
+    return out;
+  }
   function renderBook(root, want) {
     var idx = Math.max(0, LIBRO.map(function (c) { return c.id; }).indexOf(want));
-    root.innerHTML = '<div class="um-book"><aside class="um-book-toc"><div class="um-book-cov">' + emblem() + '<p class="um-k">Halcyon · 1996</p><h2>Il Codice</h2><small>il manuale della città accesa</small></div><ol>' +
-      LIBRO.map(function (c) { return '<li><a href="#c-' + c.id + '" data-c="' + c.id + '"><span>' + c.num + "</span>" + esc(c.t) + "</a></li>"; }).join("") + "</ol></aside>" +
-      '<article class="um-book-p"></article></div>';
-    var page = $(".um-book-p", root);
+    root.innerHTML = '<div class="um-book hc-book"><header class="hc-bk-head"></header><nav class="hc-bk-tabs">' +
+      LIBRO.map(function (c, i) { return '<a href="#c-' + c.id + '" data-c="' + c.id + '"><b>' + ("0" + (i + 1)).slice(-2) + "</b><span>" + esc(c.t) + "<small>" + esc(c.sub || "") + "</small></span></a>"; }).join("") + "</nav>" +
+      '<div class="hc-bk-body"><aside class="hc-bk-side"><p class="um-k">In questo capitolo</p><ol></ol></aside><article class="um-book-p hc-bk-page"></article></div></div>';
+    var page = $(".hc-bk-page", root), head = $(".hc-bk-head", root), side = $(".hc-bk-side ol", root);
     function show(i, scroll) {
-      var ch = LIBRO[i];
-      page.innerHTML = '<header class="um-book-h"><span class="um-book-n">' + ch.num + "</span><h2>" + esc(ch.t) + "</h2>" + (ch.sub ? "<p>" + esc(ch.sub) + "</p>" : "") + "</header>" +
-        '<div class="um-book-c">' + chapterHTML(ch) + "</div>" +
+      var ch = LIBRO[i], secs = bookSections(ch), words = chapterHTML(ch).replace(/<[^>]+>/g, " ").split(/\s+/).length;
+      head.innerHTML = '<div class="hc-bk-tags"><span class="on">Codice di Halcyon</span><span>Capitolo ' + ("0" + (i + 1)).slice(-2) + " di " + LIBRO.length + "</span><span>" + Math.max(1, Math.round(words / 200)) + " min di lettura</span><span>" + secs.length + (secs.length === 1 ? " sezione" : " sezioni") + "</span></div>" +
+        "<h2>" + esc(ch.t) + "</h2>" + (ch.sub ? "<p>" + esc(ch.sub) + "</p>" : "") +
+        '<span class="hc-bk-stamp" aria-hidden="true">ANGEL<small>riservato · 1996</small></span>';
+      side.innerHTML = secs.map(function (x, k) { return '<li><a href="#hc-s' + k + '" data-s="' + k + '"><b>' + ("0" + (k + 1)).slice(-2) + "</b>" + esc(x.t) + "</a></li>"; }).join("");
+      page.innerHTML = secs.map(function (x, k) {
+        return '<section class="hc-bk-sec" id="hc-s' + k + '"><h3><b>' + ("0" + (k + 1)).slice(-2) + "</b>" + esc(x.t) + "</h3>" + x.h + "</section>";
+      }).join("") +
         '<footer class="um-book-f">' + (i > 0 ? '<button type="button" class="um-btn" data-go="' + (i - 1) + '">' + icon("left") + esc(LIBRO[i - 1].t) + "</button>" : "<span></span>") +
         (i < LIBRO.length - 1 ? '<button type="button" class="um-btn um-btn-o" data-go="' + (i + 1) + '">' + esc(LIBRO[i + 1].t) + icon("arrow") + "</button>" : "") + "</footer>";
-      $$(".um-book-toc a", root).forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-c") === ch.id); });
+      $$(".hc-bk-tabs a", root).forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-c") === ch.id); });
       addCopy(page);
       if (root.classList.contains("um-book-inline")) { try { history.replaceState(null, "", "#c-" + ch.id); } catch (e) {} }
-      if (scroll) { var top = page.getBoundingClientRect().top; if (root.closest("#um-bookov")) page.scrollTop = 0; else if (top < 60 || top > innerHeight) scrollTo({ top: scrollY + top - 90, behavior: "smooth" }); }
+      if (scroll) { var top = head.getBoundingClientRect().top; if (root.closest("#um-bookov")) root.closest(".um-bookov-b").scrollTop = 0; else if (top < 60 || top > innerHeight) scrollTo({ top: scrollY + top - 90, behavior: "smooth" }); }
     }
     root.addEventListener("click", function (e) {
-      var a = e.target.closest("[data-c]"), b = e.target.closest("[data-go]");
+      var a = e.target.closest("[data-c]"), b = e.target.closest("[data-go]"), sct = e.target.closest("[data-s]");
       if (a) { e.preventDefault(); show(LIBRO.map(function (c) { return c.id; }).indexOf(a.getAttribute("data-c")), true); }
       else if (b) { e.preventDefault(); show(+b.getAttribute("data-go"), true); }
+      else if (sct) { e.preventDefault(); var t = $("#hc-s" + sct.getAttribute("data-s"), root); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
     show(idx, false);
   }

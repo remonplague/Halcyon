@@ -2880,3 +2880,73 @@ html.um-on .hc-post td.um-narr{font:400 17px/1.8 var(--f-tx)!important}
 .hc-pf .um-pf-n b{color:#fff!important}
 .hc-pf>i{background:linear-gradient(90deg,rgba(var(--acc-rgb),.6),transparent)!important}
 @media (max-width:700px){ .hc-rib{height:64px} .hc-rib>span:nth-child(n+4){display:none} }
+
+/* ---------- lo skyline di Halcyon nella testata ---------- */
+.hc-sky{position:absolute;left:0;right:0;bottom:0;z-index:1;width:100%;height:52%;pointer-events:none}
+.hc-sk-b rect{fill:#050505}
+.hc-sk-g{fill:#080808;stroke:rgba(var(--acc-rgb),.35);stroke-width:1}
+.hc-sk-gw{stroke:rgba(255,215,154,.28);stroke-width:2;stroke-dasharray:3 5}
+.hc-sk-gl{stroke:#f4f0e8;stroke-width:2}
+.hc-sk-halo{fill:rgba(242,196,107,.22);animation:hcPulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hc-sk-core{fill:#ffe7a8;filter:drop-shadow(0 0 8px #f2c46b)}
+.hc-sk-crack{fill:none;stroke:#fff;stroke-width:1.2}
+.hc-sk-rail{stroke:#1d1d1d;stroke-width:3;fill:none}
+.hc-sk-train rect{fill:#141414;stroke:#2a2a2a}
+.hc-sk-train path{stroke:#ffd79a;stroke-width:4;opacity:.8}
+.hc-sk-train{animation:hcTrain 26s linear infinite}
+@keyframes hcTrain{from{transform:translateX(0)}to{transform:translateX(1780px)}}
+.hc-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:18%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+.hc-hero .nx-hero-in{z-index:3}
+.hc-hero-orb{top:38%!important;right:8%!important;width:min(54vh,520px)!important;opacity:.5!important}
+html.um-candele .hc-sk-b rect, html.um-candele .hc-sk-g{fill:#1b1b1b}
+html.um-candele .hc-hero::after{background:linear-gradient(180deg,transparent,#f6f6f4)}
+@media (prefers-reduced-motion:reduce){ .hc-sk-train, .hc-sk-halo{animation:none} }
+
+/* ---------- lo sfondo: la citta' di notte ai lati, come Excelsior (nero neutro, grigio) ---------- */
+html.um-on.hc-skin body{position:relative;z-index:0}
+html.um-on.hc-skin body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:-2!important;background:url("https://images.unsplash.com/photo-1649267883103-f6ad38563bea?w=2000&q=60&auto=format&fit=crop") center 30%/cover no-repeat!important;filter:grayscale(1) brightness(.3) contrast(1.15);pointer-events:none}
+html.um-on.hc-skin body::after{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;background:radial-gradient(ellipse 120% 80% at 50% 0,transparent 40%,rgba(0,0,0,.55))!important;pointer-events:none}
+html.um-on.hc-skin.um-candele body::before{filter:grayscale(1) brightness(1.3) contrast(.7) opacity(.25)}
+html.um-on.hc-skin.um-candele body::after{background:radial-gradient(ellipse 120% 80% at 50% 0,transparent 50%,rgba(255,255,255,.6))!important}
+
+/* ---------- il Codice come un dossier (come il Manuale di Spyiconic) ---------- */
+.hc-book{display:block!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.hc-bk-head{position:relative;padding:26px 28px 24px;border:1px solid var(--ln2);background:linear-gradient(180deg,rgba(var(--acc-rgb),.07),transparent 70%),var(--pan);overflow:hidden}
+.hc-bk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.hc-bk-tags span{padding:4px 8px;border:1px solid var(--ln3);font:700 9px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.hc-bk-tags span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+html.um-on .hc-bk-head h2{margin:0!important;padding-right:150px;font:800 clamp(34px,4.4vw,58px)/.95 var(--f-ti)!important;text-transform:uppercase;color:var(--hd)!important;text-shadow:var(--sh)}
+.hc-bk-head p{margin:12px 0 0;max-width:640px;font:italic 400 19px/1.4 var(--f-sc);color:var(--tx)}
+.hc-bk-stamp{position:absolute;right:26px;top:24px;padding:8px 12px 6px;border:2px solid var(--acc);transform:rotate(7deg);font:800 18px/1 var(--f-ti);letter-spacing:.08em;color:var(--acc);text-align:center;opacity:.85}
+.hc-bk-stamp small{display:block;margin-top:4px;font:700 8px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase}
+.hc-bk-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 18px}
+.hc-bk-tabs a{display:flex;gap:8px;align-items:flex-start;min-width:0;padding:10px;border:1px solid var(--ln2);background:var(--bg2);color:var(--hd)!important;text-decoration:none!important;transition:border-color .2s,background .2s}
+.hc-bk-tabs a b{font:800 19px/1 var(--f-ti);color:var(--hd)}
+.hc-bk-tabs a span{min-width:0;font:700 10px/1.2 var(--f-ui);letter-spacing:.04em;text-transform:uppercase}
+.hc-bk-tabs a small{display:block;margin-top:3px;overflow:hidden;font:400 11.5px/1.25 var(--f-sa);letter-spacing:0;text-transform:none;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}
+.hc-bk-tabs a:hover{border-color:var(--acc)}
+.hc-bk-tabs a.on{background:var(--acc);border-color:var(--acc)}
+.hc-bk-tabs a.on b, .hc-bk-tabs a.on span{color:#fff}
+.hc-bk-tabs a.on small{color:rgba(255,255,255,.78)}
+.hc-bk-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
+.hc-bk-side{position:sticky;top:calc(var(--bar) + 16px);padding:14px;border:1px solid var(--ln2);background:var(--bg2)}
+.hc-bk-side .um-k{margin:0;color:var(--acc)}
+.hc-bk-side ol{list-style:none;margin:8px 0 0;padding:0}
+.hc-bk-side a{display:flex;gap:8px;padding:8px 6px;border-bottom:1px solid var(--ln);border-left:2px solid transparent;font:600 13px/1.25 var(--f-sa);color:var(--hd)!important;text-decoration:none!important}
+.hc-bk-side a b{font:700 9px/1.7 var(--f-ui);color:var(--mu)}
+.hc-bk-side a:hover{border-left-color:var(--acc);background:rgba(var(--acc-rgb),.1)}
+html.um-on .hc-bk-page{max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.hc-bk-sec{margin:0 0 16px;padding:22px 26px;border:1px solid var(--ln2);background:var(--pan);scroll-margin-top:calc(var(--bar) + 16px)}
+html.um-on .hc-bk-sec h3{display:flex;align-items:center;gap:12px;margin:0 0 16px!important;padding:0 0 12px;border-bottom:1px dashed var(--ln3);font:800 22px/1 var(--f-ti)!important;text-transform:uppercase;color:var(--hd)!important}
+.hc-bk-sec h3 b{display:grid;place-items:center;flex:none;width:38px;height:38px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 76%,80% 100%,0 100%);font:800 15px/1 var(--f-ti);color:#fff}
+.hc-bk-sec>p, .hc-bk-sec>ul li{font:400 16.5px/1.7 var(--f-tx);color:var(--tx)}
+.hc-bk-sec>ol{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0;padding:0}
+.hc-bk-sec>ol li{counter-increment:st;padding:12px 14px;border:1px solid var(--ln2);border-left:3px solid var(--acc);background:var(--bg2);font:400 14.5px/1.45 var(--f-tx);color:var(--tx)}
+.hc-bk-sec>ol li::before{content:counter(st,decimal-leading-zero);display:block;margin-bottom:4px;font:800 15px/1 var(--f-ti);color:var(--acc)}
+.hc-bk-sec>ul{padding-left:18px}
+.hc-bk-sec>ul li{margin:6px 0}
+.hc-bk-sec>ul li::marker{color:var(--acc)}
+.hc-bk-sec blockquote{margin:0 0 16px!important;padding:0 0 0 16px!important;border-left:3px solid var(--acc)!important;background:none!important}
+.hc-book .um-book-f{margin-top:6px}
+@media (max-width:1000px){ .hc-bk-tabs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:800px){ .hc-bk-body{grid-template-columns:1fr} .hc-bk-side{position:static} .hc-bk-stamp{display:none} html.um-on .hc-bk-head h2{padding-right:0} }
