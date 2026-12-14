@@ -1612,23 +1612,32 @@
       return l;
     }).catch(function () { return []; });
   }
-  /* il nastro dell'ultim'ora, sotto la barra, su tutte le pagine */
+  /* l'ultim'ora del Faro: una striscia ferma, solo in prima pagina, sotto la testata.
+     Una notizia alla volta; le frecce sfogliano le altre (niente testo che scorre) */
   function ticker() {
-    if ($(".hc-tick") || H.classList.contains("um-tagonly")) return;
+    var home = $("#um-home");
+    if (!home || $(".hc-tick", home)) return;
     var C = homeCfg(), base = C.flash.length ? C.flash : ["La Grande Cometa torna a marzo: l'Osservatorio apre la terrazza", "Il Registro di ANGEL supera i trecento Accesi. Le Maschere non ci sono", "Vespera Corp regala un modem a chi si abbona entro Natale", "Specchi incrinati nella Città Vecchia: le streghe consigliano di coprirli", "Lowline: stanotte si combatte"];
     var bar = el("div", "hc-tick", '<a class="hc-tick-k" href="' + (S.faro ? fHref("faro") : "/") + '">' + icon("news") + "<b>Il Faro</b><small>ultim&rsquo;ora</small></a>" +
-      '<div class="hc-tick-w"><div class="hc-tick-in"></div></div><span class="hc-tick-d">' + esc(dataGioco(oggiGioco()).replace(/^(\d+) (\w{3})\w* /, "$1 $2 ")) + "</span>");
-    var mw = $(".menuwrap.um-mw");
-    if (mw && mw.parentNode) mw.parentNode.insertBefore(bar, mw.nextSibling); else d.body.insertBefore(bar, d.body.firstChild);
-    H.classList.add("hc-has-tick");
-    function fill(items) {
-      var inn = $(".hc-tick-in", bar);
-      var h = items.map(function (x) { return x.tid ? '<a href="/?t=' + x.tid + '">' + esc(x.t) + "</a>" : "<span>" + esc(x) + "</span>"; }).join('<i aria-hidden="true">✦</i>');
-      inn.innerHTML = h + '<i aria-hidden="true">✦</i>' + h + '<i aria-hidden="true">✦</i>';
-      inn.style.setProperty("--dur", Math.max(30, items.length * 9) + "s");
+      '<div class="hc-tick-w"><div class="hc-tick-in" aria-live="polite"></div></div>' +
+      '<span class="hc-tick-n"><button type="button" data-d="-1" title="Notizia precedente">&lsaquo;</button><em></em><button type="button" data-d="1" title="Notizia successiva">&rsaquo;</button></span>' +
+      '<span class="hc-tick-d">' + esc(dataGioco(oggiGioco()).replace(/^(\d+) (\w{3})\w* /, "$1 $2 ")) + "</span>");
+    var hero = $(".nx-hero", home);
+    if (hero && hero.nextSibling) home.insertBefore(bar, hero.nextSibling); else home.insertBefore(bar, home.firstChild);
+    var list = base.slice(), i = 0, inn = $(".hc-tick-in", bar), cnt = $(".hc-tick-n em", bar);
+    function show() {
+      var x = list[i];
+      inn.innerHTML = x && x.tid ? '<a href="/?t=' + x.tid + '">' + esc(x.t) + "</a>" : "<span>" + esc(x || "") + "</span>";
+      cnt.textContent = (i + 1) + "/" + list.length;
     }
-    fill(base);
-    faroNews().then(function (l) { if (l.length) fill(l.concat(base.slice(0, 2))); });
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-d]");
+      if (!b) return;
+      i = (i + +b.getAttribute("data-d") + list.length) % list.length;
+      show();
+    });
+    show();
+    faroNews().then(function (l) { if (l.length) { list = l.concat(base); i = 0; show(); } });
   }
 
   function homePage() {
@@ -2781,28 +2790,40 @@
   function slimCard(post, what) {
     cardShell(post, "", "", esc(what || "Scritto da") + ' <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a>");
   }
-  function gameCard(post, idx, place) {
+  function gameCard(post, idx, place, sec) {
     var c = post.c, p = post.p, col = c ? charCol(c) : "";
     var st = c && p ? { pr: post.after ? post.after.pr : p.pr, ex: post.after ? post.after.ex : p.ex } : null;
-    var aside = c ?
-      '<a class="um-pa-pic hc-pa-pic" href="/?t=' + c.tid + '">' + fxFor(c) + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<b>" + esc(c.nome.charAt(0)) + "</b>") +
-        (c.rk ? '<span class="um-pa-crest hc-badge" title="' + esc(profName(c)) + '">' + ruoloIcon(c.rk) + "</span>" : "") + "</a>" +
-      '<div class="um-pa-n"><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a><small>" + esc([origName(c), profName(c)].filter(Boolean).join(" · ")) + "</small></div>" +
-      (c.maschera && !/^\(/.test(c.maschera) ? '<p class="um-pa-ti">«' + esc(c.maschera) + "»</p>" : "") +
-      '<p class="hc-pa-rank"><b>' + esc((c.rg || rangoDi(c.tot)).n) + "</b> · " + c.tot + "/" + MAXPALL + "</p>" +
-      (hasStats(c) ? statGrid(c, true) : "") + (st ? meters(st.pr, st.ex, true) : "") +
-      accLine(post)
-      :
-      '<a class="um-pa-pic" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="" loading="lazy">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
-      '<div class="um-pa-n"><a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a><small>Nessun fascicolo approvato</small></div>" + accLine(post);
-    cardShell(post, "um-pa-game", aside);
+    var aside;
+    if (c) {
+      var r = RKK[c.rk], A = AK2[["oro", "argento", "ferro"].filter(function (k) { return norm(c.anello).indexOf(k) >= 0; })[0]], sq = c.squadra && !/^\(/.test(c.squadra) ? c.squadra : "";
+      var tags = [sq, A ? "Anello " + (A.k === "oro" ? "d'Oro" : A.k === "argento" ? "d'Argento" : "di Ferro") : "", (c.rg || rangoDi(c.tot)).n].filter(Boolean);
+      aside =
+        '<a class="um-pa-pic hc-pa-pic" href="/?t=' + c.tid + '"><i class="hc-clip" aria-hidden="true"></i>' + fxFor(c) + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<b>" + esc(c.nome.charAt(0)) + "</b>") +
+          (c.rk ? '<span class="um-pa-crest hc-badge" title="' + esc(profName(c)) + '">' + ruoloIcon(c.rk) + "</span>" : "") + "</a>" +
+        '<div class="hc-plate"><em>' + esc(origName(c) || "Halcyon") + '</em><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a>" +
+          "<small>" + esc([c.maschera && !/^\(/.test(c.maschera) ? "«" + c.maschera + "»" : "", r ? r.n : "", c.copertura && !/^\(/.test(c.copertura) ? c.copertura : ""].filter(Boolean).join(" · ")) + "</small></div>" +
+        (tags.length ? '<p class="hc-pa-tags">' + tags.map(function (x, i) { return '<span' + (i === 0 ? ' class="on"' : "") + ">" + esc(x) + "</span>"; }).join("") + "</p>" : "") +
+        (hasStats(c) ? statGrid(c, true) : "") + (st ? meters(st.pr, st.ex, true) : "") +
+        accLine(post);
+    } else {
+      aside =
+        '<a class="um-pa-pic" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="" loading="lazy">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
+        '<div class="hc-plate"><em>Fuori registro</em><a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a><small>Nessun fascicolo approvato</small></div>" + accLine(post);
+    }
+    cardShell(post, "um-pa-game hc-post", aside);
     if (col) post.li.style.setProperty("--c", col);
     var tc = post.td && post.td.closest("table.color");
     if (tc) {
       post.td.classList.add("um-narr");
-      tc.parentNode.insertBefore(el("div", "um-pf", '<span class="um-pf-n">N° <b>' + idx + "</b></span><i></i>" + (place ? '<span class="um-pf-l">' + icon("pin") + esc(place) + "</span>" : "")), tc);
+      /* la striscia di immagini in cima: il moodboard del personaggio, altrimenti il luogo */
+      var mb = c && c.mb && c.mb.length >= 2 ? c.mb.slice(0, 5) : [];
+      var rib = mb.length ? mb.map(function (u) { return '<span><img src="' + esc(u) + '" alt="" loading="lazy"></span>'; }).join("")
+        : sec && sec.img ? '<span class="is-place" style="background-image:url(\'' + esc(sec.img) + '\')"><b>' + esc(sec.n) + "</b></span>" : "";
+      if (rib) tc.parentNode.insertBefore(el("div", "hc-rib" + (mb.length ? "" : " is-one"), rib), tc);
+      tc.parentNode.insertBefore(el("div", "um-pf hc-pf", '<span class="um-pf-n"><small>N°</small><b>' + idx + "</b></span><i></i>" + (place ? '<span class="um-pf-l">' + icon("pin") + esc(place) + "</span>" : "")), tc.nextSibling);
     }
   }
+
 
   /* le battute tra «caporali» o “virgolette” in chiaro, come nei romanzi */
   function voices(td) {
@@ -2923,7 +2944,7 @@
         return Promise.all(everyone.map(function (p) { return charOf(p, reg).then(function (c) { p.c = c; }); })).then(function () {
           older.forEach(function (p) { runPost(p, g, false); });
           var place = SEC0 ? SEC0.n : "";
-          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); gameCard(p, st + i + 1, place); });
+          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); gameCard(p, st + i + 1, place, SEC0); });
           everyone.forEach(function (p) { if (p.p) INFO.per[p.p.key] = (INFO.per[p.p.key] || 0) + 1; });
           INFO.count = everyone.length;
           INFO.first = everyone.length && st === 0 ? short(everyone[0].when) : older.length ? short(older[0].when) : "";
@@ -3017,7 +3038,7 @@
         "<h3>Come si entra</h3><ol><li>Leggi questo Codice, almeno i capitoli su città, Origini, Ruoli e Orbite.</li><li>Prenota un volto in <b>Prestavolti</b>.</li><li>Scrivi il <b>fascicolo</b> in Fascicoli in revisione, dal modello dell'ultimo capitolo.</li><li>Lo staff lo legge entro una settimana. Con il timbro, sei in città.</li></ol>" },
     { id: "citta", num: "II", t: "La città", sub: "Tre Anelli intorno al Cuore, e una Barriera",
       html: "<p>Halcyon è costruita a cerchi intorno alla Guglia, la torre che custodisce il Cuore. Più ti allontani dal centro, più la luce è fioca, gli affitti bassi e le domande poche. La città si divide in tre <b>Anelli</b>.</p>[[anelli]]" +
-        "<h3>La Barriera</h3><p>Dalla notte della Cometa una cupola di luce copre la città. Di giorno quasi non si vede; al tramonto trema e per un istante si spegne; di notte è un velo dorato che arriva fino al mare. Auto, navi e aerei la attraversano senza problemi. Ma <b>fuori dalla Barriera i poteri si affievoliscono</b>, come una radio che perde il segnale: un Acceso in missione a Parigi ha sempre effetto scarso, finché non torna. I Riflessi, invece, non riescono a uscire.</p>" +
+        "<h3>La Barriera</h3><p>Dalla notte della Cometa una cupola di luce copre la città. Di giorno quasi non si vede; al tramonto trema e per un istante si spegne; di notte è un velo di luce rossa che arriva fino al mare. Auto, navi e aerei la attraversano senza problemi. Ma <b>fuori dalla Barriera i poteri si affievoliscono</b>, come una radio che perde il segnale: un Acceso in missione a Parigi ha sempre effetto scarso, finché non torna. I Riflessi, invece, non riescono a uscire.</p>" +
         "<h3>I luoghi</h3><p>Ogni luogo è una sezione di gioco, con la sua faccia di giorno e di notte.</p>[[luoghi]]" },
     { id: "fazioni", num: "III", t: "Chi muove la città", sub: "Le fazioni, e le persone che non si giocano ma giocano lo stesso",
       html: "<p>Halcyon non aspetta i personaggi: le fazioni hanno i loro piani, e i loro <b>orologi</b> avanzano in prima pagina. Quando un orologio si riempie, succede qualcosa. Lo staff li muove con gli eventi; voi li fermate, li aiutate o li usate.</p>" +
@@ -3191,7 +3212,6 @@
     try { var an = $("#um-cfg [data-anno]"); if (an && +an.getAttribute("data-anno")) ANNO = +an.getAttribute("data-anno"); } catch (e) {}
     try { frame(); } catch (e) { if (W.console) console.warn("Halcyon: cornice", e); }
     try { footer(); } catch (e) {}
-    try { ticker(); } catch (e) { if (W.console) console.warn("Halcyon: Faro", e); }
     try { atlas(); } catch (e) { if (W.console) console.warn("Halcyon: Atlas", e); }
     popsInit();
     $$(".big_list > li[id^=f]").forEach(function (li) { var s = secOf(li.id.slice(1)); if (s && s.col) li.style.setProperty("--c", s.col); });
@@ -3199,6 +3219,7 @@
     var run = [homePage, forumPage, topicPage];
     if (/[?&]act=Post/i.test(location.search) && isGame(param("f"))) run.push(function () { ventaglio(null); });
     run.forEach(function (fn) { try { fn(); } catch (e) { if (W.console) console.warn("Halcyon", e); } });
+    try { ticker(); } catch (e) { if (W.console) console.warn("Halcyon: Faro", e); }
     theme();
     if (/^#tomo/.test(location.hash) && param("f") !== S.tomo) openBook(location.hash.replace(/^#tomo-?/, ""));
     H.classList.add("um-ready");

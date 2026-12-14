@@ -2443,26 +2443,26 @@ html.um-on{
   --tk:30px;
 }
 html.um-ossidiana{
-  --bg:#07080b; --bg2:#0b0c10; --pan:#0f1015; --pan2:#14151b; --pan3:#1b1d24;
-  --ln:rgba(214,224,255,.075); --ln2:rgba(214,224,255,.13); --ln3:rgba(214,224,255,.24);
-  --tx:#cfd0d6; --tx2:#a5a8b2; --mu:#80838e; --hd:#f4f2ec;
-  --or:#f2c46b; --or2:#ffe0a0; --or3:#8a6214; --acc:#f2c46b; --acc-rgb:242,196,107; --on-vivo:#0a0a0a;
+  --bg:#0a0a0a; --bg2:#0e0e0e; --pan:#121212; --pan2:#161616; --pan3:#1c1c1c;
+  --ln:rgba(255,255,255,.07); --ln2:rgba(255,255,255,.12); --ln3:rgba(255,255,255,.22);
+  --tx:#cfcac1; --tx2:#a8a298; --mu:#8c877f; --hd:#f4f0e8;
+  --or:#e23a4f; --or2:#ff7d8c; --or3:#6e1220; --acc:#e23a4f; --acc-rgb:226,58,79; --on-vivo:#fff;
   --cy:#7fe3ff; --mg:#ff8fb1; --vi:#b48cf0; --fe:#ff6a4d; --ag:#c9d3e6;
-  --holo:linear-gradient(100deg,#7fe3ff 0%,#b48cf0 32%,#ff8fb1 62%,#f2c46b 100%);
-  --sh:4px 4px 0 #8a6214; --sh-s:2px 2px 0 #8a6214;
+  --holo:linear-gradient(100deg,#7fe3ff 0%,#b48cf0 34%,#ff8fb1 66%,#e23a4f 100%);
+  --sh:4px 4px 0 #6e1220; --sh-s:2px 2px 0 #6e1220;
   --img-f:grayscale(1) contrast(1.1) brightness(.6);
 }
 html.um-candele{
   --bg:#f3f2ef; --bg2:#ebe9e4; --pan:#fbfaf7; --pan2:#fefdfb; --pan3:#eeece7;
   --ln:rgba(20,22,30,.09); --ln2:rgba(20,22,30,.15); --ln3:rgba(20,22,30,.32);
   --tx:#2a2b30; --tx2:#585b64; --mu:#868993; --hd:#121318;
-  --or:#a8761c; --or2:#7c5410; --or3:#ecd3a0; --acc:#a8761c; --acc-rgb:168,118,28; --on-vivo:#fff;
+  --or:#c8102e; --or2:#9e0c24; --or3:#f3bcc4; --acc:#c8102e; --acc-rgb:200,16,46; --on-vivo:#fff;
   --cy:#14889f; --mg:#bf3f67; --vi:#6c4cb0; --fe:#c2402a; --ag:#5a6478;
-  --holo:linear-gradient(100deg,#14889f 0%,#6c4cb0 32%,#bf3f67 62%,#a8761c 100%);
-  --sh:4px 4px 0 #ecd3a0; --sh-s:2px 2px 0 #ecd3a0;
+  --holo:linear-gradient(100deg,#14889f 0%,#6c4cb0 34%,#bf3f67 66%,#c8102e 100%);
+  --sh:4px 4px 0 #f3bcc4; --sh-s:2px 2px 0 #f3bcc4;
 }
-html.um-on.um-ossidiana body{background:radial-gradient(1000px 600px at 6% -6%,rgba(242,196,107,.09),transparent 62%),radial-gradient(900px 620px at 104% 108%,rgba(127,227,255,.06),transparent 60%),radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 70% 80%,rgba(255,255,255,.25),transparent),#07080b fixed!important}
-html.um-on.um-candele body{background:radial-gradient(1000px 600px at 6% -6%,rgba(168,118,28,.08),transparent 62%),radial-gradient(900px 620px at 104% 108%,rgba(20,136,159,.05),transparent 60%),#f3f2ef fixed!important}
+html.um-on.um-ossidiana body{background:radial-gradient(1100px 620px at 10% -8%,rgba(226,58,79,.06),transparent 62%),#0a0a0a fixed!important}
+html.um-on.um-candele body{background:radial-gradient(1100px 620px at 10% -8%,rgba(200,16,46,.05),transparent 62%),#f6f6f4 fixed!important}
 ::selection{background:rgba(var(--acc-rgb),.35)}
 
 /* i titoli: Syne pieno, maiuscolo, l'ombra dura di Oltre la Foschia */
@@ -2474,26 +2474,21 @@ html.um-on .nx-hero h1{font:800 clamp(58px,8vw,128px)/.9 var(--f-ti)!important;l
 /* ---------- il logo e la colonna ---------- */
 html.um-on .um-logo small, html.um-on .um-brand small{font:400 .62em/1 var(--f-lcd)!important;letter-spacing:.08em;color:var(--acc)!important;margin-left:.3em}
 
-/* ---------- il nastro del Faro, sotto la barra ---------- */
-.hc-tick{position:fixed;top:var(--bar);left:var(--rail);right:0;z-index:998;display:flex;align-items:stretch;height:var(--tk);border-bottom:1px solid var(--ln2);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:700 10.5px/var(--tk) var(--f-ui);letter-spacing:.06em;text-transform:uppercase;overflow:hidden}
-html.hc-has-tick.um-on body{padding-top:calc(var(--bar) + var(--tk))!important}
-html.hc-has-tick .nx-hero{height:calc(100vh - var(--bar) - var(--tk))}
-.hc-tick-k{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 16px;background:var(--acc);color:#0a0a0a!important;text-decoration:none!important}
-.hc-tick-k .um-i{width:14px;height:14px}
-.hc-tick-k b{font:800 12px/1 var(--f-ti);letter-spacing:.02em}
+/* ---------- l'ultim'ora del Faro: una striscia ferma sotto la testata, solo in prima pagina ---------- */
+.hc-tick{position:relative;display:flex;align-items:stretch;min-height:44px;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);background:var(--bg2);font:700 11px/1.35 var(--f-ui);letter-spacing:.04em;text-transform:uppercase}
+.hc-tick-k{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px 0 clamp(20px,4vw,64px);background:var(--acc);color:#fff!important;text-decoration:none!important}
+.hc-tick-k .um-i{width:15px;height:15px}
+.hc-tick-k b{font:800 13px/1 var(--f-ti);letter-spacing:.02em}
 .hc-tick-k small{font:400 9.5px/1 var(--f-ui);opacity:.75}
-.hc-tick-k::after{content:"";width:7px;height:7px;margin-left:4px;border-radius:50%;background:#c4201b;box-shadow:0 0 0 0 rgba(196,32,27,.6);animation:hcLive 1.6s infinite}
-@keyframes hcLive{70%{box-shadow:0 0 0 7px rgba(196,32,27,0)}}
-.hc-tick-w{position:relative;flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.hc-tick-in{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;padding-left:18px;animation:hcTick var(--dur,60s) linear infinite;will-change:transform}
-.hc-tick:hover .hc-tick-in{animation-play-state:paused}
+.hc-tick-w{flex:1;min-width:0;display:flex;align-items:center;padding:8px 18px}
 .hc-tick-in a, .hc-tick-in span{color:var(--hd)!important;text-decoration:none!important}
 .hc-tick-in a:hover{color:var(--acc)!important}
-.hc-tick-in i{font-style:normal;color:var(--acc)}
-@keyframes hcTick{to{transform:translateX(-50%)}}
-.hc-tick-d{flex:none;padding:0 16px;border-left:1px solid var(--ln2);font:400 17px/var(--tk) var(--f-lcd);letter-spacing:.04em;color:var(--cy)}
+.hc-tick-n{flex:none;display:flex;align-items:center;gap:2px;padding:0 10px;border-left:1px solid var(--ln2)}
+.hc-tick-n button{width:28px;height:28px;border:0;background:none;color:var(--tx2);font:400 20px/1 var(--f-ti);cursor:pointer}
+.hc-tick-n button:hover{color:var(--acc)}
+.hc-tick-n em{min-width:34px;font:400 16px/1 var(--f-lcd);font-style:normal;text-align:center;color:var(--mu)}
+.hc-tick-d{flex:none;display:flex;align-items:center;padding:0 clamp(20px,4vw,64px) 0 16px;border-left:1px solid var(--ln2);font:400 18px/1 var(--f-lcd);letter-spacing:.04em;color:var(--cy)}
 @media (max-width:620px){ .hc-tick-k small, .hc-tick-d{display:none} }
-@media (prefers-reduced-motion:reduce){ .hc-tick-in{animation:none} }
 
 /* ---------- l'orrery ---------- */
 .hc-orb{display:block;width:100%;height:100%;overflow:visible}
@@ -2515,9 +2510,9 @@ html.hc-has-tick .nx-hero{height:calc(100vh - var(--bar) - var(--tk))}
 html.um-candele .hc-hero-orb, html.um-candele .hc-firm-orb{mix-blend-mode:multiply;color:#3a3d48;opacity:.5}
 html.um-candele .hc-orb-sun circle{fill:#d39a26}
 .hc-hero .nx-hero-statue{width:44%;opacity:.55}
-.hc-hero-bar{position:absolute;z-index:1;left:-15%;right:-15%;top:58%;height:140%;border-radius:50% 50% 0 0/38% 38% 0 0;border-top:1px solid rgba(242,196,107,.55);background:radial-gradient(60% 40% at 50% 0,rgba(242,196,107,.09),transparent 70%);box-shadow:0 -1px 24px rgba(242,196,107,.25);pointer-events:none;animation:hcBar 7s ease-in-out infinite}
+.hc-hero-bar{position:absolute;z-index:1;left:-15%;right:-15%;top:58%;height:140%;border-radius:50% 50% 0 0/38% 38% 0 0;border-top:1px solid rgba(var(--acc-rgb),.6);background:radial-gradient(60% 40% at 50% 0,rgba(var(--acc-rgb),.1),transparent 70%);box-shadow:0 -1px 24px rgba(var(--acc-rgb),.3);pointer-events:none;animation:hcBar 7s ease-in-out infinite}
 @keyframes hcBar{0%,100%{opacity:.9}46%{opacity:.5}50%{opacity:.05}54%{opacity:.6}}
-html.um-candele .hc-hero-bar{border-top-color:rgba(168,118,28,.5);box-shadow:none}
+html.um-candele .hc-hero-bar{border-top-color:rgba(var(--acc-rgb),.5);box-shadow:none}
 @media (max-width:900px){ .hc-hero-orb{right:-20%;opacity:.35} }
 @media (prefers-reduced-motion:reduce){ .hc-orb-p, .hc-hero-bar, .hc-orb-comet, .hc-orb-crack{animation:none} }
 
@@ -2527,7 +2522,7 @@ html.um-on .hc-hero h1:hover{background:var(--holo);-webkit-background-clip:text
 
 /* ---------- la striscia di oggi ---------- */
 .hc-day .nx-big{color:var(--c,var(--hd))}
-.hc-lcd{display:inline-flex;align-items:baseline;gap:8px;margin:12px 8px 0 0;padding:6px 10px 4px;border:1px solid rgba(127,227,255,.28);border-radius:4px;background:linear-gradient(180deg,rgba(127,227,255,.08),rgba(127,227,255,.02)),#05070a;box-shadow:inset 0 0 12px rgba(127,227,255,.08)}
+.hc-lcd{display:inline-flex;align-items:baseline;gap:8px;margin:12px 8px 0 0;padding:6px 10px 4px;border:1px solid rgba(127,227,255,.28);border-radius:4px;background:linear-gradient(180deg,rgba(127,227,255,.06),rgba(127,227,255,.01)),#050505;box-shadow:inset 0 0 12px rgba(127,227,255,.08)}
 .hc-lcd span{font:400 9px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:rgba(200,240,255,.6)}
 .hc-lcd b{font:400 32px/.8 var(--f-lcd);color:#9ff0ff;text-shadow:0 0 8px rgba(127,227,255,.55)}
 .hc-lcd small{font:400 14px/1 var(--f-lcd);color:rgba(200,240,255,.7)}
@@ -2538,7 +2533,7 @@ html.um-candele .hc-lcd b, html.um-candele .hc-lcd small, html.um-candele .hc-lc
 .hc-map{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:28px;align-items:center}
 .hc-map-svg{position:relative;width:100%;max-width:620px;aspect-ratio:1;margin:0 auto}
 .hc-map-svg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hc-map-bar{fill:none;stroke:rgba(242,196,107,.55);stroke-width:.35;stroke-dasharray:1 1.2;animation:hcBar 7s ease-in-out infinite}
+.hc-map-bar{fill:none;stroke:rgba(var(--acc-rgb),.6);stroke-width:.35;stroke-dasharray:1 1.2;animation:hcBar 7s ease-in-out infinite}
 .hc-map-bay{fill:rgba(127,227,255,.07);stroke:rgba(127,227,255,.3);stroke-width:.25}
 .hc-map-road{fill:none;stroke:var(--ln2);stroke-width:.25}
 .hc-map-ring{fill:none;stroke:var(--c);stroke-width:.35;opacity:.6}
@@ -2548,7 +2543,7 @@ html.um-candele .hc-lcd b, html.um-candele .hc-lcd small, html.um-candele .hc-lc
 .hc-map-crack{fill:none;stroke:#fff6d8;stroke-width:.35}
 .hc-map-lbl{font:700 2.1px var(--f-ui);letter-spacing:.35em;fill:var(--mu)}
 .hc-map-lbl.is-sea{fill:rgba(127,227,255,.55)}
-.hc-map.is-night .hc-map-road{stroke:rgba(242,196,107,.14)}
+.hc-map.is-night .hc-map-road{stroke:rgba(var(--acc-rgb),.14)}
 .hc-pin{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);color:var(--hd)!important;text-decoration:none!important;white-space:nowrap}
 .hc-pin i{position:relative;flex:none;width:10px;height:10px;border:2px solid var(--c);border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px rgba(0,0,0,.35)}
 .hc-pin.is-new i::after{content:"";position:absolute;inset:-6px;border:1px solid var(--c);border-radius:50%;animation:hcPing 1.8s ease-out infinite}
@@ -2558,7 +2553,7 @@ html.um-candele .hc-lcd b, html.um-candele .hc-lcd small, html.um-candele .hc-lc
 .hc-pin.is-core{flex-direction:column}
 .hc-pin.is-core i{width:16px;height:16px;border-color:#f2c46b;background:#f2c46b;box-shadow:0 0 18px rgba(242,196,107,.8)}
 .hc-pin.is-out i{border-style:dashed}
-.hc-map-barl{position:absolute;left:50%;top:1%;transform:translateX(-50%);font:400 italic 15px/1 var(--f-sc);color:rgba(242,196,107,.8)}
+.hc-map-barl{position:absolute;left:50%;top:1%;transform:translateX(-50%);font:400 italic 15px/1 var(--f-sc);color:var(--acc)}
 .hc-map-card{min-height:340px;padding:24px 24px 22px;border:1px solid var(--ln2);border-top:3px solid var(--c,var(--acc));background:var(--pan)}
 .hc-map-card h3{margin:0 0 8px!important;font:800 26px/1 var(--f-ti)!important;text-transform:uppercase;color:var(--hd)!important}
 .hc-map-card dl{display:grid;gap:8px;margin:14px 0 0}
@@ -2574,7 +2569,7 @@ html.um-candele .hc-lcd b, html.um-candele .hc-lcd small, html.um-candele .hc-lc
 .hc-map-leg b{display:block;font:700 10px/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--hd)}
 .hc-map-leg span{font:400 13.5px/1.35 var(--f-tx);color:var(--tx2)}
 html.um-candele .hc-pin i{box-shadow:0 0 0 3px rgba(255,255,255,.6)}
-html.um-candele .hc-map-bar{stroke:rgba(168,118,28,.6)}
+html.um-candele .hc-map-bar{stroke:rgba(var(--acc-rgb),.6)}
 @media (max-width:900px){ .hc-map{grid-template-columns:1fr} .hc-pin span{display:none} .hc-pin.is-core span{display:block} }
 @media (prefers-reduced-motion:reduce){ .hc-map-bar, .hc-map-glow, .hc-pin.is-new i::after{animation:none} }
 
@@ -2618,13 +2613,13 @@ html.um-candele .hc-map-bar{stroke:rgba(168,118,28,.6)}
 /* ---------- l'eclissi: il cambio di tema ---------- */
 .hc-ecl{position:fixed;inset:0;z-index:2147483600;pointer-events:none;overflow:hidden}
 .hc-ecl-w{position:absolute;left:var(--x);top:var(--y);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%}
-.hc-ecl.is-dusk .hc-ecl-w{background:#07080b;animation:hcWave 1.3s cubic-bezier(.6,0,.4,1) forwards}
+.hc-ecl.is-dusk .hc-ecl-w{background:#0a0a0a;animation:hcWave 1.3s cubic-bezier(.6,0,.4,1) forwards}
 .hc-ecl.is-dawn .hc-ecl-w{background:radial-gradient(circle,#fffdf6,#fff3d6);animation:hcWave 1.3s cubic-bezier(.6,0,.4,1) forwards}
 @keyframes hcWave{0%,27%{transform:scale(0);opacity:1}58%{transform:scale(420);opacity:1}70%{transform:scale(420);opacity:1}100%{transform:scale(420);opacity:0}}
 .hc-ecl-s{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;animation:hcEclIn 1.3s ease forwards}
 .hc-ecl-s i{position:absolute;inset:0;border-radius:50%}
 .hc-ecl-sun{background:radial-gradient(circle,#fff8e0 0 38%,#f2c46b 46%,rgba(242,196,107,.25) 62%,transparent 70%)}
-.hc-ecl-moon{inset:10px!important;background:#07080b;transform:translateX(-130%)}
+.hc-ecl-moon{inset:10px!important;background:#0a0a0a;transform:translateX(-130%)}
 .hc-ecl-cor{inset:-40px!important;background:radial-gradient(circle,transparent 30%,rgba(230,246,255,.55) 33%,rgba(127,227,255,.12) 48%,transparent 66%);opacity:0}
 .hc-ecl-dia{width:16px;height:16px;left:auto!important;right:24px;top:22px!important;inset:auto;background:#fff;box-shadow:0 0 18px 8px #fff,0 0 40px 16px rgba(127,227,255,.6);opacity:0}
 .hc-ecl.is-dusk .hc-ecl-moon{animation:hcMoonIn .45s .05s cubic-bezier(.3,.7,.3,1) forwards}
@@ -2848,3 +2843,40 @@ html.um-on .um-book-c blockquote{font:italic 400 24px/1.35 var(--f-sc)!important
 .hc-portrait .hc-fxw{inset:-16% -36%;opacity:1}
 @media (max-width:700px){ .hc-gp .hc-meters{grid-template-columns:1fr} }
 html.um-on .navsub .buttons img, html.um-on .buttons a>span>img{display:none!important}
+
+/* il rosso al posto dell'oro (come Excelsior, Shadowhunters, Spyiconic, Lunathion): testo bianco sui pieni */
+html.um-on .nx-btn.is-main, html.um-on .nx-btn.is-main:hover{color:#fff!important}
+html.um-on .nx-btn.is-main:hover{background:#f4f0e8;border-color:#f4f0e8;color:#0a0a0a!important}
+html.um-candele.um-on .nx-hero h1{text-shadow:4px 4px 0 rgba(200,16,46,.45)}
+html.um-on .hc-house-g em, html.um-on .um-tag-on{color:#0a0a0a}
+.hc-d6.hi circle{fill:#fff}
+
+/* ---------- le giocate (come Excelsior, Head In The Clouds, Spyiconic, Lunathion):
+   la striscia del moodboard in cima, il ritratto con il pass, la targhetta, dialoghi in grassetto ---------- */
+.hc-post .um-pa-pic{position:relative}
+.hc-clip{position:absolute;left:50%;top:-14px;z-index:3;width:30px;height:20px;margin-left:-15px;border:1px solid var(--ln3);border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#e9edf3,#8e96a3);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.hc-clip::after{content:"";position:absolute;left:50%;top:5px;width:12px;height:4px;margin-left:-6px;border-radius:2px;background:#1a1d23}
+html.um-on .hc-post .um-pa-pic{border-color:color-mix(in srgb,var(--c,var(--acc)) 55%,var(--ln3))!important;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 30px color-mix(in srgb,var(--c,var(--acc)) 18%,transparent)}
+.hc-plate{position:relative;margin:14px 0 0;padding:16px 12px 12px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--ln2));background:linear-gradient(180deg,rgba(var(--acc-rgb),.12),rgba(var(--acc-rgb),.02));text-align:center}
+.hc-plate em{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:3px 8px;background:var(--acc);font:700 8.5px/1 var(--f-ui);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.hc-plate a{display:block;font:800 19px/1.05 var(--f-ti);text-transform:uppercase;color:var(--hd)!important;text-decoration:none!important}
+.hc-plate small{display:block;margin-top:6px;font:700 9.5px/1.45 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.hc-pa-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0 0}
+.hc-pa-tags span{padding:4px 8px;border:1px solid var(--ln3);border-radius:20px;font:700 8.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.hc-pa-tags span.on{border-color:var(--hd);color:var(--hd)}
+.hc-post .um-pa-n{display:none}
+.hc-rib{display:flex;gap:4px;height:96px;margin:0 0 22px;overflow:hidden;border-bottom:2px solid var(--acc)}
+.hc-rib>span{flex:1 1 0;min-width:0;height:100%;overflow:hidden;background:var(--pan2)}
+.hc-rib img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:transform .5s,filter .5s}
+.hc-rib>span:hover img{transform:scale(1.06);filter:none}
+.hc-rib.is-one>span{position:relative;background:center/cover no-repeat;filter:grayscale(1) contrast(1.1) brightness(.6)}
+.hc-rib.is-one b{position:absolute;right:14px;bottom:10px;font:800 22px/1 var(--f-ti);text-transform:uppercase;color:#f4f0e8;filter:none}
+html.um-on li.post td.um-narr::first-letter{float:left;margin:6px 14px 0 0!important;padding:0!important;border:0!important;background:none!important;font:800 3.6em/.82 var(--f-ti)!important;color:var(--acc)!important;text-shadow:3px 3px 0 rgba(var(--acc-rgb),.25)}
+html.um-on .hc-post .um-say{font-style:normal!important;font-weight:700!important;color:var(--hd)}
+html.um-on .hc-post td.um-narr{font:400 17px/1.8 var(--f-tx)!important}
+.hc-pf{margin-top:22px!important}
+.hc-pf .um-pf-n{border-color:var(--acc)!important;background:var(--acc);color:#fff!important}
+.hc-pf .um-pf-n small{margin-right:4px;font-size:8px;opacity:.8}
+.hc-pf .um-pf-n b{color:#fff!important}
+.hc-pf>i{background:linear-gradient(90deg,rgba(var(--acc-rgb),.6),transparent)!important}
+@media (max-width:700px){ .hc-rib{height:64px} .hc-rib>span:nth-child(n+4){display:none} }

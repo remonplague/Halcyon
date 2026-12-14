@@ -31,24 +31,24 @@
   var css = document.createElement("style");
   css.textContent =
     "html.um-locked body>*:not(#um-gate){display:none!important}" +
-    "html.um-locked,html.um-locked body{overflow:hidden!important;margin:0!important;padding:0!important;background:#05060a!important}" +
+    "html.um-locked,html.um-locked body{overflow:hidden!important;margin:0!important;padding:0!important;background:#0a0a0a!important}" +
     "#um-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;font-family:'Space Mono',monospace;color:#e6e8ef}" +
     "#um-gate:before{content:'';position:absolute;inset:-30px;background:url('https://images.unsplash.com/photo-1617870435601-4a5d43be4bd7?w=1600&q=60&auto=format&fit=crop') 50% 50%/cover;filter:grayscale(1) blur(2px) brightness(.38)}" +
-    "#um-gate .ud{position:absolute;left:-20%;right:-20%;top:46%;height:160%;border-radius:50% 50% 0 0/36% 36% 0 0;border-top:1px solid rgba(242,196,107,.7);background:radial-gradient(60% 30% at 50% 0,rgba(242,196,107,.16),transparent 70%);box-shadow:0 -2px 40px rgba(242,196,107,.35);animation:udB 7s ease-in-out infinite}" +
+    "#um-gate .ud{position:absolute;left:-20%;right:-20%;top:46%;height:160%;border-radius:50% 50% 0 0/36% 36% 0 0;border-top:1px solid rgba(226,58,79,.75);background:radial-gradient(60% 30% at 50% 0,rgba(226,58,79,.16),transparent 70%);box-shadow:0 -2px 40px rgba(226,58,79,.4);animation:udB 7s ease-in-out infinite}" +
     "@keyframes udB{0%,100%{opacity:1}46%{opacity:.5}50%{opacity:.08}54%{opacity:.7}}" +
-    "#um-gate .ug{position:relative;z-index:1;width:min(480px,88vw);padding:40px 38px 32px;text-align:center;border:1px solid rgba(242,196,107,.4);background:rgba(6,7,11,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:ugIn .9s cubic-bezier(.2,.8,.2,1) both}" +
+    "#um-gate .ug{position:relative;z-index:1;width:min(480px,88vw);padding:40px 38px 32px;text-align:center;border:1px solid rgba(226,58,79,.45);background:rgba(10,10,10,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:ugIn .9s cubic-bezier(.2,.8,.2,1) both}" +
     "#um-gate svg{width:70px;height:70px;overflow:visible}" +
     "#um-gate svg .o{fill:none;stroke:rgba(230,232,239,.35);stroke-width:1}" +
     "#um-gate svg .s{fill:#f2c46b;filter:drop-shadow(0 0 6px #f2c46b)}" +
     "#um-gate svg .c{fill:none;stroke:#fff6d8;stroke-width:1.4}" +
     "#um-gate svg .p{animation:ugO 12s linear infinite;transform-origin:35px 35px}" +
     "@keyframes ugO{to{transform:rotate(360deg)}}" +
-    "#um-gate small{display:block;margin-top:14px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#f2c46b}" +
-    "#um-gate h1{margin:10px 0 0;font:800 58px/.95 'Syne','Arial Black',sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#f4f2ec;text-shadow:4px 4px 0 #8a6214}" +
+    "#um-gate small{display:block;margin-top:14px;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#e23a4f}" +
+    "#um-gate h1{margin:10px 0 0;font:800 58px/.95 'Syne','Arial Black',sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#f4f2ec;text-shadow:4px 4px 0 #6e1220}" +
     "#um-gate p{margin:20px 0 24px;font:italic 400 17px/1.55 'Newsreader',Georgia,serif;color:#d9dbe3}" +
     "#um-gate .ub{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}" +
     "#um-gate a{display:inline-flex;align-items:center;justify-content:center;min-width:140px;height:42px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:#f4f2ec;border:1px solid rgba(244,242,236,.35)}" +
-    "#um-gate a.on,#um-gate a:hover{background:#f2c46b;color:#0a0a0a;border-color:#f2c46b}" +
+    "#um-gate a.on,#um-gate a:hover{background:#e23a4f;color:#fff;border-color:#e23a4f}" +
     "#um-gate .uv{display:block;margin-top:18px;font:400 18px/1 'VT323',monospace;letter-spacing:.06em;color:#7fe3ff}" +
     "@keyframes ugIn{from{opacity:0;transform:translateY(18px) scale(.98)}}@media (prefers-reduced-motion:reduce){#um-gate .ug,#um-gate .ud,#um-gate svg .p{animation:none}}";
   document.head.appendChild(css);
